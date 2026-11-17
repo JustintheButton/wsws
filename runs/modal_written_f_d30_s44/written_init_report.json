@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 688,
+ "read": 688,
+ "entries_written": 1803985,
+ "numbers_written": 1821,
+ "total_weights": 65245718,
+ "nonzero_weights": 63442389,
+ "differs_from_random_init": 1795763,
+ "largest_abs": 90.0,
+ "errors": [],
+ "reply": "/opt/wsw/pusht/written/f_pilot.md",
+ "numbers_limit": 4000
+}

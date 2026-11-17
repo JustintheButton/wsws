@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 1095,
+ "read": 1095,
+ "entries_written": 2435255,
+ "numbers_written": 1095,
+ "total_weights": 65245718,
+ "nonzero_weights": 62807575,
+ "differs_from_random_init": 2430298,
+ "largest_abs": 100000.0,
+ "errors": [],
+ "reply": "/opt/wsw/pusht/written/e_demos_d30.md",
+ "numbers_limit": 4000
+}
