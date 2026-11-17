@@ -1,0 +1,256 @@
+{
+ "name": "a40_written_a_d90_s42",
+ "state": "running",
+ "condition": "a",
+ "condition_label": "arm A: run records and probes",
+ "demos": 90,
+ "seed": 42,
+ "where": {
+  "host_label": "iris6 A40",
+  "hostname": "iris6.stanford.edu",
+  "gpus": [
+   "NVIDIA A40, 46068 MiB, 610.43.02",
+   "NVIDIA A40, 46068 MiB, 610.43.02"
+  ],
+  "torch": "2.6.0+cu124",
+  "python": "3.9.25",
+  "note": "one A40 shared under MPS by up to 12 training runs, 10 pinned CPU cores",
+  "run_dir": "/scr/aneeshm/justin/pusht_runs/a40_written_a_d90_s42",
+  "checkpoint": "/scr/aneeshm/justin/pusht_runs/a40_written_a_d90_s42/checkpoints/latest.ckpt",
+  "checkpoint_bytes": 1044734770
+ },
+ "start": {
+  "kind": "written",
+  "reply_file": "a_all.md",
+  "reply_sha256": "d0d6f951e603441e8772975a995370dc425f2d61e1bc81ef4e65a9d74adbca8a",
+  "reply_sha256_of": "the file plan.py names for this condition (not recorded by the run itself)",
+  "written_init_report": {
+   "base": "random_init",
+   "statements": 1725,
+   "read": 1725,
+   "entries_written": 16700735,
+   "numbers_written": 1922,
+   "total_weights": 65245718,
+   "nonzero_weights": 62489378,
+   "differs_from_random_init": 15167170,
+   "largest_abs": 20000.0,
+   "reply": "/iris/u/aneeshm/justin/runs/20261117-1011-pusht-written-a-a42/code/pusht/written/a_all.md",
+   "numbers_limit": 4000
+  },
+  "written_init_errors": 0
+ },
+ "settings": {
+  "config name": "train_diffusion_unet_lowdim",
+  "training seed": 42,
+  "training demonstrations (max_train_episodes)": 90,
+  "dataset seed": 42,
+  "validation share of episodes": 0.02,
+  "epochs": 5000,
+  "batch size": 256,
+  "evaluation every (epochs)": 50,
+  "checkpoint every (epochs)": 50,
+  "validation every (epochs)": 1,
+  "sampling diagnostic every (epochs)": 5,
+  "learning rate": 0.0001,
+  "weight decay": 1e-06,
+  "betas": [
+   0.95,
+   0.999
+  ],
+  "lr schedule": "cosine",
+  "lr warmup steps": 500,
+  "gradient accumulation": 1,
+  "EMA of weights": true,
+  "horizon / observation steps / action steps": [
+   16,
+   2,
+   8
+  ],
+  "diffusion steps (training / inference)": [
+   100,
+   100
+  ],
+  "U-Net widths": [
+   256,
+   512,
+   1024
+  ],
+  "test episodes per evaluation": 50,
+  "test start seed": 100000,
+  "train-start episodes per evaluation": 6,
+  "episode length limit": 300,
+  "data loader workers (train / validation)": [
+   0,
+   0
+  ],
+  "device": "cuda:0",
+  "workspace class": "wsw_workspace.TrainWSW"
+ },
+ "overrides": [
+  "- training.seed=42",
+  "- training.device=cuda:0",
+  "- logging.mode=offline",
+  "- task.dataset.zarr_path=/iris/u/aneeshm/justin/data/pusht_dp/data/pusht/pusht_cchi_v7_replay.zarr",
+  "- task.env_runner.n_train_vis=0",
+  "- task.env_runner.n_test_vis=0",
+  "- checkpoint.topk.k=1",
+  "- dataloader.num_workers=0",
+  "- val_dataloader.num_workers=0",
+  "- _target_=wsw_workspace.TrainWSW",
+  ""
+ ],
+ "steps": {
+  "done": 18684,
+  "planned": 210000,
+  "per_epoch": 42,
+  "epochs_done": 445,
+  "epochs_planned": 5000
+ },
+ "observed": {
+  "rows": 18684,
+  "validation_every_steps": 42,
+  "validation_spacing_exceptions": 0,
+  "validations": 444,
+  "evaluation_every_steps": 2100,
+  "evaluation_spacing_exceptions": 0,
+  "sampling_every_steps": 210,
+  "sampling_spacing_exceptions": 0,
+  "sampling_diagnostics": 89,
+  "lr_peak": 0.0001,
+  "lr_peak_step": 499,
+  "lr_last": 9.81526130301098e-05,
+  "first_10_train_losses": [
+   0.063468,
+   0.050868,
+   0.067083,
+   0.066917,
+   0.059613,
+   0.048585,
+   0.063567,
+   0.064369,
+   0.070096,
+   0.059505
+  ]
+ },
+ "time": {
+  "started_utc": "2026-11-17 10:14:28 UTC",
+  "ended_utc": null,
+  "log_last_written_utc": "2026-11-17 13:01:39 UTC",
+  "wall_hours": 2.7863,
+  "hours_training_steps": 1.5977,
+  "hours_rollouts": 0.51164,
+  "hours_validation": 0.4887,
+  "hours_sampling_diagnostic": 0.17651,
+  "hours_checkpoints": 0.0078654,
+  "hours_not_in_any_phase": 0.0039498,
+  "steps_per_second_while_training": 3.2422,
+  "seconds_per_rollout": 204.65,
+  "restarts": 0,
+  "restart_times_utc": [],
+  "pool_attempts": null,
+  "queue_state": null,
+  "done_line": null
+ },
+ "results": {
+  "evaluations": 9,
+  "score_first_evaluation": 0.12005,
+  "score_first_evaluation_at_step": 42,
+  "score_best": 0.91505,
+  "score_best_at_step": 8442,
+  "score_last": 0.91499,
+  "score_last_at_step": 16842,
+  "score_mean_last_10": 0.81417,
+  "score_min_last_10": 0.12005,
+  "train_start_score_last": 0.99359,
+  "steps_to_0.5": 2142,
+  "epochs90_to_0.5": 51.0,
+  "steps_to_0.8": 2142,
+  "epochs90_to_0.8": 51.0,
+  "steps_to_0.9": 4242,
+  "epochs90_to_0.9": 101.0,
+  "train_loss_first_epoch": 0.058883,
+  "train_loss_last_epoch": 0.0019532,
+  "val_loss_first": 0.056491,
+  "val_loss_last": 0.018574,
+  "val_loss_min": 0.0084542,
+  "action_error_last": 98.274,
+  "grad_norm_max": 6.6613,
+  "nonfinite_steps": 0
+ },
+ "evaluations": {
+  "columns": [
+   "global_step",
+   "epoch",
+   "test_mean_score",
+   "train_mean_score"
+  ],
+  "rows": [
+   [
+    41,
+    0,
+    0.12005,
+    0.19282
+   ],
+   [
+    2141,
+    50,
+    0.87002,
+    0.97105
+   ],
+   [
+    4241,
+    100,
+    0.91441,
+    0.97741
+   ],
+   [
+    6341,
+    150,
+    0.91066,
+    0.98794
+   ],
+   [
+    8441,
+    200,
+    0.91505,
+    0.99531
+   ],
+   [
+    10541,
+    250,
+    0.89652,
+    0.99297
+   ],
+   [
+    12641,
+    300,
+    0.89194,
+    1.0
+   ],
+   [
+    14741,
+    350,
+    0.8939,
+    0.9945
+   ],
+   [
+    16841,
+    400,
+    0.91499,
+    0.99359
+   ]
+  ]
+ },
+ "record_made_utc": "2026-11-17 13:01:39 UTC",
+ "url": "https://github.com/JustintheButton/wsws/tree/main/runs/a40_written_a_d90_s42",
+ "files": [
+  "README.md",
+  "run.json",
+  "curves.json",
+  "config.yaml",
+  "overrides.yaml",
+  "written_init_report.json",
+  "timing.jsonl.gz",
+  "a_all.md"
+ ]
+}

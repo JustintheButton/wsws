@@ -1,0 +1,382 @@
+{
+ "name": "a40_written_d_d90_s42",
+ "state": "running",
+ "condition": "d",
+ "condition_label": "arm D: written in one shot, no tools",
+ "demos": 90,
+ "seed": 42,
+ "where": {
+  "host_label": "iris6 A40",
+  "hostname": "iris6.stanford.edu",
+  "gpus": [
+   "NVIDIA A40, 46068 MiB, 610.43.02",
+   "NVIDIA A40, 46068 MiB, 610.43.02"
+  ],
+  "torch": "2.6.0+cu124",
+  "python": "3.9.25",
+  "note": "one A40 shared under MPS by up to 12 training runs, 10 pinned CPU cores",
+  "run_dir": "/scr/aneeshm/justin/pusht_runs/a40_written_d_d90_s42",
+  "checkpoint": "/scr/aneeshm/justin/pusht_runs/a40_written_d_d90_s42/checkpoints/latest.ckpt",
+  "checkpoint_bytes": 1044734706
+ },
+ "start": {
+  "kind": "written",
+  "reply_file": "d_oneshot.md",
+  "reply_sha256": "a408f3ca90252a1574d5545b4a105c932a1d3227bc99ca8d67c7690378af2cef",
+  "reply_sha256_of": "the file plan.py names for this condition (not recorded by the run itself)",
+  "written_init_report": {
+   "base": "random_init",
+   "statements": 324,
+   "read": 324,
+   "entries_written": 181268,
+   "numbers_written": 324,
+   "total_weights": 65245718,
+   "nonzero_weights": 65050745,
+   "differs_from_random_init": 180710,
+   "largest_abs": 8.0,
+   "reply": "/iris/u/aneeshm/justin/runs/20261117-0609-pusht-written-d-d42/code/pusht/written/d_oneshot.md",
+   "numbers_limit": 4000
+  },
+  "written_init_errors": 0
+ },
+ "settings": {
+  "config name": "train_diffusion_unet_lowdim",
+  "training seed": 42,
+  "training demonstrations (max_train_episodes)": 90,
+  "dataset seed": 42,
+  "validation share of episodes": 0.02,
+  "epochs": 5000,
+  "batch size": 256,
+  "evaluation every (epochs)": 50,
+  "checkpoint every (epochs)": 50,
+  "validation every (epochs)": 1,
+  "sampling diagnostic every (epochs)": 5,
+  "learning rate": 0.0001,
+  "weight decay": 1e-06,
+  "betas": [
+   0.95,
+   0.999
+  ],
+  "lr schedule": "cosine",
+  "lr warmup steps": 500,
+  "gradient accumulation": 1,
+  "EMA of weights": true,
+  "horizon / observation steps / action steps": [
+   16,
+   2,
+   8
+  ],
+  "diffusion steps (training / inference)": [
+   100,
+   100
+  ],
+  "U-Net widths": [
+   256,
+   512,
+   1024
+  ],
+  "test episodes per evaluation": 50,
+  "test start seed": 100000,
+  "train-start episodes per evaluation": 6,
+  "episode length limit": 300,
+  "data loader workers (train / validation)": [
+   0,
+   0
+  ],
+  "device": "cuda:0",
+  "workspace class": "wsw_workspace.TrainWSW"
+ },
+ "overrides": [
+  "- training.seed=42",
+  "- training.device=cuda:0",
+  "- logging.mode=offline",
+  "- task.dataset.zarr_path=/iris/u/aneeshm/justin/data/pusht_dp/data/pusht/pusht_cchi_v7_replay.zarr",
+  "- task.env_runner.n_train_vis=0",
+  "- task.env_runner.n_test_vis=0",
+  "- checkpoint.topk.k=1",
+  "- dataloader.num_workers=0",
+  "- val_dataloader.num_workers=0",
+  "- _target_=wsw_workspace.TrainWSW",
+  ""
+ ],
+ "steps": {
+  "done": 62797,
+  "planned": 210000,
+  "per_epoch": 42,
+  "epochs_done": 1496,
+  "epochs_planned": 5000
+ },
+ "observed": {
+  "rows": 62797,
+  "validation_every_steps": 42,
+  "validation_spacing_exceptions": 0,
+  "validations": 1495,
+  "evaluation_every_steps": 2100,
+  "evaluation_spacing_exceptions": 0,
+  "sampling_every_steps": 210,
+  "sampling_spacing_exceptions": 0,
+  "sampling_diagnostics": 299,
+  "lr_peak": 0.0001,
+  "lr_peak_step": 499,
+  "lr_last": 7.972369118245873e-05,
+  "first_10_train_losses": [
+   0.2425,
+   0.22278,
+   0.26099,
+   0.25958,
+   0.25031,
+   0.21655,
+   0.25118,
+   0.24871,
+   0.26619,
+   0.24524
+  ]
+ },
+ "time": {
+  "started_utc": "2026-11-17 06:11:51 UTC",
+  "ended_utc": null,
+  "log_last_written_utc": "2026-11-17 13:01:40 UTC",
+  "wall_hours": 6.8303,
+  "hours_training_steps": 3.9835,
+  "hours_rollouts": 1.1716,
+  "hours_validation": 1.215,
+  "hours_sampling_diagnostic": 0.43522,
+  "hours_checkpoints": 0.023011,
+  "hours_not_in_any_phase": 0.0019909,
+  "steps_per_second_while_training": 4.3784,
+  "seconds_per_rollout": 140.59,
+  "restarts": 0,
+  "restart_times_utc": [],
+  "pool_attempts": null,
+  "queue_state": null,
+  "done_line": null
+ },
+ "results": {
+  "evaluations": 30,
+  "score_first_evaluation": 0.10193,
+  "score_first_evaluation_at_step": 42,
+  "score_best": 0.97202,
+  "score_best_at_step": 16842,
+  "score_last": 0.92,
+  "score_last_at_step": 60942,
+  "score_mean_last_10": 0.9236,
+  "score_min_last_10": 0.87827,
+  "train_start_score_last": 0.8345,
+  "steps_to_0.5": 4242,
+  "epochs90_to_0.5": 101.0,
+  "steps_to_0.8": 4242,
+  "epochs90_to_0.8": 101.0,
+  "steps_to_0.9": 4242,
+  "epochs90_to_0.9": 101.0,
+  "train_loss_first_epoch": 0.23482,
+  "train_loss_last_epoch": 0.00098892,
+  "val_loss_first": 0.22045,
+  "val_loss_last": 0.023649,
+  "val_loss_min": 0.0086466,
+  "action_error_last": 24.568,
+  "grad_norm_max": 10.395,
+  "nonfinite_steps": 0
+ },
+ "evaluations": {
+  "columns": [
+   "global_step",
+   "epoch",
+   "test_mean_score",
+   "train_mean_score"
+  ],
+  "rows": [
+   [
+    41,
+    0,
+    0.10193,
+    0.10992
+   ],
+   [
+    2141,
+    50,
+    0.38208,
+    0.29068
+   ],
+   [
+    4241,
+    100,
+    0.91208,
+    0.9591
+   ],
+   [
+    6341,
+    150,
+    0.91566,
+    0.99412
+   ],
+   [
+    8441,
+    200,
+    0.90271,
+    0.99002
+   ],
+   [
+    10541,
+    250,
+    0.93785,
+    0.99346
+   ],
+   [
+    12641,
+    300,
+    0.9153,
+    0.8259
+   ],
+   [
+    14741,
+    350,
+    0.93574,
+    0.83362
+   ],
+   [
+    16841,
+    400,
+    0.97202,
+    0.82218
+   ],
+   [
+    18941,
+    450,
+    0.93416,
+    1.0
+   ],
+   [
+    21041,
+    500,
+    0.93404,
+    0.83312
+   ],
+   [
+    23141,
+    550,
+    0.95256,
+    0.82898
+   ],
+   [
+    25241,
+    600,
+    0.93671,
+    0.83556
+   ],
+   [
+    27341,
+    650,
+    0.95589,
+    0.83097
+   ],
+   [
+    29441,
+    700,
+    0.91737,
+    0.83171
+   ],
+   [
+    31541,
+    750,
+    0.91714,
+    0.83447
+   ],
+   [
+    33641,
+    800,
+    0.89306,
+    0.82824
+   ],
+   [
+    35741,
+    850,
+    0.93902,
+    0.83428
+   ],
+   [
+    37841,
+    900,
+    0.93974,
+    0.8332
+   ],
+   [
+    39941,
+    950,
+    0.93089,
+    0.83403
+   ],
+   [
+    42041,
+    1000,
+    0.91843,
+    0.83597
+   ],
+   [
+    44141,
+    1050,
+    0.93676,
+    0.8321
+   ],
+   [
+    46241,
+    1100,
+    0.93068,
+    0.8345
+   ],
+   [
+    48341,
+    1150,
+    0.95261,
+    0.83154
+   ],
+   [
+    50441,
+    1200,
+    0.87827,
+    0.82642
+   ],
+   [
+    52541,
+    1250,
+    0.92613,
+    0.83206
+   ],
+   [
+    54641,
+    1300,
+    0.93784,
+    0.83346
+   ],
+   [
+    56741,
+    1350,
+    0.91737,
+    0.8325
+   ],
+   [
+    58841,
+    1400,
+    0.91792,
+    0.83217
+   ],
+   [
+    60941,
+    1450,
+    0.92,
+    0.8345
+   ]
+  ]
+ },
+ "record_made_utc": "2026-11-17 13:01:40 UTC",
+ "url": "https://github.com/JustintheButton/wsws/tree/main/runs/a40_written_d_d90_s42",
+ "files": [
+  "README.md",
+  "run.json",
+  "curves.json",
+  "config.yaml",
+  "overrides.yaml",
+  "written_init_report.json",
+  "timing.jsonl.gz",
+  "d_oneshot.md"
+ ]
+}
