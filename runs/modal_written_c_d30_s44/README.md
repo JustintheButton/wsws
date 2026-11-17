@@ -1,12 +1,12 @@
 # modal_written_c_d30_s44
 
-State: **completed**. Record made 2026-11-17 17:39:22 UTC. This folder: https://github.com/JustintheButton/wsws/tree/main/runs/modal_written_c_d30_s44
+State: **completed**. Record made 2026-11-17 20:33:07 UTC. This folder: https://github.com/JustintheButton/wsws/tree/main/runs/modal_written_c_d30_s44
 
 ## What was run
 
 |  |  |
 |---|---|
-| condition | arm C: writer could probe short training runs |
+| condition | arm C: writer could probe short training runs (network written with 90-demo information, reused at this demo count) |
 | training demonstrations | 30 |
 | training seed | 44 |
 | starting weights | written |

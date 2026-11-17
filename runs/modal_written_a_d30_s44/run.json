@@ -2,9 +2,10 @@
  "name": "modal_written_a_d30_s44",
  "state": "completed",
  "condition": "a",
- "condition_label": "arm A: run records and probes",
+ "condition_label": "arm A: run records and probes (network written with 90-demo information, reused at this demo count)",
  "demos": 30,
  "seed": 44,
+ "written_with_information_of_demos": 90,
  "where": {
   "host_label": "Modal A10G",
   "hostname": null,
@@ -791,7 +792,7 @@
    ]
   ]
  },
- "record_made_utc": "2026-11-17 18:25:53 UTC",
+ "record_made_utc": "2026-11-17 20:32:40 UTC",
  "url": "https://github.com/JustintheButton/wsws/tree/main/runs/modal_written_a_d30_s44",
  "files": [
   "README.md",
