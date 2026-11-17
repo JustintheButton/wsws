@@ -1,10 +1,10 @@
-pool status at 2026-11-17 14:24:29 PST: 3 slots, 3 running, 132 pending
+pool status at 2026-11-17 15:24:33 PST: 3 slots, 3 running, 132 pending
 
 | run | state | attempts | epoch | evaluations | first four | best | mean of last 10 | hours so far |
 |---|---|---|---|---|---|---|---|---|
-| pc_random_d30_s42 | running | 2 | 11439 | 77 | 0.115 0.345 0.492 0.541 | 0.625 | 0.558 | 10.03 |
-| pc_random_d30_s43 | running | 2 | 11439 | 77 | 0.128 0.336 0.495 0.532 | 0.653 | 0.621 | 10.03 |
-| pc_random_d30_s44 | running | 2 | 11439 | 77 | 0.118 0.336 0.497 0.518 | 0.618 | 0.538 | 10.03 |
+| pc_random_d30_s42 | running | 2 | 12366 | 83 | 0.115 0.345 0.492 0.541 | 0.625 | 0.563 | 11.03 |
+| pc_random_d30_s43 | running | 2 | 12365 | 83 | 0.128 0.336 0.495 0.532 | 0.653 | 0.616 | 11.03 |
+| pc_random_d30_s44 | running | 2 | 12365 | 83 | 0.118 0.336 0.497 0.518 | 0.618 | 0.541 | 11.03 |
 | pc_sb101_random_d90_s42 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_sb101_random_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_sb101_random_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
