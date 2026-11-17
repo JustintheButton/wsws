@@ -1,6 +1,6 @@
 # Push-T runs
 
-One folder per run; each folder's README is the full table for that run (settings, machine, time, results) and the folder holds its result files. 14 runs, 2 completed.
+One folder per run; each folder's README is the full table for that run (settings, machine, time, results) and the folder holds its result files. 16 runs, 4 completed.
 
 | run | condition | demos | seed | machine | state | steps | validation every (steps) | started (UTC) | record made (UTC) | wall h | restarts | first score | best | mean last 10 | steps to 0.9 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -13,6 +13,8 @@ One folder per run; each folder's README is the full table for that run (setting
 | [a40_written_c_d90_s42](a40_written_c_d90_s42/) | c | 90 | 42 | iris6 A40 | running | 21041 | 42 | 2026-11-17 09:57 | 2026-11-17 13:01 | 3.05 | 0 | 0.124 | 0.938 | 0.830 | 6342 |
 | [a40_written_d_d90_s42](a40_written_d_d90_s42/) | d | 90 | 42 | iris6 A40 | running | 62797 | 42 | 2026-11-17 06:11 | 2026-11-17 13:01 | 6.83 | 0 | 0.102 | 0.972 | 0.924 | 4242 |
 | [a40_written_p_d90_s42](a40_written_p_d90_s42/) | p | 90 | 42 | iris6 A40 | running | 11613 | 42 | 2026-11-17 11:05 | 2026-11-17 13:01 | 1.94 | 0 | 0.190 | 0.190 | 0.126 | not reached |
+| [modal_written_a_d30_s44](modal_written_a_d30_s44/) | a | 30 | 44 | Modal A10G | completed | 210000 | 420 | 2026-11-17 12:32 | 2026-11-17 18:25 | 5.62 | 0 | 0.105 | 0.626 | 0.497 | not reached |
+| [modal_written_b_d30_s44](modal_written_b_d30_s44/) | b | 30 | 44 | Modal A10G | completed | 210000 | 420 | 2026-11-17 12:32 | 2026-11-17 18:26 | 5.59 | 0 | 0.129 | 0.594 | 0.495 | not reached |
 | [modal_written_c_d30_s44](modal_written_c_d30_s44/) | c | 30 | 44 | Modal A10G | completed | 210000 | 420 | 2026-11-17 12:32 | 2026-11-17 17:39 | 4.89 | 0 | 0.108 | 0.672 | 0.567 | not reached |
 | [modal_written_p_d30_s44](modal_written_p_d30_s44/) | p | 30 | 44 | Modal A10G | completed | 210000 | 420 | 2026-11-17 12:31 | 2026-11-17 17:39 | 4.92 | 1 | 0.220 | 0.220 | 0.098 | not reached |
 | [a40_random_d10_s42](a40_random_d10_s42/) | random | 10 | 42 | iris6 A40 | running | 2104 | 420 | 2026-11-17 12:38 | 2026-11-17 13:01 | 0.34 | 0 | 0.118 | 0.118 | 0.118 | not reached |
