@@ -1,0 +1,14 @@
+{
+ "base": "zero",
+ "statements": 115,
+ "read": 115,
+ "entries_written": 1351,
+ "numbers_written": 461,
+ "total_weights": 65245718,
+ "nonzero_weights": 1055,
+ "differs_from_random_init": 65231141,
+ "largest_abs": 56568.5,
+ "errors": [],
+ "reply": "/opt/wsw/pusht/written/p_plain.md",
+ "numbers_limit": 4000
+}
