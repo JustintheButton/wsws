@@ -1,0 +1,57 @@
+[
+ {
+  "condition": "p",
+  "demos": 90,
+  "seed": 42,
+  "network": "p_plain.md",
+  "job": "20261117-1053-pusht-plain-control",
+  "test_score": 0.2204,
+  "train_score": 0.2158,
+  "train_loss": 82.306,
+  "val_loss": 83.237
+ },
+ {
+  "condition": "p",
+  "demos": 90,
+  "seed": 43,
+  "network": "p_d90_s43.md",
+  "job": "20261118-1131-pusht-plain-own-aswritten",
+  "test_score": 0.318,
+  "train_score": 0.4161,
+  "train_loss": 83.82,
+  "val_loss": 84.667
+ },
+ {
+  "condition": "p",
+  "demos": 90,
+  "seed": 44,
+  "network": "p_d90_s44.md",
+  "job": "20261118-1131-pusht-plain-own-aswritten",
+  "test_score": 0.5303,
+  "train_score": 0.5847,
+  "train_loss": 45.707,
+  "val_loss": 45.101
+ },
+ {
+  "condition": "p",
+  "demos": 90,
+  "seed": 45,
+  "network": "p_d90_s45.md",
+  "job": "20261118-1131-pusht-plain-own-aswritten",
+  "test_score": 0.4414,
+  "train_score": 0.4739,
+  "train_loss": 82.484,
+  "val_loss": 82.399
+ },
+ {
+  "condition": "p",
+  "demos": 90,
+  "seed": 46,
+  "network": "p_d90_s46.md",
+  "job": "20261118-1131-pusht-plain-own-aswritten",
+  "test_score": 0.6013,
+  "train_score": 0.6476,
+  "train_loss": 83.633,
+  "val_loss": 84.209
+ }
+]
