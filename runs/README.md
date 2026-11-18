@@ -21,6 +21,16 @@ Contents: [1. Conditions](#1-conditions) · [2. Full-length runs](#2-full-length
 
 Scores are test coverage (`test/mean_score`, 0 to 1), the mean over the test episodes of one evaluation.
 
+**Training the probing writers used.** Arms C and A write a candidate network, have it trained for a short while, read the curves and revise. Each probe trains the candidate on the probe seeds 1000 and 1001 (never the seeds of the runs on this page). These steps are a one-time cost of writing the network, on top of every run that starts from it; the files are in [`requests/`](../requests) and [`results/`](../results).
+
+| writer | demonstrations | probes | steps on seed 1000 | steps on seed 1001 | total steps | as a share of one 210,000-step run | longest probe (steps per seed) | wall time (min) |
+|---|---|---|---|---|---|---|---|---|
+| C: probes | 90 | 6 | 10,500 | 10,500 | **21,000** | 10% | 3,150 | 125 |
+| A: run records and probes | 90 | 6 | 10,500 | 10,500 | **21,000** | 10% | 4,200 | 32 |
+| C: probes (network written for this demo count) | 30 | 5 | 9,450 | 9,450 | **18,900** | 9% | 4,200 | 74 |
+| A: run records and probes (network written for this demo count) | 30 | 4 | 10,500 | 10,500 | **21,000** | 10% | 4,200 | 65 |
+| C: probes (network written for this demo count) | 10 | 5 | 9,450 | 9,450 | **18,900** | 9% | 3,150 | 76 |
+
 ## 2. Full-length runs (210,000 gradient steps)
 
 Each cell is one run: the mean of its last 10 evaluations. *Italic with a percentage* = still training, the score so far (not a final result; a number without a link has no record folder yet). The last column averages the completed runs only.
