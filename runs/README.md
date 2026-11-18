@@ -1,24 +1,166 @@
-# Push-T runs
+# Push-T results
 
-One folder per run; each folder's README is the full table for that run (settings, machine, time, results) and the folder holds its result files. 78 runs, 66 completed; 53 of them belong to the short-budget sweep, listed in the second half of this page.
+Every training run of the Push-T experiment (Diffusion Policy, the authors' CNN network; the starting weights are either the usual random draw or written by a language model). Each number links to that run's folder, whose README is the full record of the run (settings, machine, time, results) next to its result files.
 
-## Full-length runs
+**78 runs recorded: 66 completed, 12 still training (and 4 more training without a record yet).** 25 full-length runs (section 2), 53 short-budget runs (section 3). Latest record made 2026-11-18 05:25 UTC.
+
+Contents: [1. Conditions](#1-conditions) · [2. Full-length runs](#2-full-length-runs-210000-gradient-steps) · [3. Short-budget sweep](#3-short-budget-sweep-90-demonstrations) · [4. Every run, one row each](#4-every-run-one-row-each)
+
+## 1. Conditions
+
+| condition | what the writer of the starting weights had | group |
+|---|---|---|
+| `random` | random start (control) | no writer |
+| `d` | arm D: written in one shot, no tools | writer needs no finished run |
+| `e` | arm E: writer saw the training demonstrations of its setting | writer needs no finished run |
+| `c` | arm C: writer could probe short training runs | writer needs no finished run |
+| `b` | arm B: writer saw baseline run records | writer reads finished runs |
+| `a` | arm A: run records and probes | writer reads finished runs |
+| `f` | arm F: writer saw the pilot's written networks and curves | writer reads finished runs |
+| `p` | plain written control (writer not told about training) | control: writer not told about training |
+
+Scores are test coverage (`test/mean_score`, 0 to 1), the mean over the test episodes of one evaluation.
+
+## 2. Full-length runs (210,000 gradient steps)
+
+Each cell is one run: the mean of its last 10 evaluations. *Italic with a percentage* = still training, the score so far (not a final result; a number without a link has no record folder yet). The last column averages the completed runs only.
+
+### 90 demonstrations (4 runs completed, 10 training)
+
+**Final score**
+
+| condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 | mean (runs) |
+|---|---|---|---|---|---|---|
+| random start | *[0.895](a40_random_d90_s42/) at 64% (a40)*<br>[0.928](ws17_random_d90_s42/) (ws17) | [0.846](ws17_random_d90_s43/) | *[0.919](a40_random_d90_s44/) at 64%* | *[0.873](a40_random_d90_s45/) at 64%* | *[0.905](a40_random_d90_s46/) at 65%* | **0.887** (2) |
+| D: one shot, no tools | *[0.920](a40_written_d_d90_s42/) at 61%* | [0.933](ws17_written_d_d90_s43/) |  |  |  | **0.933** (1) |
+| C: probes | *[0.911](a40_written_c_d90_s42/) at 42%* | *0.757 at 5%* |  |  |  |  |
+| B: run records | *[0.925](a40_written_b_d90_s42/) at 55%* | [0.920](ws17_written_b_d90_s43/) |  |  |  | **0.920** (1) |
+| A: run records and probes | *[0.938](a40_written_a_d90_s42/) at 40%* |  |  |  |  |  |
+| plain control: writer not told about training | *[0.116](a40_written_p_d90_s42/) at 37%* |  |  |  |  |  |
+
+**Early score: the evaluation at about 2,100 steps (1% of the run)**
+
+| condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 | mean (runs) |
+|---|---|---|---|---|---|---|
+| random start | [0.268](a40_random_d90_s42/) (a40)<br>[0.269](ws17_random_d90_s42/) (ws17) | [0.250](ws17_random_d90_s43/) | [0.305](a40_random_d90_s44/) | [0.280](a40_random_d90_s45/) | [0.286](a40_random_d90_s46/) | **0.277** (6) |
+| D: one shot, no tools | [0.382](a40_written_d_d90_s42/) | [0.381](ws17_written_d_d90_s43/) |  |  |  | **0.381** (2) |
+| C: probes | [0.806](a40_written_c_d90_s42/) | 0.819 |  |  |  | **0.813** (2) |
+| B: run records | [0.878](a40_written_b_d90_s42/) | [0.872](ws17_written_b_d90_s43/) |  |  |  | **0.875** (2) |
+| A: run records and probes | [0.870](a40_written_a_d90_s42/) |  |  |  |  | **0.870** (1) |
+| plain control: writer not told about training | [0.140](a40_written_p_d90_s42/) |  |  |  |  | **0.140** (1) |
+
+### 30 demonstrations (9 runs completed, 1 training)
+
+**Final score**
+
+| condition | seed 42 | seed 43 | seed 44 | mean (runs) |
+|---|---|---|---|---|
+| random start | [0.546](pc_random_d30_s42/) | [0.598](pc_random_d30_s43/) | [0.512](pc_random_d30_s44/) | **0.552** (3) |
+| E: saw the demonstrations |  |  | [0.500](modal_written_e_d30_s44/) | **0.500** (1) |
+| C: probes (network written for 90 demos) |  |  | [0.567](modal_written_c_d30_s44/) | **0.567** (1) |
+| C: probes (network written for this demo count) |  |  | *0.556 at 6%* |  |
+| B: run records (network written for 90 demos) |  |  | [0.495](modal_written_b_d30_s44/) | **0.495** (1) |
+| A: run records and probes (network written for 90 demos) |  |  | [0.497](modal_written_a_d30_s44/) | **0.497** (1) |
+| F: saw the pilot's networks and curves (network written for 90 demos) |  |  | [0.533](modal_written_f_d30_s44/) | **0.533** (1) |
+| plain control: writer not told about training |  |  | [0.098](modal_written_p_d30_s44/) | **0.098** (1) |
+
+**Early score: the evaluation at about 2,100 steps (1% of the run)**
+
+| condition | seed 42 | seed 43 | seed 44 | mean (runs) |
+|---|---|---|---|---|
+| random start | [0.345](pc_random_d30_s42/) | [0.336](pc_random_d30_s43/) | [0.336](pc_random_d30_s44/) | **0.339** (3) |
+| E: saw the demonstrations |  |  | [0.607](modal_written_e_d30_s44/) | **0.607** (1) |
+| C: probes (network written for 90 demos) |  |  | [0.617](modal_written_c_d30_s44/) | **0.617** (1) |
+| C: probes (network written for this demo count) |  |  | 0.648 | **0.648** (1) |
+| B: run records (network written for 90 demos) |  |  | [0.568](modal_written_b_d30_s44/) | **0.568** (1) |
+| A: run records and probes (network written for 90 demos) |  |  | [0.530](modal_written_a_d30_s44/) | **0.530** (1) |
+| F: saw the pilot's networks and curves (network written for 90 demos) |  |  | [0.609](modal_written_f_d30_s44/) | **0.609** (1) |
+| plain control: writer not told about training |  |  | [0.189](modal_written_p_d30_s44/) | **0.189** (1) |
+
+### 10 demonstrations (0 runs completed, 5 training)
+
+**Final score**
+
+| condition | seed 42 | seed 43 | seed 44 | mean (runs) |
+|---|---|---|---|---|
+| random start | *[0.320](a40_random_d10_s42/) at 38%* | *[0.315](a40_random_d10_s43/) at 38%* | *[0.362](a40_random_d10_s44/) at 38%* |  |
+| D: one shot, no tools | *0.376 at 35%* |  |  |  |
+| B: run records (network written for 90 demos) | *0.410 at 35%* |  |  |  |
+
+**Early score: the evaluation at about 2,100 steps (1% of the run)**
+
+| condition | seed 42 | seed 43 | seed 44 | mean (runs) |
+|---|---|---|---|---|
+| random start | [0.229](a40_random_d10_s42/) | [0.238](a40_random_d10_s43/) | [0.169](a40_random_d10_s44/) | **0.212** (3) |
+| D: one shot, no tools | 0.259 |  |  | **0.259** (1) |
+| B: run records (network written for 90 demos) | 0.362 |  |  | **0.362** (1) |
+
+## 3. Short-budget sweep (90 demonstrations)
+
+Each run trains for the stated number of gradient steps in total, with its own learning-rate schedule (cosine to zero at the run's last step; warm-up 10% of the budget, at most 500 steps), and is scored at its last step. 53 runs finished.
+
+![Score at the last step against training budget, one line per condition](sweep.png)
+
+Mean score at the last step over the finished seeds (number of seeds; lowest to highest):
+
+| condition | 462 steps | 1,092 steps | 2,142 steps |
+|---|---|---|---|
+| random start | **0.135** (5; 0.12 to 0.15) | **0.247** (5; 0.21 to 0.27) | **0.227** (1; 0.23 to 0.23) |
+| D: one shot, no tools | **0.273** (5; 0.23 to 0.31) | **0.319** (5; 0.30 to 0.36) | **0.350** (1; 0.35 to 0.35) |
+| C: probes | **0.252** (5; 0.23 to 0.28) | **0.326** (5; 0.27 to 0.35) |  |
+| B: run records | **0.236** (5; 0.19 to 0.29) | **0.652** (5; 0.55 to 0.69) | **0.835** (1; 0.84 to 0.84) |
+| A: run records and probes | **0.283** (5; 0.24 to 0.32) | **0.742** (5; 0.68 to 0.80) |  |
+| *random start in the full-length runs, read at the same step* |  |  | *0.277 (6)* |
+
+One run per cell (score at the last step):
+
+**462 steps**
+
+| condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 |
+|---|---|---|---|---|---|
+| random start | [0.134](pc_sb11_random_d90_s42/) | [0.134](pc_sb11_random_d90_s43/) | [0.118](pc_sb11_random_d90_s44/) | [0.154](pc_sb11_random_d90_s45/) | [0.133](pc_sb11_random_d90_s46/) |
+| D: one shot, no tools | [0.305](pc_sb11_written_d_d90_s42/) | [0.234](pc_sb11_written_d_d90_s43/) | [0.289](pc_sb11_written_d_d90_s44/) | [0.285](pc_sb11_written_d_d90_s45/) | [0.253](pc_sb11_written_d_d90_s46/) |
+| C: probes | [0.267](pc_sb11_written_c_d90_s42/) | [0.240](pc_sb11_written_c_d90_s43/) | [0.244](pc_sb11_written_c_d90_s44/) | [0.280](pc_sb11_written_c_d90_s45/) | [0.228](pc_sb11_written_c_d90_s46/) |
+| B: run records | [0.220](pc_sb11_written_b_d90_s42/) | [0.234](pc_sb11_written_b_d90_s43/) | [0.286](pc_sb11_written_b_d90_s44/) | [0.193](pc_sb11_written_b_d90_s45/) | [0.245](pc_sb11_written_b_d90_s46/) |
+| A: run records and probes | [0.242](pc_sb11_written_a_d90_s42/) | [0.279](pc_sb11_written_a_d90_s43/) | [0.256](pc_sb11_written_a_d90_s44/) | [0.318](pc_sb11_written_a_d90_s45/) | [0.321](pc_sb11_written_a_d90_s46/) |
+
+**1,092 steps**
+
+| condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 |
+|---|---|---|---|---|---|
+| random start | [0.213](pc_sb26_random_d90_s42/) | [0.248](pc_sb26_random_d90_s43/) | [0.267](pc_sb26_random_d90_s44/) | [0.262](pc_sb26_random_d90_s45/) | [0.247](pc_sb26_random_d90_s46/) |
+| D: one shot, no tools | [0.322](pc_sb26_written_d_d90_s42/) | [0.361](pc_sb26_written_d_d90_s43/) | [0.314](pc_sb26_written_d_d90_s44/) | [0.298](pc_sb26_written_d_d90_s45/) | [0.302](pc_sb26_written_d_d90_s46/) |
+| C: probes | [0.347](pc_sb26_written_c_d90_s42/) | [0.330](pc_sb26_written_c_d90_s43/) | [0.337](pc_sb26_written_c_d90_s44/) | [0.347](pc_sb26_written_c_d90_s45/) | [0.269](pc_sb26_written_c_d90_s46/) |
+| B: run records | [0.679](pc_sb26_written_b_d90_s42/) | [0.648](pc_sb26_written_b_d90_s43/) | [0.689](pc_sb26_written_b_d90_s44/) | [0.691](pc_sb26_written_b_d90_s45/) | [0.552](pc_sb26_written_b_d90_s46/) |
+| A: run records and probes | [0.742](pc_sb26_written_a_d90_s42/) | [0.685](pc_sb26_written_a_d90_s43/) | [0.801](pc_sb26_written_a_d90_s44/) | [0.739](pc_sb26_written_a_d90_s45/) | [0.742](pc_sb26_written_a_d90_s46/) |
+
+**2,142 steps**
+
+| condition | seed 42 |
+|---|---|
+| random start | [0.227](pc_sb51_random_d90_s42/) |
+| D: one shot, no tools | [0.350](pc_sb51_written_d_d90_s42/) |
+| B: run records | [0.835](pc_sb51_written_b_d90_s42/) |
+
+## 4. Every run, one row each
+
+<details><summary>Full-length runs</summary>
 
 | run | condition | demos | seed | machine | state | steps done | planned | validation every (steps) | started (UTC) | record made (UTC) | wall h | restarts | first score | best | last | mean last 10 | steps to 0.9 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [a40_random_d90_s42](a40_random_d90_s42/) | random | 90 | 42 | iris6 A40 | running | 69215 | 210000 | 42 | 2026-11-17 05:49 | 2026-11-17 13:01 | 7.20 | 0 | 0.116 | 0.932 | 0.896 | 0.894 | 14742 |
+| [a40_random_d90_s42](a40_random_d90_s42/) | random | 90 | 42 | iris6 A40 | running | 135430 | 210000 | 42 | 2026-11-17 05:49 | 2026-11-17 13:01 | 7.20 | 0 | 0.116 | 0.932 | 0.896 | 0.895 | 14742 |
 | [ws17_random_d90_s42](ws17_random_d90_s42/) | random | 90 | 42 | ws17 RTX A5000 | completed | 210000 | 210000 | 42 | 2026-11-17 05:33 | 2026-11-17 17:37 | 11.74 | 0 | 0.116 | 0.970 | 0.934 | 0.928 | 6342 |
 | [ws17_random_d90_s43](ws17_random_d90_s43/) | random | 90 | 43 | ws17 RTX A5000 | completed | 210000 | 210000 | 42 | 2026-11-17 05:33 | 2026-11-17 17:37 | 11.74 | 0 | 0.110 | 0.956 | 0.831 | 0.846 | 8442 |
-| [a40_random_d90_s44](a40_random_d90_s44/) | random | 90 | 44 | iris6 A40 | running | 68627 | 210000 | 42 | 2026-11-17 05:49 | 2026-11-17 13:01 | 7.20 | 0 | 0.124 | 0.937 | 0.897 | 0.917 | 12642 |
-| [a40_random_d90_s45](a40_random_d90_s45/) | random | 90 | 45 | iris6 A40 | running | 68627 | 210000 | 42 | 2026-11-17 05:49 | 2026-11-17 13:01 | 7.20 | 0 | 0.108 | 0.936 | 0.887 | 0.889 | 8442 |
-| [a40_random_d90_s46](a40_random_d90_s46/) | random | 90 | 46 | iris6 A40 | running | 69276 | 210000 | 42 | 2026-11-17 05:49 | 2026-11-17 13:01 | 7.20 | 0 | 0.125 | 0.934 | 0.897 | 0.906 | 10542 |
-| [a40_written_d_d90_s42](a40_written_d_d90_s42/) | d | 90 | 42 | iris6 A40 | running | 62797 | 210000 | 42 | 2026-11-17 06:11 | 2026-11-17 13:01 | 6.83 | 0 | 0.102 | 0.972 | 0.920 | 0.924 | 4242 |
+| [a40_random_d90_s44](a40_random_d90_s44/) | random | 90 | 44 | iris6 A40 | running | 134873 | 210000 | 42 | 2026-11-17 05:49 | 2026-11-17 13:01 | 7.20 | 0 | 0.124 | 0.937 | 0.897 | 0.919 | 12642 |
+| [a40_random_d90_s45](a40_random_d90_s45/) | random | 90 | 45 | iris6 A40 | running | 134861 | 210000 | 42 | 2026-11-17 05:49 | 2026-11-17 13:01 | 7.20 | 0 | 0.108 | 0.936 | 0.887 | 0.873 | 8442 |
+| [a40_random_d90_s46](a40_random_d90_s46/) | random | 90 | 46 | iris6 A40 | running | 135492 | 210000 | 42 | 2026-11-17 05:49 | 2026-11-17 13:01 | 7.20 | 0 | 0.125 | 0.934 | 0.897 | 0.905 | 10542 |
+| [a40_written_d_d90_s42](a40_written_d_d90_s42/) | d | 90 | 42 | iris6 A40 | running | 128996 | 210000 | 42 | 2026-11-17 06:11 | 2026-11-17 13:01 | 6.83 | 0 | 0.102 | 0.972 | 0.920 | 0.920 | 4242 |
 | [ws17_written_d_d90_s43](ws17_written_d_d90_s43/) | d | 90 | 43 | ws17 RTX A5000 | completed | 210000 | 210000 | 42 | 2026-11-17 17:21 | 2026-11-18 03:05 | 9.70 | 0 | 0.100 | 0.957 | 0.946 | 0.933 | 8442 |
-| [a40_written_c_d90_s42](a40_written_c_d90_s42/) | c | 90 | 42 | iris6 A40 | running | 21041 | 210000 | 42 | 2026-11-17 09:57 | 2026-11-17 13:01 | 3.05 | 0 | 0.124 | 0.938 | 0.927 | 0.830 | 6342 |
-| [a40_written_b_d90_s42](a40_written_b_d90_s42/) | b | 90 | 42 | iris6 A40 | running | 49415 | 210000 | 42 | 2026-11-17 07:15 | 2026-11-17 13:01 | 5.77 | 0 | 0.123 | 0.940 | 0.919 | 0.927 | 10542 |
+| [a40_written_c_d90_s42](a40_written_c_d90_s42/) | c | 90 | 42 | iris6 A40 | running | 87401 | 210000 | 42 | 2026-11-17 09:57 | 2026-11-17 13:01 | 3.05 | 0 | 0.124 | 0.938 | 0.927 | 0.911 | 6342 |
+| [a40_written_b_d90_s42](a40_written_b_d90_s42/) | b | 90 | 42 | iris6 A40 | running | 115617 | 210000 | 42 | 2026-11-17 07:15 | 2026-11-17 13:01 | 5.77 | 0 | 0.123 | 0.940 | 0.919 | 0.925 | 10542 |
 | [ws17_written_b_d90_s43](ws17_written_b_d90_s43/) | b | 90 | 43 | ws17 RTX A5000 | completed | 210000 | 210000 | 42 | 2026-11-17 17:21 | 2026-11-18 03:05 | 9.70 | 0 | 0.128 | 0.958 | 0.922 | 0.920 | 10542 |
-| [a40_written_a_d90_s42](a40_written_a_d90_s42/) | a | 90 | 42 | iris6 A40 | running | 18684 | 210000 | 42 | 2026-11-17 10:14 | 2026-11-17 13:01 | 2.79 | 0 | 0.120 | 0.915 | 0.915 | 0.814 | 4242 |
-| [a40_written_p_d90_s42](a40_written_p_d90_s42/) | p | 90 | 42 | iris6 A40 | running | 11613 | 210000 | 42 | 2026-11-17 11:05 | 2026-11-17 13:01 | 1.94 | 0 | 0.190 | 0.190 | 0.088 | 0.126 | not reached |
+| [a40_written_a_d90_s42](a40_written_a_d90_s42/) | a | 90 | 42 | iris6 A40 | running | 84881 | 210000 | 42 | 2026-11-17 10:14 | 2026-11-17 13:01 | 2.79 | 0 | 0.120 | 0.915 | 0.915 | 0.938 | 4242 |
+| [a40_written_p_d90_s42](a40_written_p_d90_s42/) | p | 90 | 42 | iris6 A40 | running | 77867 | 210000 | 42 | 2026-11-17 11:05 | 2026-11-17 13:01 | 1.94 | 0 | 0.190 | 0.190 | 0.088 | 0.116 | not reached |
 | [pc_random_d30_s42](pc_random_d30_s42/) | random | 30 | 42 | PC RTX 5070 Ti | completed | 210000 | 210000 | 420 | 2026-11-17 12:22 | 2026-11-18 02:25 | 13.64 | 1 | 0.115 | 0.625 | 0.570 | 0.546 | not reached |
 | [pc_random_d30_s43](pc_random_d30_s43/) | random | 30 | 43 | PC RTX 5070 Ti | completed | 210000 | 210000 | 420 | 2026-11-17 12:22 | 2026-11-18 02:25 | 13.64 | 1 | 0.128 | 0.653 | 0.576 | 0.598 | not reached |
 | [pc_random_d30_s44](pc_random_d30_s44/) | random | 30 | 44 | PC RTX 5070 Ti | completed | 210000 | 210000 | 420 | 2026-11-17 12:22 | 2026-11-18 02:25 | 13.64 | 1 | 0.118 | 0.618 | 0.510 | 0.512 | not reached |
@@ -28,21 +170,13 @@ One folder per run; each folder's README is the full table for that run (setting
 | [modal_written_a_d30_s44](modal_written_a_d30_s44/) | a (90-demo network) | 30 | 44 | Modal A10G | completed | 210000 | 210000 | 420 | 2026-11-17 12:32 | 2026-11-17 20:32 | 5.62 | 0 | 0.105 | 0.626 | 0.495 | 0.497 | not reached |
 | [modal_written_f_d30_s44](modal_written_f_d30_s44/) | f (90-demo network) | 30 | 44 | Modal A10G | completed | 210000 | 210000 | 420 | 2026-11-17 15:50 | 2026-11-17 20:46 | 4.88 | 0 | 0.113 | 0.620 | 0.522 | 0.533 | not reached |
 | [modal_written_p_d30_s44](modal_written_p_d30_s44/) | p | 30 | 44 | Modal A10G | completed | 210000 | 210000 | 420 | 2026-11-17 12:31 | 2026-11-17 17:39 | 4.92 | 1 | 0.220 | 0.220 | 0.107 | 0.098 | not reached |
-| [a40_random_d10_s42](a40_random_d10_s42/) | random | 10 | 42 | iris6 A40 | running | 2104 | 210000 | 420 | 2026-11-17 12:38 | 2026-11-17 13:01 | 0.34 | 0 | 0.118 | 0.118 | 0.118 | 0.118 | not reached |
-| [a40_random_d10_s43](a40_random_d10_s43/) | random | 10 | 43 | iris6 A40 | running | 2104 | 210000 | 420 | 2026-11-17 12:38 | 2026-11-17 13:01 | 0.34 | 0 | 0.113 | 0.113 | 0.113 | 0.113 | not reached |
-| [a40_random_d10_s44](a40_random_d10_s44/) | random | 10 | 44 | iris6 A40 | running | 2104 | 210000 | 420 | 2026-11-17 12:38 | 2026-11-17 13:01 | 0.34 | 0 | 0.123 | 0.123 | 0.123 | 0.123 | not reached |
+| [a40_random_d10_s42](a40_random_d10_s42/) | random | 10 | 42 | iris6 A40 | running | 79441 | 210000 | 420 | 2026-11-17 12:38 | 2026-11-17 13:01 | 0.34 | 0 | 0.118 | 0.118 | 0.118 | 0.320 | not reached |
+| [a40_random_d10_s43](a40_random_d10_s43/) | random | 10 | 43 | iris6 A40 | running | 79384 | 210000 | 420 | 2026-11-17 12:38 | 2026-11-17 13:01 | 0.34 | 0 | 0.113 | 0.113 | 0.113 | 0.315 | not reached |
+| [a40_random_d10_s44](a40_random_d10_s44/) | random | 10 | 44 | iris6 A40 | running | 79384 | 210000 | 420 | 2026-11-17 12:38 | 2026-11-17 13:01 | 0.34 | 0 | 0.123 | 0.123 | 0.123 | 0.362 | not reached |
 
-## Short-budget sweep
+</details>
 
-Each run trains for the stated number of gradient steps in total, with its own learning-rate schedule (cosine to zero at the run's last step, warm-up as listed per run), and is scored at its last step. Cells: mean score at the last step over the finished seeds (number of seeds; lowest to highest).
-
-| condition | group | 462 steps | 1092 steps | 2142 steps |
-|---|---|---|---|---|
-| random | no writer | 0.135 (5; 0.12 to 0.15) | 0.247 (5; 0.21 to 0.27) | 0.227 (1; 0.23 to 0.23) |
-| d | writer needs no finished run | 0.273 (5; 0.23 to 0.31) | 0.319 (5; 0.30 to 0.36) | 0.350 (1; 0.35 to 0.35) |
-| c | writer needs no finished run | 0.252 (5; 0.23 to 0.28) | 0.326 (5; 0.27 to 0.35) |  |
-| b | writer reads finished runs | 0.236 (5; 0.19 to 0.29) | 0.652 (5; 0.55 to 0.69) | 0.835 (1; 0.84 to 0.84) |
-| a | writer reads finished runs | 0.283 (5; 0.24 to 0.32) | 0.742 (5; 0.68 to 0.80) |  |
+<details><summary>Short-budget sweep runs</summary>
 
 | run | condition | seed | budget (steps) | warm-up (steps) | evaluation every (steps) | machine | state | steps done | started (UTC) | wall min | restarts | first score | best | score at last step |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -99,3 +233,6 @@ Each run trains for the stated number of gradient steps in total, with its own l
 | [pc_sb51_random_d90_s42](pc_sb51_random_d90_s42/) | random | 42 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 04:32 | 34.6 | 0 | 0.106 | 0.254 | 0.227 |
 | [pc_sb51_written_d_d90_s42](pc_sb51_written_d_d90_s42/) | d | 42 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 04:50 | 30.7 | 0 | 0.104 | 0.356 | 0.350 |
 | [pc_sb51_written_b_d90_s42](pc_sb51_written_b_d90_s42/) | b | 42 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 04:51 | 30.7 | 0 | 0.123 | 0.916 | 0.835 |
+
+</details>
+
