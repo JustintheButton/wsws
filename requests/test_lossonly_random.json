@@ -1,0 +1,1 @@
+{"id": "test_lossonly_random", "epochs": 25, "reply": "random", "demos": 90, "limit": 4000, "loss_only": true, "submitted": 1794991650.8526878}
