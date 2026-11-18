@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 1118,
+ "read": 1118,
+ "entries_written": 2270390,
+ "numbers_written": 2077,
+ "total_weights": 65245718,
+ "nonzero_weights": 63026825,
+ "differs_from_random_init": 2213053,
+ "largest_abs": 1022.5700073242188,
+ "errors": [],
+ "reply": "/iris/u/aneeshm/justin/runs/20261118-0520-pusht-ws17-am-d30-add/code/pusht/written/a_all_d30.md",
+ "numbers_limit": 4000
+}

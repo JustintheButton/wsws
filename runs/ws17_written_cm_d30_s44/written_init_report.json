@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 827,
+ "read": 827,
+ "entries_written": 1556162,
+ "numbers_written": 983,
+ "total_weights": 65245718,
+ "nonzero_weights": 63685180,
+ "differs_from_random_init": 1553437,
+ "largest_abs": 5000.0,
+ "errors": [],
+ "reply": "/iris/u/aneeshm/justin/runs/20261118-0055-pusht-ws17-cm-d30-add/code/pusht/written/c_probe_d30.md",
+ "numbers_limit": 4000
+}
