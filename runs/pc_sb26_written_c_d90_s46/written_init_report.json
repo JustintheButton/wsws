@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 478,
+ "read": 478,
+ "entries_written": 1305553,
+ "numbers_written": 486,
+ "total_weights": 65245718,
+ "nonzero_weights": 63927458,
+ "differs_from_random_init": 1304742,
+ "largest_abs": 16.0,
+ "errors": [],
+ "reply": "/home/justin/justin-jobs/code/pusht/written/c_probe.md",
+ "numbers_limit": 4000
+}
