@@ -1,0 +1,274 @@
+{
+ "name": "pc_w_sb51_written_d_d90_s43",
+ "state": "completed",
+ "condition": "d",
+ "condition_label": "arm D: written in one shot, no tools",
+ "demos": 90,
+ "seed": 43,
+ "sweep_budget_epochs": 51,
+ "where": {
+  "host_label": "PC RTX 5070 Ti",
+  "hostname": "DESKTOP-OJLBDBK",
+  "gpus": [
+   "NVIDIA GeForce RTX 5070 Ti, 16303 MiB, 610.88"
+  ],
+  "torch": "2.7.1+cu128",
+  "python": "3.9.25",
+  "note": "up to 3 runs shared the GPU; no MPS; paused while Valorant is open",
+  "run_dir": "/home/justin/wsw_dp/runs/pc_w_sb51_written_d_d90_s43",
+  "record_made_from_fetched_files": false,
+  "checkpoint": "none kept, by design (checkpoint.save_last_ckpt=False): the run is reproducible in minutes",
+  "checkpoint_bytes": null
+ },
+ "start": {
+  "kind": "written",
+  "reply_file": "d_d90_s43.md",
+  "reply_sha256": "a065f56b7d912b70d4e6a9d7572ca181b9efeab319dd10624d7560c672de3e91",
+  "reply_sha256_of": "the file the run was started with",
+  "written_init_report": {
+   "base": "random_init",
+   "statements": 381,
+   "read": 381,
+   "entries_written": 319752,
+   "numbers_written": 469,
+   "total_weights": 65245718,
+   "nonzero_weights": 64918464,
+   "differs_from_random_init": 318158,
+   "largest_abs": 2.2049999237060547,
+   "reply": "/home/justin/justin-jobs/code/pusht/written/own/d_d90_s43.md",
+   "numbers_limit": 4000
+  },
+  "written_init_errors": 0
+ },
+ "settings": {
+  "config name": "train_diffusion_unet_lowdim",
+  "training seed": 43,
+  "training demonstrations (max_train_episodes)": 90,
+  "dataset seed": 42,
+  "validation share of episodes": 0.02,
+  "epochs": 51,
+  "batch size": 256,
+  "evaluation every (epochs)": 5,
+  "checkpoint every (epochs)": 50,
+  "keep the last checkpoint": false,
+  "validation every (epochs)": 1,
+  "sampling diagnostic every (epochs)": 5,
+  "learning rate": 0.0001,
+  "weight decay": 1e-06,
+  "betas": [
+   0.95,
+   0.999
+  ],
+  "lr schedule": "cosine",
+  "lr warmup steps": 214,
+  "gradient accumulation": 1,
+  "EMA of weights": true,
+  "horizon / observation steps / action steps": [
+   16,
+   2,
+   8
+  ],
+  "diffusion steps (training / inference)": [
+   100,
+   100
+  ],
+  "U-Net widths": [
+   256,
+   512,
+   1024
+  ],
+  "test episodes per evaluation": 50,
+  "test start seed": 100000,
+  "train-start episodes per evaluation": 6,
+  "episode length limit": 300,
+  "data loader workers (train / validation)": [
+   0,
+   0
+  ],
+  "device": "cuda:0",
+  "workspace class": "wsw_workspace.TrainWSW"
+ },
+ "overrides": [
+  "- training.seed=43",
+  "- training.device=cuda:0",
+  "- logging.mode=offline",
+  "- task.dataset.zarr_path=/home/justin/wsw_dp/data/pusht/pusht_cchi_v7_replay.zarr",
+  "- task.env_runner.n_train_vis=0",
+  "- task.env_runner.n_test_vis=0",
+  "- checkpoint.topk.k=1",
+  "- dataloader.num_workers=0",
+  "- val_dataloader.num_workers=0",
+  "- _target_=wsw_workspace.TrainWSW",
+  "- training.num_epochs=51",
+  "- training.rollout_every=5",
+  "- training.lr_warmup_steps=214",
+  "- checkpoint.save_last_ckpt=False",
+  ""
+ ],
+ "steps": {
+  "done": 2142,
+  "planned": 2142,
+  "per_epoch": 42,
+  "epochs_done": 51,
+  "epochs_planned": 51
+ },
+ "observed": {
+  "rows": 2142,
+  "validation_every_steps": 42,
+  "validation_spacing_exceptions": 0,
+  "validations": 51,
+  "evaluation_every_steps": 210,
+  "evaluation_spacing_exceptions": 0,
+  "sampling_every_steps": 210,
+  "sampling_spacing_exceptions": 0,
+  "sampling_diagnostics": 11,
+  "lr_peak": 0.0001,
+  "lr_peak_step": 213,
+  "lr_last": 0.0,
+  "first_10_train_losses": [
+   0.22193,
+   0.22347,
+   0.22578,
+   0.22133,
+   0.22506,
+   0.2283,
+   0.22413,
+   0.22851,
+   0.2221,
+   0.2272
+  ]
+ },
+ "time": {
+  "started_utc": "2026-11-18 10:20:25 UTC",
+  "ended_utc": "2026-11-18 10:55:48 UTC",
+  "log_last_written_utc": "2026-11-18 10:55:48 UTC",
+  "wall_hours": 0.58964,
+  "hours_training_steps": 0.10447,
+  "hours_rollouts": 0.4443,
+  "hours_validation": 0.029348,
+  "hours_sampling_diagnostic": 0.011503,
+  "hours_checkpoints": 0.0,
+  "hours_not_in_any_phase": 2.4401e-05,
+  "steps_per_second_while_training": 5.6955,
+  "seconds_per_rollout": 145.41,
+  "restarts": 0,
+  "restart_times_utc": [],
+  "pool_attempts": 1,
+  "queue_state": "done",
+  "done_line": "WSW_DONE epochs=51 global_step=2142 restarts=0"
+ },
+ "results": {
+  "evaluations": 11,
+  "score_first_evaluation": 0.20305,
+  "score_first_evaluation_at_step": 42,
+  "score_best": 0.31942,
+  "score_best_at_step": 882,
+  "score_last": 0.22531,
+  "score_last_at_step": 2142,
+  "score_mean_last_10": 0.24209,
+  "score_min_last_10": 0.14808,
+  "train_start_score_last": 0.408,
+  "steps_to_0.5": null,
+  "epochs90_to_0.5": null,
+  "steps_to_0.8": null,
+  "epochs90_to_0.8": null,
+  "steps_to_0.9": null,
+  "epochs90_to_0.9": null,
+  "train_loss_first_epoch": 0.22303,
+  "train_loss_last_epoch": 0.0090628,
+  "val_loss_first": 0.21882,
+  "val_loss_last": 0.010115,
+  "val_loss_min": 0.010099,
+  "action_error_last": 3003.3,
+  "grad_norm_max": 6.3971,
+  "nonfinite_steps": 0
+ },
+ "evaluations": {
+  "columns": [
+   "global_step",
+   "epoch",
+   "test_mean_score",
+   "train_mean_score"
+  ],
+  "rows": [
+   [
+    41,
+    0,
+    0.20305,
+    0.17069
+   ],
+   [
+    251,
+    5,
+    0.14808,
+    0.23163
+   ],
+   [
+    461,
+    10,
+    0.24985,
+    0.28492
+   ],
+   [
+    671,
+    15,
+    0.22969,
+    0.23558
+   ],
+   [
+    881,
+    20,
+    0.31942,
+    0.32007
+   ],
+   [
+    1091,
+    25,
+    0.23698,
+    0.29364
+   ],
+   [
+    1301,
+    30,
+    0.24959,
+    0.20782
+   ],
+   [
+    1511,
+    35,
+    0.22797,
+    0.29146
+   ],
+   [
+    1721,
+    40,
+    0.26108,
+    0.30181
+   ],
+   [
+    1931,
+    45,
+    0.27294,
+    0.30283
+   ],
+   [
+    2141,
+    50,
+    0.22531,
+    0.408
+   ]
+  ]
+ },
+ "record_made_utc": "2026-11-18 11:26:24 UTC",
+ "url": "https://github.com/JustintheButton/wsws/tree/main/runs/pc_w_sb51_written_d_d90_s43",
+ "files": [
+  "README.md",
+  "run.json",
+  "curves.json",
+  "config.yaml",
+  "overrides.yaml",
+  "written_init_report.json",
+  "timing.jsonl.gz",
+  "d_d90_s43.md"
+ ]
+}
