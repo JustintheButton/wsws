@@ -1,6 +1,6 @@
 # Push-T runs
 
-One folder per run; each folder's README is the full table for that run (settings, machine, time, results) and the folder holds its result files. 71 runs, 59 completed; 46 of them belong to the short-budget sweep, listed in the second half of this page.
+One folder per run; each folder's README is the full table for that run (settings, machine, time, results) and the folder holds its result files. 78 runs, 66 completed; 53 of them belong to the short-budget sweep, listed in the second half of this page.
 
 ## Full-length runs
 
@@ -36,13 +36,13 @@ One folder per run; each folder's README is the full table for that run (setting
 
 Each run trains for the stated number of gradient steps in total, with its own learning-rate schedule (cosine to zero at the run's last step, warm-up as listed per run), and is scored at its last step. Cells: mean score at the last step over the finished seeds (number of seeds; lowest to highest).
 
-| condition | group | 462 steps | 1092 steps |
-|---|---|---|---|
-| random | no writer | 0.135 (5; 0.12 to 0.15) | 0.247 (5; 0.21 to 0.27) |
-| d | writer needs no finished run | 0.273 (5; 0.23 to 0.31) | 0.324 (4; 0.30 to 0.36) |
-| c | writer needs no finished run | 0.252 (5; 0.23 to 0.28) | 0.340 (4; 0.33 to 0.35) |
-| b | writer reads finished runs | 0.236 (5; 0.19 to 0.29) | 0.677 (4; 0.65 to 0.69) |
-| a | writer reads finished runs | 0.283 (5; 0.24 to 0.32) | 0.742 (4; 0.68 to 0.80) |
+| condition | group | 462 steps | 1092 steps | 2142 steps |
+|---|---|---|---|---|
+| random | no writer | 0.135 (5; 0.12 to 0.15) | 0.247 (5; 0.21 to 0.27) | 0.227 (1; 0.23 to 0.23) |
+| d | writer needs no finished run | 0.273 (5; 0.23 to 0.31) | 0.319 (5; 0.30 to 0.36) | 0.350 (1; 0.35 to 0.35) |
+| c | writer needs no finished run | 0.252 (5; 0.23 to 0.28) | 0.326 (5; 0.27 to 0.35) |  |
+| b | writer reads finished runs | 0.236 (5; 0.19 to 0.29) | 0.652 (5; 0.55 to 0.69) | 0.835 (1; 0.84 to 0.84) |
+| a | writer reads finished runs | 0.283 (5; 0.24 to 0.32) | 0.742 (5; 0.68 to 0.80) |  |
 
 | run | condition | seed | budget (steps) | warm-up (steps) | evaluation every (steps) | machine | state | steps done | started (UTC) | wall min | restarts | first score | best | score at last step |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -80,15 +80,22 @@ Each run trains for the stated number of gradient steps in total, with its own l
 | [pc_sb26_written_d_d90_s43](pc_sb26_written_d_d90_s43/) | d | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:21 | 10.1 | 0 | 0.103 | 0.404 | 0.361 |
 | [pc_sb26_written_d_d90_s44](pc_sb26_written_d_d90_s44/) | d | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:35 | 10.2 | 0 | 0.104 | 0.363 | 0.314 |
 | [pc_sb26_written_d_d90_s45](pc_sb26_written_d_d90_s45/) | d | 45 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:55 | 12.0 | 0 | 0.098 | 0.318 | 0.298 |
+| [pc_sb26_written_d_d90_s46](pc_sb26_written_d_d90_s46/) | d | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:17 | 11.7 | 0 | 0.097 | 0.425 | 0.302 |
 | [pc_sb26_written_c_d90_s42](pc_sb26_written_c_d90_s42/) | c | 42 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:10 | 10.4 | 0 | 0.132 | 0.349 | 0.347 |
 | [pc_sb26_written_c_d90_s43](pc_sb26_written_c_d90_s43/) | c | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:25 | 10.1 | 0 | 0.141 | 0.330 | 0.330 |
 | [pc_sb26_written_c_d90_s44](pc_sb26_written_c_d90_s44/) | c | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:42 | 12.3 | 0 | 0.131 | 0.337 | 0.337 |
 | [pc_sb26_written_c_d90_s45](pc_sb26_written_c_d90_s45/) | c | 45 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:07 | 10.1 | 0 | 0.132 | 0.347 | 0.347 |
+| [pc_sb26_written_c_d90_s46](pc_sb26_written_c_d90_s46/) | c | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:28 | 21.4 | 0 | 0.140 | 0.281 | 0.269 |
 | [pc_sb26_written_b_d90_s42](pc_sb26_written_b_d90_s42/) | b | 42 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:05 | 9.3 | 0 | 0.136 | 0.679 | 0.679 |
 | [pc_sb26_written_b_d90_s43](pc_sb26_written_b_d90_s43/) | b | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:21 | 10.1 | 0 | 0.152 | 0.648 | 0.648 |
 | [pc_sb26_written_b_d90_s44](pc_sb26_written_b_d90_s44/) | b | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:42 | 11.6 | 0 | 0.167 | 0.689 | 0.689 |
 | [pc_sb26_written_b_d90_s45](pc_sb26_written_b_d90_s45/) | b | 45 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:01 | 10.1 | 0 | 0.143 | 0.691 | 0.691 |
+| [pc_sb26_written_b_d90_s46](pc_sb26_written_b_d90_s46/) | b | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:18 | 12.9 | 0 | 0.151 | 0.557 | 0.552 |
 | [pc_sb26_written_a_d90_s42](pc_sb26_written_a_d90_s42/) | a | 42 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:10 | 10.4 | 0 | 0.247 | 0.742 | 0.742 |
 | [pc_sb26_written_a_d90_s43](pc_sb26_written_a_d90_s43/) | a | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:31 | 10.2 | 0 | 0.203 | 0.685 | 0.685 |
 | [pc_sb26_written_a_d90_s44](pc_sb26_written_a_d90_s44/) | a | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:46 | 14.4 | 0 | 0.206 | 0.801 | 0.801 |
 | [pc_sb26_written_a_d90_s45](pc_sb26_written_a_d90_s45/) | a | 45 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:07 | 10.1 | 0 | 0.230 | 0.739 | 0.739 |
+| [pc_sb26_written_a_d90_s46](pc_sb26_written_a_d90_s46/) | a | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:30 | 20.6 | 0 | 0.144 | 0.742 | 0.742 |
+| [pc_sb51_random_d90_s42](pc_sb51_random_d90_s42/) | random | 42 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 04:32 | 34.6 | 0 | 0.106 | 0.254 | 0.227 |
+| [pc_sb51_written_d_d90_s42](pc_sb51_written_d_d90_s42/) | d | 42 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 04:50 | 30.7 | 0 | 0.104 | 0.356 | 0.350 |
+| [pc_sb51_written_b_d90_s42](pc_sb51_written_b_d90_s42/) | b | 42 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 04:51 | 30.7 | 0 | 0.123 | 0.916 | 0.835 |
