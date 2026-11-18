@@ -38,7 +38,7 @@ Each run trains for the stated number of gradient steps in total, with its own l
 
 | condition | group | 462 steps |
 |---|---|---|
-| random |  | 0.134 (2; 0.13 to 0.13) |
+| random | no writer | 0.134 (2; 0.13 to 0.13) |
 | d | writer needs no finished run | 0.305 (1; 0.31 to 0.31) |
 | c | writer needs no finished run | 0.267 (1; 0.27 to 0.27) |
 | b | writer reads finished runs | 0.220 (1; 0.22 to 0.22) |
