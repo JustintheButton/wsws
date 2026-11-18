@@ -31,7 +31,7 @@ Scores are test coverage (`test/mean_score`, 0 to 1), the mean over the test epi
 | C: probes | 90 | 43 | 2 | 3,150 | 3,150 | **6,300** | 3% | 2,100 | 22 |
 | C: probes | 90 | 44 | 1 | 1,050 | 1,050 | **2,100** | 1% | 1,050 | 9 |
 | C: probes | 90 | 45 | 1 | 2,100 | 2,100 | **4,200** | 2% | 2,100 | 13 |
-| C: probes | 90 | 46 | 1 | 1,050 | 1,050 | **2,100** | 1% | 1,050 | 9 |
+| C: probes | 90 | 46 | 2 | 2,100 | 2,100 | **4,200** | 2% | 1,050 | 17 |
 | C, loss only: probes without task scores | 90 | 42 | 3 | 3,150 | 3,150 | **6,300** | 3% | 1,050 | 13 |
 | A: run records and probes | 90 | 42 | 6 | 10,500 | 10,500 | **21,000** | 10% | 4,200 | 32 |
 | C: probes (network written for this demo count) | 30 | 44 | 5 | 9,450 | 9,450 | **18,900** | 9% | 4,200 | 74 |
