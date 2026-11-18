@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 313,
+ "read": 313,
+ "entries_written": 197282,
+ "numbers_written": 313,
+ "total_weights": 65245718,
+ "nonzero_weights": 65034495,
+ "differs_from_random_init": 196976,
+ "largest_abs": 8.0,
+ "errors": [],
+ "reply": "/home/justin/justin-jobs/code/pusht/written/c_lossprobe.md",
+ "numbers_limit": 4000
+}
