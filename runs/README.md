@@ -2,9 +2,11 @@
 
 Every training run of the Push-T experiment (Diffusion Policy, the authors' CNN network; the starting weights are either the usual random draw or written by a language model). Each number links to that run's folder, whose README is the full record of the run (settings, machine, time, results) next to its result files.
 
-**111 runs recorded: 99 completed, 12 still training (and 4 more training without a record yet).** 25 full-length runs (section 2), 86 short-budget runs (section 3). Latest record made 2026-11-18 08:26 UTC.
+**111 runs recorded: 99 completed, 12 still training (and 3 more training without a record yet).** 25 full-length runs, 86 short-budget runs. Latest record made 2026-11-18 08:26 UTC.
 
-Contents: [1. Conditions](#1-conditions) · [2. Full-length runs](#2-full-length-runs-210000-gradient-steps) · [3. Short-budget sweep](#3-short-budget-sweep-90-demonstrations) · [4. Every run, one row each](#4-every-run-one-row-each)
+Contents: [1. Conditions](#1-conditions) · [2. Full-length runs](#2-full-length-runs-210000-gradient-steps) · [3. Short-budget sweep](#3-short-budget-sweep-90-demonstrations) · [4. One network on several seeds](#4-side-result-one-written-network-trained-on-several-seeds) · [5. Every run, one row each](#5-every-run-one-row-each)
+
+**One writer per seed.** In sections 2 and 3 every cell of a written condition comes from a network written for that seed alone, by its own writer session, so the spread over seeds includes the writer. Cells are empty until that seed's network exists and has run. Runs that put one network on several seeds are in section 4.
 
 ## 1. Conditions
 
@@ -35,16 +37,16 @@ Scores are test coverage (`test/mean_score`, 0 to 1), the mean over the test epi
 
 Each cell is one run: the mean of its last 10 evaluations. *Italic with a percentage* = still training, the score so far (not a final result; a number without a link has no record folder yet). The last column averages the completed runs only.
 
-### 90 demonstrations (4 runs completed, 10 training)
+### 90 demonstrations (2 runs completed, 9 training)
 
 **Final score**
 
 | condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 | mean (runs) |
 |---|---|---|---|---|---|---|
 | random start | *[0.895](a40_random_d90_s42/) at 64% (a40)*<br>[0.928](ws17_random_d90_s42/) (ws17) | [0.846](ws17_random_d90_s43/) | *[0.919](a40_random_d90_s44/) at 64%* | *[0.873](a40_random_d90_s45/) at 64%* | *[0.905](a40_random_d90_s46/) at 65%* | **0.887** (2) |
-| D: one shot, no tools | *[0.920](a40_written_d_d90_s42/) at 61%* | [0.933](ws17_written_d_d90_s43/) |  |  |  | **0.933** (1) |
-| C: probes | *[0.911](a40_written_c_d90_s42/) at 42%* | *0.757 at 5%* |  |  |  |  |
-| B: run records | *[0.925](a40_written_b_d90_s42/) at 55%* | [0.920](ws17_written_b_d90_s43/) |  |  |  | **0.920** (1) |
+| D: one shot, no tools | *[0.920](a40_written_d_d90_s42/) at 61%* |  |  |  |  |  |
+| C: probes | *[0.911](a40_written_c_d90_s42/) at 42%* |  |  |  |  |  |
+| B: run records | *[0.925](a40_written_b_d90_s42/) at 55%* |  |  |  |  |  |
 | A: run records and probes | *[0.938](a40_written_a_d90_s42/) at 40%* |  |  |  |  |  |
 | plain control: writer not told about training | *[0.116](a40_written_p_d90_s42/) at 37%* |  |  |  |  |  |
 
@@ -53,9 +55,9 @@ Each cell is one run: the mean of its last 10 evaluations. *Italic with a percen
 | condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 | mean (runs) |
 |---|---|---|---|---|---|---|
 | random start | [0.268](a40_random_d90_s42/) (a40)<br>[0.269](ws17_random_d90_s42/) (ws17) | [0.250](ws17_random_d90_s43/) | [0.305](a40_random_d90_s44/) | [0.280](a40_random_d90_s45/) | [0.286](a40_random_d90_s46/) | **0.277** (6) |
-| D: one shot, no tools | [0.382](a40_written_d_d90_s42/) | [0.381](ws17_written_d_d90_s43/) |  |  |  | **0.381** (2) |
-| C: probes | [0.806](a40_written_c_d90_s42/) | 0.819 |  |  |  | **0.813** (2) |
-| B: run records | [0.878](a40_written_b_d90_s42/) | [0.872](ws17_written_b_d90_s43/) |  |  |  | **0.875** (2) |
+| D: one shot, no tools | [0.382](a40_written_d_d90_s42/) |  |  |  |  | **0.382** (1) |
+| C: probes | [0.806](a40_written_c_d90_s42/) |  |  |  |  | **0.806** (1) |
+| B: run records | [0.878](a40_written_b_d90_s42/) |  |  |  |  | **0.878** (1) |
 | A: run records and probes | [0.870](a40_written_a_d90_s42/) |  |  |  |  | **0.870** (1) |
 | plain control: writer not told about training | [0.140](a40_written_p_d90_s42/) |  |  |  |  | **0.140** (1) |
 
@@ -107,7 +109,7 @@ Each cell is one run: the mean of its last 10 evaluations. *Italic with a percen
 
 ## 3. Short-budget sweep (90 demonstrations)
 
-Each run trains for the stated number of gradient steps in total, with its own learning-rate schedule (cosine to zero at the run's last step; warm-up 10% of the budget, at most 500 steps), and is scored at its last step. 86 runs finished.
+Each run trains for the stated number of gradient steps in total, with its own learning-rate schedule (cosine to zero at the run's last step; warm-up 10% of the budget, at most 500 steps), and is scored at its last step. 30 runs finished.
 
 ![Score at the last step against training budget, one line per condition](sweep.png)
 
@@ -116,11 +118,11 @@ Mean score at the last step over the finished seeds (number of seeds; lowest to 
 | condition | 462 steps | 1,092 steps | 2,142 steps |
 |---|---|---|---|
 | random start | **0.135** (5; 0.12 to 0.15) | **0.247** (5; 0.21 to 0.27) | **0.230** (5; 0.17 to 0.27) |
-| D: one shot, no tools | **0.273** (5; 0.23 to 0.31) | **0.319** (5; 0.30 to 0.36) | **0.321** (4; 0.30 to 0.35) |
-| E: saw the demonstrations | **0.290** (5; 0.27 to 0.31) | **0.305** (5; 0.24 to 0.36) | **0.347** (5; 0.31 to 0.38) |
-| C: probes | **0.252** (5; 0.23 to 0.28) | **0.326** (5; 0.27 to 0.35) | **0.852** (4; 0.82 to 0.87) |
-| B: run records | **0.236** (5; 0.19 to 0.29) | **0.652** (5; 0.55 to 0.69) | **0.868** (4; 0.84 to 0.88) |
-| A: run records and probes | **0.283** (5; 0.24 to 0.32) | **0.742** (5; 0.68 to 0.80) | **0.859** (4; 0.82 to 0.89) |
+| D: one shot, no tools | **0.305** (1; 0.31 to 0.31) | **0.322** (1; 0.32 to 0.32) | **0.350** (1; 0.35 to 0.35) |
+| E: saw the demonstrations | **0.295** (1; 0.29 to 0.29) | **0.285** (1; 0.29 to 0.29) | **0.380** (1; 0.38 to 0.38) |
+| C: probes | **0.267** (1; 0.27 to 0.27) | **0.347** (1; 0.35 to 0.35) | **0.869** (1; 0.87 to 0.87) |
+| B: run records | **0.220** (1; 0.22 to 0.22) | **0.679** (1; 0.68 to 0.68) | **0.835** (1; 0.84 to 0.84) |
+| A: run records and probes | **0.242** (1; 0.24 to 0.24) | **0.742** (1; 0.74 to 0.74) | **0.847** (1; 0.85 to 0.85) |
 | *random start in the full-length runs, read at the same step* |  |  | *0.277 (6)* |
 
 One run per cell (score at the last step):
@@ -130,35 +132,57 @@ One run per cell (score at the last step):
 | condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 |
 |---|---|---|---|---|---|
 | random start | [0.134](pc_sb11_random_d90_s42/) | [0.134](pc_sb11_random_d90_s43/) | [0.118](pc_sb11_random_d90_s44/) | [0.154](pc_sb11_random_d90_s45/) | [0.133](pc_sb11_random_d90_s46/) |
-| D: one shot, no tools | [0.305](pc_sb11_written_d_d90_s42/) | [0.234](pc_sb11_written_d_d90_s43/) | [0.289](pc_sb11_written_d_d90_s44/) | [0.285](pc_sb11_written_d_d90_s45/) | [0.253](pc_sb11_written_d_d90_s46/) |
-| E: saw the demonstrations | [0.295](pc_sb11_written_e_d90_s42/) | [0.314](pc_sb11_written_e_d90_s43/) | [0.275](pc_sb11_written_e_d90_s44/) | [0.270](pc_sb11_written_e_d90_s45/) | [0.296](pc_sb11_written_e_d90_s46/) |
-| C: probes | [0.267](pc_sb11_written_c_d90_s42/) | [0.240](pc_sb11_written_c_d90_s43/) | [0.244](pc_sb11_written_c_d90_s44/) | [0.280](pc_sb11_written_c_d90_s45/) | [0.228](pc_sb11_written_c_d90_s46/) |
-| B: run records | [0.220](pc_sb11_written_b_d90_s42/) | [0.234](pc_sb11_written_b_d90_s43/) | [0.286](pc_sb11_written_b_d90_s44/) | [0.193](pc_sb11_written_b_d90_s45/) | [0.245](pc_sb11_written_b_d90_s46/) |
-| A: run records and probes | [0.242](pc_sb11_written_a_d90_s42/) | [0.279](pc_sb11_written_a_d90_s43/) | [0.256](pc_sb11_written_a_d90_s44/) | [0.318](pc_sb11_written_a_d90_s45/) | [0.321](pc_sb11_written_a_d90_s46/) |
+| D: one shot, no tools | [0.305](pc_sb11_written_d_d90_s42/) |  |  |  |  |
+| E: saw the demonstrations | [0.295](pc_sb11_written_e_d90_s42/) |  |  |  |  |
+| C: probes | [0.267](pc_sb11_written_c_d90_s42/) |  |  |  |  |
+| B: run records | [0.220](pc_sb11_written_b_d90_s42/) |  |  |  |  |
+| A: run records and probes | [0.242](pc_sb11_written_a_d90_s42/) |  |  |  |  |
 
 **1,092 steps**
 
 | condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 |
 |---|---|---|---|---|---|
 | random start | [0.213](pc_sb26_random_d90_s42/) | [0.248](pc_sb26_random_d90_s43/) | [0.267](pc_sb26_random_d90_s44/) | [0.262](pc_sb26_random_d90_s45/) | [0.247](pc_sb26_random_d90_s46/) |
-| D: one shot, no tools | [0.322](pc_sb26_written_d_d90_s42/) | [0.361](pc_sb26_written_d_d90_s43/) | [0.314](pc_sb26_written_d_d90_s44/) | [0.298](pc_sb26_written_d_d90_s45/) | [0.302](pc_sb26_written_d_d90_s46/) |
-| E: saw the demonstrations | [0.285](pc_sb26_written_e_d90_s42/) | [0.357](pc_sb26_written_e_d90_s43/) | [0.337](pc_sb26_written_e_d90_s44/) | [0.301](pc_sb26_written_e_d90_s45/) | [0.243](pc_sb26_written_e_d90_s46/) |
-| C: probes | [0.347](pc_sb26_written_c_d90_s42/) | [0.330](pc_sb26_written_c_d90_s43/) | [0.337](pc_sb26_written_c_d90_s44/) | [0.347](pc_sb26_written_c_d90_s45/) | [0.269](pc_sb26_written_c_d90_s46/) |
-| B: run records | [0.679](pc_sb26_written_b_d90_s42/) | [0.648](pc_sb26_written_b_d90_s43/) | [0.689](pc_sb26_written_b_d90_s44/) | [0.691](pc_sb26_written_b_d90_s45/) | [0.552](pc_sb26_written_b_d90_s46/) |
-| A: run records and probes | [0.742](pc_sb26_written_a_d90_s42/) | [0.685](pc_sb26_written_a_d90_s43/) | [0.801](pc_sb26_written_a_d90_s44/) | [0.739](pc_sb26_written_a_d90_s45/) | [0.742](pc_sb26_written_a_d90_s46/) |
+| D: one shot, no tools | [0.322](pc_sb26_written_d_d90_s42/) |  |  |  |  |
+| E: saw the demonstrations | [0.285](pc_sb26_written_e_d90_s42/) |  |  |  |  |
+| C: probes | [0.347](pc_sb26_written_c_d90_s42/) |  |  |  |  |
+| B: run records | [0.679](pc_sb26_written_b_d90_s42/) |  |  |  |  |
+| A: run records and probes | [0.742](pc_sb26_written_a_d90_s42/) |  |  |  |  |
 
 **2,142 steps**
 
 | condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 |
 |---|---|---|---|---|---|
 | random start | [0.227](pc_sb51_random_d90_s42/) | [0.224](pc_sb51_random_d90_s43/) | [0.261](pc_sb51_random_d90_s44/) | [0.269](pc_sb51_random_d90_s45/) | [0.169](pc_sb51_random_d90_s46/) |
-| D: one shot, no tools | [0.350](pc_sb51_written_d_d90_s42/) | [0.298](pc_sb51_written_d_d90_s43/) | [0.336](pc_sb51_written_d_d90_s44/) | [0.300](pc_sb51_written_d_d90_s45/) |  |
-| E: saw the demonstrations | [0.380](pc_sb51_written_e_d90_s42/) | [0.311](pc_sb51_written_e_d90_s43/) | [0.379](pc_sb51_written_e_d90_s44/) | [0.355](pc_sb51_written_e_d90_s45/) | [0.311](pc_sb51_written_e_d90_s46/) |
-| C: probes | [0.869](pc_sb51_written_c_d90_s42/) | [0.857](pc_sb51_written_c_d90_s43/) | [0.865](pc_sb51_written_c_d90_s44/) | [0.817](pc_sb51_written_c_d90_s45/) |  |
-| B: run records | [0.835](pc_sb51_written_b_d90_s42/) | [0.871](pc_sb51_written_b_d90_s43/) | [0.884](pc_sb51_written_b_d90_s44/) | [0.882](pc_sb51_written_b_d90_s45/) |  |
-| A: run records and probes | [0.847](pc_sb51_written_a_d90_s42/) | [0.825](pc_sb51_written_a_d90_s43/) | [0.894](pc_sb51_written_a_d90_s44/) | [0.870](pc_sb51_written_a_d90_s45/) |  |
+| D: one shot, no tools | [0.350](pc_sb51_written_d_d90_s42/) |  |  |  |  |
+| E: saw the demonstrations | [0.380](pc_sb51_written_e_d90_s42/) |  |  |  |  |
+| C: probes | [0.869](pc_sb51_written_c_d90_s42/) |  |  |  |  |
+| B: run records | [0.835](pc_sb51_written_b_d90_s42/) |  |  |  |  |
+| A: run records and probes | [0.847](pc_sb51_written_a_d90_s42/) |  |  |  |  |
 
-## 4. Every run, one row each
+## 4. Side result: one written network trained on several seeds
+
+Before 18 November each condition had a single written network, trained on several seeds. The spread below is the spread of training alone, the writer held fixed; these runs are not part of the tables above, except that each network's own seed (42 here) is also shown there.
+
+Short-budget sweep, 90 demonstrations: mean score at the last step (number of seeds; lowest to highest):
+
+| condition | 462 steps | 1,092 steps | 2,142 steps |
+|---|---|---|---|
+| D: one shot, no tools | **0.273** (5; 0.23 to 0.31) | **0.319** (5; 0.30 to 0.36) | **0.321** (4; 0.30 to 0.35) |
+| E: saw the demonstrations | **0.290** (5; 0.27 to 0.31) | **0.305** (5; 0.24 to 0.36) | **0.347** (5; 0.31 to 0.38) |
+| C: probes | **0.252** (5; 0.23 to 0.28) | **0.326** (5; 0.27 to 0.35) | **0.852** (4; 0.82 to 0.87) |
+| B: run records | **0.236** (5; 0.19 to 0.29) | **0.652** (5; 0.55 to 0.69) | **0.868** (4; 0.84 to 0.88) |
+| A: run records and probes | **0.283** (5; 0.24 to 0.32) | **0.742** (5; 0.68 to 0.80) | **0.859** (4; 0.82 to 0.89) |
+
+Full-length runs on a seed other than the network's own:
+
+| run | condition | demos | seed | state | mean of last 10 evaluations |
+|---|---|---|---|---|---|
+| [ws17_written_d_d90_s43](ws17_written_d_d90_s43/) | D: one shot, no tools | 90 | 43 | completed | 0.933 |
+| ws17_written_c_d90_s43 | C: probes | 90 | 43 | training, 5% | 0.757 |
+| [ws17_written_b_d90_s43](ws17_written_b_d90_s43/) | B: run records | 90 | 43 | completed | 0.920 |
+
+## 5. Every run, one row each
 
 <details><summary>Full-length runs</summary>
 
@@ -197,91 +221,91 @@ One run per cell (score at the last step):
 | run | condition | seed | budget (steps) | warm-up (steps) | evaluation every (steps) | machine | state | steps done | started (UTC) | wall min | restarts | first score | best | score at last step |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [pc_sb11_random_d90_s42](pc_sb11_random_d90_s42/) | random | 42 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:14 | 3.9 | 0 | 0.122 | 0.159 | 0.134 |
-| [pc_sb11_random_d90_s43](pc_sb11_random_d90_s43/) | random | 43 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:19 | 4.7 | 0 | 0.116 | 0.134 | 0.134 |
-| [pc_sb11_random_d90_s44](pc_sb11_random_d90_s44/) | random | 44 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:28 | 5.0 | 0 | 0.115 | 0.122 | 0.118 |
-| [pc_sb11_random_d90_s45](pc_sb11_random_d90_s45/) | random | 45 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:39 | 5.0 | 0 | 0.099 | 0.154 | 0.154 |
-| [pc_sb11_random_d90_s46](pc_sb11_random_d90_s46/) | random | 46 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:45 | 5.0 | 0 | 0.136 | 0.136 | 0.133 |
-| [pc_sb11_written_d_d90_s42](pc_sb11_written_d_d90_s42/) | d | 42 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:13 | 4.4 | 0 | 0.112 | 0.305 | 0.305 |
-| [pc_sb11_written_d_d90_s43](pc_sb11_written_d_d90_s43/) | d | 43 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:23 | 4.9 | 0 | 0.113 | 0.234 | 0.234 |
-| [pc_sb11_written_d_d90_s44](pc_sb11_written_d_d90_s44/) | d | 44 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:28 | 5.0 | 0 | 0.116 | 0.289 | 0.289 |
-| [pc_sb11_written_d_d90_s45](pc_sb11_written_d_d90_s45/) | d | 45 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:39 | 5.0 | 0 | 0.101 | 0.285 | 0.285 |
-| [pc_sb11_written_d_d90_s46](pc_sb11_written_d_d90_s46/) | d | 46 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:50 | 5.6 | 0 | 0.101 | 0.253 | 0.253 |
-| [pc_sb11_written_e_d90_s42](pc_sb11_written_e_d90_s42/) | e | 42 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 05:51 | 5.2 | 0 | 0.287 | 0.313 | 0.295 |
-| [pc_sb11_written_e_d90_s43](pc_sb11_written_e_d90_s43/) | e | 43 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 05:56 | 4.9 | 0 | 0.261 | 0.314 | 0.314 |
-| [pc_sb11_written_e_d90_s44](pc_sb11_written_e_d90_s44/) | e | 44 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 06:00 | 4.5 | 0 | 0.320 | 0.320 | 0.275 |
-| [pc_sb11_written_e_d90_s45](pc_sb11_written_e_d90_s45/) | e | 45 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 06:01 | 4.6 | 0 | 0.269 | 0.270 | 0.270 |
-| [pc_sb11_written_e_d90_s46](pc_sb11_written_e_d90_s46/) | e | 46 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 06:02 | 4.5 | 0 | 0.275 | 0.296 | 0.296 |
-| [pc_sb11_written_c_d90_s42](pc_sb11_written_c_d90_s42/) | c | 42 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:18 | 4.8 | 0 | 0.151 | 0.267 | 0.267 |
-| [pc_sb11_written_c_d90_s43](pc_sb11_written_c_d90_s43/) | c | 43 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:24 | 4.3 | 0 | 0.183 | 0.240 | 0.240 |
-| [pc_sb11_written_c_d90_s44](pc_sb11_written_c_d90_s44/) | c | 44 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:34 | 5.0 | 0 | 0.169 | 0.244 | 0.244 |
-| [pc_sb11_written_c_d90_s45](pc_sb11_written_c_d90_s45/) | c | 45 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:45 | 5.0 | 0 | 0.176 | 0.280 | 0.280 |
-| [pc_sb11_written_c_d90_s46](pc_sb11_written_c_d90_s46/) | c | 46 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:50 | 5.7 | 0 | 0.201 | 0.228 | 0.228 |
-| [pc_sb11_written_b_d90_s42](pc_sb11_written_b_d90_s42/) | b | 42 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:13 | 4.4 | 0 | 0.187 | 0.220 | 0.220 |
-| [pc_sb11_written_b_d90_s43](pc_sb11_written_b_d90_s43/) | b | 43 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:23 | 4.9 | 0 | 0.187 | 0.234 | 0.234 |
-| [pc_sb11_written_b_d90_s44](pc_sb11_written_b_d90_s44/) | b | 44 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:34 | 5.0 | 0 | 0.224 | 0.286 | 0.286 |
-| [pc_sb11_written_b_d90_s45](pc_sb11_written_b_d90_s45/) | b | 45 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:39 | 5.0 | 0 | 0.167 | 0.198 | 0.193 |
-| [pc_sb11_written_b_d90_s46](pc_sb11_written_b_d90_s46/) | b | 46 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:50 | 5.7 | 0 | 0.196 | 0.245 | 0.245 |
-| [pc_sb11_written_a_d90_s42](pc_sb11_written_a_d90_s42/) | a | 42 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:18 | 4.8 | 0 | 0.271 | 0.291 | 0.242 |
-| [pc_sb11_written_a_d90_s43](pc_sb11_written_a_d90_s43/) | a | 43 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:28 | 5.0 | 0 | 0.215 | 0.279 | 0.279 |
-| [pc_sb11_written_a_d90_s44](pc_sb11_written_a_d90_s44/) | a | 44 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:34 | 5.0 | 0 | 0.279 | 0.281 | 0.256 |
-| [pc_sb11_written_a_d90_s45](pc_sb11_written_a_d90_s45/) | a | 45 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:45 | 5.0 | 0 | 0.229 | 0.318 | 0.318 |
-| [pc_sb11_written_a_d90_s46](pc_sb11_written_a_d90_s46/) | a | 46 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:56 | 8.1 | 0 | 0.193 | 0.321 | 0.321 |
 | [pc_sb26_random_d90_s42](pc_sb26_random_d90_s42/) | random | 42 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 02:56 | 13.4 | 0 | 0.121 | 0.260 | 0.213 |
-| [pc_sb26_random_d90_s43](pc_sb26_random_d90_s43/) | random | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:14 | 10.0 | 0 | 0.111 | 0.285 | 0.248 |
-| [pc_sb26_random_d90_s44](pc_sb26_random_d90_s44/) | random | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:32 | 10.2 | 0 | 0.107 | 0.267 | 0.267 |
-| [pc_sb26_random_d90_s45](pc_sb26_random_d90_s45/) | random | 45 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:54 | 12.6 | 0 | 0.101 | 0.294 | 0.262 |
-| [pc_sb26_random_d90_s46](pc_sb26_random_d90_s46/) | random | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:11 | 10.0 | 0 | 0.127 | 0.247 | 0.247 |
-| [pc_sb26_written_d_d90_s42](pc_sb26_written_d_d90_s42/) | d | 42 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 02:56 | 13.4 | 0 | 0.109 | 0.338 | 0.322 |
-| [pc_sb26_written_d_d90_s43](pc_sb26_written_d_d90_s43/) | d | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:21 | 10.1 | 0 | 0.103 | 0.404 | 0.361 |
-| [pc_sb26_written_d_d90_s44](pc_sb26_written_d_d90_s44/) | d | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:35 | 10.2 | 0 | 0.104 | 0.363 | 0.314 |
-| [pc_sb26_written_d_d90_s45](pc_sb26_written_d_d90_s45/) | d | 45 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:55 | 12.0 | 0 | 0.098 | 0.318 | 0.298 |
-| [pc_sb26_written_d_d90_s46](pc_sb26_written_d_d90_s46/) | d | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:17 | 11.7 | 0 | 0.097 | 0.425 | 0.302 |
-| [pc_sb26_written_e_d90_s42](pc_sb26_written_e_d90_s42/) | e | 42 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 06:05 | 10.1 | 0 | 0.302 | 0.373 | 0.285 |
-| [pc_sb26_written_e_d90_s43](pc_sb26_written_e_d90_s43/) | e | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 06:06 | 10.2 | 0 | 0.228 | 0.357 | 0.357 |
-| [pc_sb26_written_e_d90_s44](pc_sb26_written_e_d90_s44/) | e | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 06:07 | 10.2 | 0 | 0.323 | 0.337 | 0.337 |
-| [pc_sb26_written_e_d90_s45](pc_sb26_written_e_d90_s45/) | e | 45 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 06:16 | 10.2 | 0 | 0.246 | 0.301 | 0.301 |
-| [pc_sb26_written_e_d90_s46](pc_sb26_written_e_d90_s46/) | e | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 06:17 | 10.3 | 0 | 0.244 | 0.337 | 0.243 |
-| [pc_sb26_written_c_d90_s42](pc_sb26_written_c_d90_s42/) | c | 42 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:10 | 10.4 | 0 | 0.132 | 0.349 | 0.347 |
-| [pc_sb26_written_c_d90_s43](pc_sb26_written_c_d90_s43/) | c | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:25 | 10.1 | 0 | 0.141 | 0.330 | 0.330 |
-| [pc_sb26_written_c_d90_s44](pc_sb26_written_c_d90_s44/) | c | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:42 | 12.3 | 0 | 0.131 | 0.337 | 0.337 |
-| [pc_sb26_written_c_d90_s45](pc_sb26_written_c_d90_s45/) | c | 45 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:07 | 10.1 | 0 | 0.132 | 0.347 | 0.347 |
-| [pc_sb26_written_c_d90_s46](pc_sb26_written_c_d90_s46/) | c | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:28 | 21.4 | 0 | 0.140 | 0.281 | 0.269 |
-| [pc_sb26_written_b_d90_s42](pc_sb26_written_b_d90_s42/) | b | 42 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:05 | 9.3 | 0 | 0.136 | 0.679 | 0.679 |
-| [pc_sb26_written_b_d90_s43](pc_sb26_written_b_d90_s43/) | b | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:21 | 10.1 | 0 | 0.152 | 0.648 | 0.648 |
-| [pc_sb26_written_b_d90_s44](pc_sb26_written_b_d90_s44/) | b | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:42 | 11.6 | 0 | 0.167 | 0.689 | 0.689 |
-| [pc_sb26_written_b_d90_s45](pc_sb26_written_b_d90_s45/) | b | 45 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:01 | 10.1 | 0 | 0.143 | 0.691 | 0.691 |
-| [pc_sb26_written_b_d90_s46](pc_sb26_written_b_d90_s46/) | b | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:18 | 12.9 | 0 | 0.151 | 0.557 | 0.552 |
-| [pc_sb26_written_a_d90_s42](pc_sb26_written_a_d90_s42/) | a | 42 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:10 | 10.4 | 0 | 0.247 | 0.742 | 0.742 |
-| [pc_sb26_written_a_d90_s43](pc_sb26_written_a_d90_s43/) | a | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:31 | 10.2 | 0 | 0.203 | 0.685 | 0.685 |
-| [pc_sb26_written_a_d90_s44](pc_sb26_written_a_d90_s44/) | a | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:46 | 14.4 | 0 | 0.206 | 0.801 | 0.801 |
-| [pc_sb26_written_a_d90_s45](pc_sb26_written_a_d90_s45/) | a | 45 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:07 | 10.1 | 0 | 0.230 | 0.739 | 0.739 |
-| [pc_sb26_written_a_d90_s46](pc_sb26_written_a_d90_s46/) | a | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:30 | 20.6 | 0 | 0.144 | 0.742 | 0.742 |
 | [pc_sb51_random_d90_s42](pc_sb51_random_d90_s42/) | random | 42 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 04:32 | 34.6 | 0 | 0.106 | 0.254 | 0.227 |
+| [pc_sb11_random_d90_s43](pc_sb11_random_d90_s43/) | random | 43 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:19 | 4.7 | 0 | 0.116 | 0.134 | 0.134 |
+| [pc_sb26_random_d90_s43](pc_sb26_random_d90_s43/) | random | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:14 | 10.0 | 0 | 0.111 | 0.285 | 0.248 |
 | [pc_sb51_random_d90_s43](pc_sb51_random_d90_s43/) | random | 43 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 05:22 | 19.4 | 0 | 0.122 | 0.296 | 0.224 |
+| [pc_sb11_random_d90_s44](pc_sb11_random_d90_s44/) | random | 44 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:28 | 5.0 | 0 | 0.115 | 0.122 | 0.118 |
+| [pc_sb26_random_d90_s44](pc_sb26_random_d90_s44/) | random | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:32 | 10.2 | 0 | 0.107 | 0.267 | 0.267 |
 | [pc_sb51_random_d90_s44](pc_sb51_random_d90_s44/) | random | 44 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 06:57 | 19.5 | 0 | 0.114 | 0.266 | 0.261 |
+| [pc_sb11_random_d90_s45](pc_sb11_random_d90_s45/) | random | 45 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:39 | 5.0 | 0 | 0.099 | 0.154 | 0.154 |
+| [pc_sb26_random_d90_s45](pc_sb26_random_d90_s45/) | random | 45 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:54 | 12.6 | 0 | 0.101 | 0.294 | 0.262 |
 | [pc_sb51_random_d90_s45](pc_sb51_random_d90_s45/) | random | 45 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 07:27 | 19.3 | 0 | 0.113 | 0.293 | 0.269 |
+| [pc_sb11_random_d90_s46](pc_sb11_random_d90_s46/) | random | 46 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:45 | 5.0 | 0 | 0.136 | 0.136 | 0.133 |
+| [pc_sb26_random_d90_s46](pc_sb26_random_d90_s46/) | random | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:11 | 10.0 | 0 | 0.127 | 0.247 | 0.247 |
 | [pc_sb51_random_d90_s46](pc_sb51_random_d90_s46/) | random | 46 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 08:05 | 19.4 | 0 | 0.143 | 0.291 | 0.169 |
+| [pc_sb11_written_d_d90_s42](pc_sb11_written_d_d90_s42/) | d | 42 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:13 | 4.4 | 0 | 0.112 | 0.305 | 0.305 |
+| [pc_sb26_written_d_d90_s42](pc_sb26_written_d_d90_s42/) | d | 42 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 02:56 | 13.4 | 0 | 0.109 | 0.338 | 0.322 |
 | [pc_sb51_written_d_d90_s42](pc_sb51_written_d_d90_s42/) | d | 42 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 04:50 | 30.7 | 0 | 0.104 | 0.356 | 0.350 |
+| [pc_sb11_written_d_d90_s43](pc_sb11_written_d_d90_s43/) | d | 43 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:23 | 4.9 | 0 | 0.113 | 0.234 | 0.234 |
+| [pc_sb26_written_d_d90_s43](pc_sb26_written_d_d90_s43/) | d | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:21 | 10.1 | 0 | 0.103 | 0.404 | 0.361 |
 | [pc_sb51_written_d_d90_s43](pc_sb51_written_d_d90_s43/) | d | 43 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 05:31 | 19.2 | 0 | 0.102 | 0.392 | 0.298 |
+| [pc_sb11_written_d_d90_s44](pc_sb11_written_d_d90_s44/) | d | 44 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:28 | 5.0 | 0 | 0.116 | 0.289 | 0.289 |
+| [pc_sb26_written_d_d90_s44](pc_sb26_written_d_d90_s44/) | d | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:35 | 10.2 | 0 | 0.104 | 0.363 | 0.314 |
 | [pc_sb51_written_d_d90_s44](pc_sb51_written_d_d90_s44/) | d | 44 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 07:06 | 19.3 | 0 | 0.102 | 0.374 | 0.336 |
+| [pc_sb11_written_d_d90_s45](pc_sb11_written_d_d90_s45/) | d | 45 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:39 | 5.0 | 0 | 0.101 | 0.285 | 0.285 |
+| [pc_sb26_written_d_d90_s45](pc_sb26_written_d_d90_s45/) | d | 45 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:55 | 12.0 | 0 | 0.098 | 0.318 | 0.298 |
 | [pc_sb51_written_d_d90_s45](pc_sb51_written_d_d90_s45/) | d | 45 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 07:37 | 19.5 | 0 | 0.095 | 0.385 | 0.300 |
+| [pc_sb11_written_d_d90_s46](pc_sb11_written_d_d90_s46/) | d | 46 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:50 | 5.6 | 0 | 0.101 | 0.253 | 0.253 |
+| [pc_sb26_written_d_d90_s46](pc_sb26_written_d_d90_s46/) | d | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:17 | 11.7 | 0 | 0.097 | 0.425 | 0.302 |
+| [pc_sb11_written_e_d90_s42](pc_sb11_written_e_d90_s42/) | e | 42 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 05:51 | 5.2 | 0 | 0.287 | 0.313 | 0.295 |
+| [pc_sb26_written_e_d90_s42](pc_sb26_written_e_d90_s42/) | e | 42 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 06:05 | 10.1 | 0 | 0.302 | 0.373 | 0.285 |
 | [pc_sb51_written_e_d90_s42](pc_sb51_written_e_d90_s42/) | e | 42 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 06:17 | 19.6 | 0 | 0.290 | 0.380 | 0.380 |
+| [pc_sb11_written_e_d90_s43](pc_sb11_written_e_d90_s43/) | e | 43 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 05:56 | 4.9 | 0 | 0.261 | 0.314 | 0.314 |
+| [pc_sb26_written_e_d90_s43](pc_sb26_written_e_d90_s43/) | e | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 06:06 | 10.2 | 0 | 0.228 | 0.357 | 0.357 |
 | [pc_sb51_written_e_d90_s43](pc_sb51_written_e_d90_s43/) | e | 43 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 06:26 | 19.5 | 0 | 0.256 | 0.368 | 0.311 |
+| [pc_sb11_written_e_d90_s44](pc_sb11_written_e_d90_s44/) | e | 44 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 06:00 | 4.5 | 0 | 0.320 | 0.320 | 0.275 |
+| [pc_sb26_written_e_d90_s44](pc_sb26_written_e_d90_s44/) | e | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 06:07 | 10.2 | 0 | 0.323 | 0.337 | 0.337 |
 | [pc_sb51_written_e_d90_s44](pc_sb51_written_e_d90_s44/) | e | 44 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 06:27 | 19.4 | 0 | 0.336 | 0.379 | 0.379 |
+| [pc_sb11_written_e_d90_s45](pc_sb11_written_e_d90_s45/) | e | 45 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 06:01 | 4.6 | 0 | 0.269 | 0.270 | 0.270 |
+| [pc_sb26_written_e_d90_s45](pc_sb26_written_e_d90_s45/) | e | 45 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 06:16 | 10.2 | 0 | 0.246 | 0.301 | 0.301 |
 | [pc_sb51_written_e_d90_s45](pc_sb51_written_e_d90_s45/) | e | 45 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 06:37 | 19.2 | 0 | 0.270 | 0.356 | 0.355 |
+| [pc_sb11_written_e_d90_s46](pc_sb11_written_e_d90_s46/) | e | 46 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 06:02 | 4.5 | 0 | 0.275 | 0.296 | 0.296 |
+| [pc_sb26_written_e_d90_s46](pc_sb26_written_e_d90_s46/) | e | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 06:17 | 10.3 | 0 | 0.244 | 0.337 | 0.243 |
 | [pc_sb51_written_e_d90_s46](pc_sb51_written_e_d90_s46/) | e | 46 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 06:46 | 19.3 | 0 | 0.275 | 0.362 | 0.311 |
+| [pc_sb11_written_c_d90_s42](pc_sb11_written_c_d90_s42/) | c | 42 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:18 | 4.8 | 0 | 0.151 | 0.267 | 0.267 |
+| [pc_sb26_written_c_d90_s42](pc_sb26_written_c_d90_s42/) | c | 42 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:10 | 10.4 | 0 | 0.132 | 0.349 | 0.347 |
 | [pc_sb51_written_c_d90_s42](pc_sb51_written_c_d90_s42/) | c | 42 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 05:07 | 24.2 | 0 | 0.122 | 0.869 | 0.869 |
+| [pc_sb11_written_c_d90_s43](pc_sb11_written_c_d90_s43/) | c | 43 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:24 | 4.3 | 0 | 0.183 | 0.240 | 0.240 |
+| [pc_sb26_written_c_d90_s43](pc_sb26_written_c_d90_s43/) | c | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:25 | 10.1 | 0 | 0.141 | 0.330 | 0.330 |
 | [pc_sb51_written_c_d90_s43](pc_sb51_written_c_d90_s43/) | c | 43 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 05:42 | 19.3 | 0 | 0.162 | 0.859 | 0.857 |
+| [pc_sb11_written_c_d90_s44](pc_sb11_written_c_d90_s44/) | c | 44 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:34 | 5.0 | 0 | 0.169 | 0.244 | 0.244 |
+| [pc_sb26_written_c_d90_s44](pc_sb26_written_c_d90_s44/) | c | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:42 | 12.3 | 0 | 0.131 | 0.337 | 0.337 |
 | [pc_sb51_written_c_d90_s44](pc_sb51_written_c_d90_s44/) | c | 44 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 07:17 | 19.4 | 0 | 0.104 | 0.865 | 0.865 |
+| [pc_sb11_written_c_d90_s45](pc_sb11_written_c_d90_s45/) | c | 45 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:45 | 5.0 | 0 | 0.176 | 0.280 | 0.280 |
+| [pc_sb26_written_c_d90_s45](pc_sb26_written_c_d90_s45/) | c | 45 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:07 | 10.1 | 0 | 0.132 | 0.347 | 0.347 |
 | [pc_sb51_written_c_d90_s45](pc_sb51_written_c_d90_s45/) | c | 45 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 07:47 | 19.3 | 0 | 0.103 | 0.817 | 0.817 |
+| [pc_sb11_written_c_d90_s46](pc_sb11_written_c_d90_s46/) | c | 46 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:50 | 5.7 | 0 | 0.201 | 0.228 | 0.228 |
+| [pc_sb26_written_c_d90_s46](pc_sb26_written_c_d90_s46/) | c | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:28 | 21.4 | 0 | 0.140 | 0.281 | 0.269 |
+| [pc_sb11_written_b_d90_s42](pc_sb11_written_b_d90_s42/) | b | 42 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:13 | 4.4 | 0 | 0.187 | 0.220 | 0.220 |
+| [pc_sb26_written_b_d90_s42](pc_sb26_written_b_d90_s42/) | b | 42 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:05 | 9.3 | 0 | 0.136 | 0.679 | 0.679 |
 | [pc_sb51_written_b_d90_s42](pc_sb51_written_b_d90_s42/) | b | 42 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 04:51 | 30.7 | 0 | 0.123 | 0.916 | 0.835 |
+| [pc_sb11_written_b_d90_s43](pc_sb11_written_b_d90_s43/) | b | 43 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:23 | 4.9 | 0 | 0.187 | 0.234 | 0.234 |
+| [pc_sb26_written_b_d90_s43](pc_sb26_written_b_d90_s43/) | b | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:21 | 10.1 | 0 | 0.152 | 0.648 | 0.648 |
 | [pc_sb51_written_b_d90_s43](pc_sb51_written_b_d90_s43/) | b | 43 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 05:41 | 19.2 | 0 | 0.131 | 0.891 | 0.871 |
+| [pc_sb11_written_b_d90_s44](pc_sb11_written_b_d90_s44/) | b | 44 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:34 | 5.0 | 0 | 0.224 | 0.286 | 0.286 |
+| [pc_sb26_written_b_d90_s44](pc_sb26_written_b_d90_s44/) | b | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:42 | 11.6 | 0 | 0.167 | 0.689 | 0.689 |
 | [pc_sb51_written_b_d90_s44](pc_sb51_written_b_d90_s44/) | b | 44 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 07:07 | 19.4 | 0 | 0.169 | 0.914 | 0.884 |
+| [pc_sb11_written_b_d90_s45](pc_sb11_written_b_d90_s45/) | b | 45 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:39 | 5.0 | 0 | 0.167 | 0.198 | 0.193 |
+| [pc_sb26_written_b_d90_s45](pc_sb26_written_b_d90_s45/) | b | 45 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:01 | 10.1 | 0 | 0.143 | 0.691 | 0.691 |
 | [pc_sb51_written_b_d90_s45](pc_sb51_written_b_d90_s45/) | b | 45 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 07:45 | 19.5 | 0 | 0.143 | 0.898 | 0.882 |
+| [pc_sb11_written_b_d90_s46](pc_sb11_written_b_d90_s46/) | b | 46 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:50 | 5.7 | 0 | 0.196 | 0.245 | 0.245 |
+| [pc_sb26_written_b_d90_s46](pc_sb26_written_b_d90_s46/) | b | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:18 | 12.9 | 0 | 0.151 | 0.557 | 0.552 |
+| [pc_sb11_written_a_d90_s42](pc_sb11_written_a_d90_s42/) | a | 42 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:18 | 4.8 | 0 | 0.271 | 0.291 | 0.242 |
+| [pc_sb26_written_a_d90_s42](pc_sb26_written_a_d90_s42/) | a | 42 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:10 | 10.4 | 0 | 0.247 | 0.742 | 0.742 |
 | [pc_sb51_written_a_d90_s42](pc_sb51_written_a_d90_s42/) | a | 42 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 05:21 | 19.5 | 0 | 0.156 | 0.895 | 0.847 |
+| [pc_sb11_written_a_d90_s43](pc_sb11_written_a_d90_s43/) | a | 43 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:28 | 5.0 | 0 | 0.215 | 0.279 | 0.279 |
+| [pc_sb26_written_a_d90_s43](pc_sb26_written_a_d90_s43/) | a | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:31 | 10.2 | 0 | 0.203 | 0.685 | 0.685 |
 | [pc_sb51_written_a_d90_s43](pc_sb51_written_a_d90_s43/) | a | 43 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 06:47 | 19.6 | 0 | 0.176 | 0.893 | 0.825 |
+| [pc_sb11_written_a_d90_s44](pc_sb11_written_a_d90_s44/) | a | 44 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:34 | 5.0 | 0 | 0.279 | 0.281 | 0.256 |
+| [pc_sb26_written_a_d90_s44](pc_sb26_written_a_d90_s44/) | a | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 03:46 | 14.4 | 0 | 0.206 | 0.801 | 0.801 |
 | [pc_sb51_written_a_d90_s44](pc_sb51_written_a_d90_s44/) | a | 44 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 07:25 | 19.2 | 0 | 0.162 | 0.902 | 0.894 |
+| [pc_sb11_written_a_d90_s45](pc_sb11_written_a_d90_s45/) | a | 45 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:45 | 5.0 | 0 | 0.229 | 0.318 | 0.318 |
+| [pc_sb26_written_a_d90_s45](pc_sb26_written_a_d90_s45/) | a | 45 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:07 | 10.1 | 0 | 0.230 | 0.739 | 0.739 |
 | [pc_sb51_written_a_d90_s45](pc_sb51_written_a_d90_s45/) | a | 45 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 07:57 | 19.4 | 0 | 0.182 | 0.879 | 0.870 |
+| [pc_sb11_written_a_d90_s46](pc_sb11_written_a_d90_s46/) | a | 46 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-18 02:56 | 8.1 | 0 | 0.193 | 0.321 | 0.321 |
+| [pc_sb26_written_a_d90_s46](pc_sb26_written_a_d90_s46/) | a | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:30 | 20.6 | 0 | 0.144 | 0.742 | 0.742 |
 
 </details>
 
