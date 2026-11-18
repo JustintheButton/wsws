@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 324,
+ "read": 324,
+ "entries_written": 181268,
+ "numbers_written": 324,
+ "total_weights": 65245718,
+ "nonzero_weights": 65050745,
+ "differs_from_random_init": 180710,
+ "largest_abs": 8.0,
+ "errors": [],
+ "reply": "/home/justin/justin-jobs/code/pusht/written/d_oneshot.md",
+ "numbers_limit": 4000
+}
