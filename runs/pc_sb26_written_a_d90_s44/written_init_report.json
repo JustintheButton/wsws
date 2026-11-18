@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 1725,
+ "read": 1725,
+ "entries_written": 16700735,
+ "numbers_written": 1922,
+ "total_weights": 65245718,
+ "nonzero_weights": 62489381,
+ "differs_from_random_init": 15167172,
+ "largest_abs": 20000.0,
+ "errors": [],
+ "reply": "/home/justin/justin-jobs/code/pusht/written/a_all.md",
+ "numbers_limit": 4000
+}
