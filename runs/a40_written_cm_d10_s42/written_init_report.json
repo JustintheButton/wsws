@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 941,
+ "read": 941,
+ "entries_written": 1487449,
+ "numbers_written": 941,
+ "total_weights": 65245718,
+ "nonzero_weights": 63752408,
+ "differs_from_random_init": 1484549,
+ "largest_abs": 40.0,
+ "errors": [],
+ "reply": "/iris/u/aneeshm/justin/runs/20261118-0151-pusht-a40-cm-d10-add/code/pusht/written/c_probe_d10.md",
+ "numbers_limit": 4000
+}

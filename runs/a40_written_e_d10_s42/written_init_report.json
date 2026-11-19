@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 1485,
+ "read": 1485,
+ "entries_written": 4295378,
+ "numbers_written": 2431,
+ "total_weights": 65245718,
+ "nonzero_weights": 60956465,
+ "differs_from_random_init": 4283168,
+ "largest_abs": 14572.5966796875,
+ "errors": [],
+ "reply": "/iris/u/aneeshm/justin/runs/20261117-1257-pusht-e-d10-add/code/pusht/written/e_demos_d10.md",
+ "numbers_limit": 4000
+}
