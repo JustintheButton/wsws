@@ -79,6 +79,17 @@
  {
   "condition": "p",
   "demos": 10,
+  "seed": 43,
+  "network": "p_d10_s43.md",
+  "job": "20261119-0858-pusht-gpu0-own-p-d10",
+  "test_score": 0.155,
+  "train_score": 0.2603,
+  "train_loss": 83.145,
+  "val_loss": 82.347
+ },
+ {
+  "condition": "p",
+  "demos": 10,
   "seed": 44,
   "network": "p_d10_s44.md",
   "job": "20261119-0846-pusht-ws17-aswritten-p-s",
