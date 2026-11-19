@@ -1,0 +1,738 @@
+{
+ "full": {
+  "90": {
+   "random": {
+    "0.5": {
+     "median": 4242.0,
+     "reached": 6,
+     "known": 6,
+     "values": [
+      4242,
+      4242,
+      4242,
+      4242,
+      4242,
+      4242
+     ]
+    },
+    "0.8": {
+     "median": 6342.0,
+     "reached": 6,
+     "known": 6,
+     "values": [
+      6342,
+      6342,
+      6342,
+      6342,
+      6342,
+      6342
+     ]
+    },
+    "0.9": {
+     "median": 14742.0,
+     "reached": 6,
+     "known": 6,
+     "values": [
+      6342,
+      8442,
+      12642,
+      16842,
+      31542,
+      56742
+     ]
+    }
+   },
+   "d": {
+    "0.5": {
+     "median": 4242,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      2142,
+      4242,
+      4242
+     ]
+    },
+    "0.8": {
+     "median": 4242,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      2142,
+      4242,
+      4242
+     ]
+    },
+    "0.9": {
+     "median": 8442,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      4242,
+      8442,
+      12642
+     ]
+    }
+   },
+   "e": {
+    "0.5": {
+     "median": 2142.0,
+     "reached": 2,
+     "known": 2,
+     "values": [
+      2142,
+      2142
+     ]
+    },
+    "0.8": {
+     "median": 2142.0,
+     "reached": 2,
+     "known": 2,
+     "values": [
+      2142,
+      2142
+     ]
+    },
+    "0.9": {
+     "median": 6342,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      6342
+     ]
+    }
+   },
+   "c": {
+    "0.5": {
+     "median": 2142.0,
+     "reached": 2,
+     "known": 2,
+     "values": [
+      2142,
+      2142
+     ]
+    },
+    "0.8": {
+     "median": 3192.0,
+     "reached": 2,
+     "known": 2,
+     "values": [
+      2142,
+      4242
+     ]
+    },
+    "0.9": {
+     "median": 10542.0,
+     "reached": 2,
+     "known": 2,
+     "values": [
+      6342,
+      14742
+     ]
+    }
+   },
+   "b": {
+    "0.5": {
+     "median": 2142,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2142
+     ]
+    },
+    "0.8": {
+     "median": 2142,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2142
+     ]
+    },
+    "0.9": {
+     "median": 10542,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      10542
+     ]
+    }
+   },
+   "a": {
+    "0.5": {
+     "median": 2142,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2142
+     ]
+    },
+    "0.8": {
+     "median": 2142,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2142
+     ]
+    },
+    "0.9": {
+     "median": 4242,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      4242
+     ]
+    }
+   },
+   "p": {
+    "0.5": {
+     "median": null,
+     "reached": 0,
+     "known": 0,
+     "values": []
+    },
+    "0.8": {
+     "median": null,
+     "reached": 0,
+     "known": 0,
+     "values": []
+    },
+    "0.9": {
+     "median": null,
+     "reached": 0,
+     "known": 0,
+     "values": []
+    }
+   }
+  },
+  "30": {
+   "random": {
+    "50% of random's final (0.28)": {
+     "median": 2114,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      2114,
+      2114,
+      2114
+     ]
+    },
+    "80% of random's final (0.44)": {
+     "median": 4214,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      4214,
+      4214,
+      4214
+     ]
+    },
+    "100% of random's final (0.55)": {
+     "median": 10514,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      8414,
+      10514,
+      25214
+     ]
+    }
+   },
+   "e": {
+    "50% of random's final (0.28)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    },
+    "80% of random's final (0.44)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    },
+    "100% of random's final (0.55)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    }
+   },
+   "c": {
+    "50% of random's final (0.28)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    },
+    "80% of random's final (0.44)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    },
+    "100% of random's final (0.55)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    }
+   },
+   "cm": {
+    "50% of random's final (0.28)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    },
+    "80% of random's final (0.44)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    },
+    "100% of random's final (0.55)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    }
+   },
+   "b": {
+    "50% of random's final (0.28)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    },
+    "80% of random's final (0.44)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    },
+    "100% of random's final (0.55)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    }
+   },
+   "bm": {
+    "50% of random's final (0.28)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    },
+    "80% of random's final (0.44)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    },
+    "100% of random's final (0.55)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    }
+   },
+   "a": {
+    "50% of random's final (0.28)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    },
+    "80% of random's final (0.44)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    },
+    "100% of random's final (0.55)": {
+     "median": 4214,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      4214
+     ]
+    }
+   },
+   "am": {
+    "50% of random's final (0.28)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    },
+    "80% of random's final (0.44)": {
+     "median": 4214,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      4214
+     ]
+    },
+    "100% of random's final (0.55)": {
+     "median": 4214,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      4214
+     ]
+    }
+   },
+   "f": {
+    "50% of random's final (0.28)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    },
+    "80% of random's final (0.44)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    },
+    "100% of random's final (0.55)": {
+     "median": 2114,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2114
+     ]
+    }
+   },
+   "p": {
+    "50% of random's final (0.28)": {
+     "median": null,
+     "reached": 0,
+     "known": 1,
+     "values": []
+    },
+    "80% of random's final (0.44)": {
+     "median": null,
+     "reached": 0,
+     "known": 1,
+     "values": []
+    },
+    "100% of random's final (0.55)": {
+     "median": null,
+     "reached": 0,
+     "known": 1,
+     "values": []
+    }
+   }
+  }
+ },
+ "sweep": {
+  "d": {
+   "462": {
+    "mean": 0.24493399999999999,
+    "n": 5,
+    "equivalent": 1070.9314187895327,
+    "flag": "",
+    "saved": 608.9314187895327
+   },
+   "1092": {
+    "mean": 0.28893,
+    "n": 5,
+    "equivalent": 2371.529486788531,
+    "flag": "",
+    "saved": 1279.529486788531
+   },
+   "2142": {
+    "mean": 0.419458,
+    "n": 5,
+    "equivalent": 3267.9736105158627,
+    "flag": "",
+    "saved": 1125.9736105158627
+   },
+   "4242": {
+    "mean": 0.86377,
+    "n": 5,
+    "equivalent": 8133.214209683559,
+    "flag": "",
+    "saved": 3891.2142096835587
+   },
+   "8442": {
+    "mean": 0.9141775,
+    "n": 4,
+    "equivalent": 8442,
+    "flag": ">",
+    "saved": 0
+   }
+  },
+  "e": {
+   "462": {
+    "mean": 0.28143599999999996,
+    "n": 5,
+    "equivalent": 2328.272305389158,
+    "flag": "",
+    "saved": 1866.2723053891582
+   },
+   "1092": {
+    "mean": 0.416766,
+    "n": 5,
+    "equivalent": 3246.434602747242,
+    "flag": "",
+    "saved": 2154.434602747242
+   },
+   "2142": {
+    "mean": 0.683226,
+    "n": 5,
+    "equivalent": 5745.306982941249,
+    "flag": "",
+    "saved": 3603.306982941249
+   },
+   "4242": {
+    "mean": 0.65381,
+    "n": 1,
+    "equivalent": 5428.991368960146,
+    "flag": "",
+    "saved": 1186.9913689601462
+   },
+   "8442": {
+    "mean": 0.83318,
+    "n": 1,
+    "equivalent": 7668.078793906747,
+    "flag": "",
+    "saved": -773.9212060932532
+   }
+  },
+  "c": {
+   "462": {
+    "mean": 0.25648,
+    "n": 3,
+    "equivalent": 2189.8289216853004,
+    "flag": "",
+    "saved": 1727.8289216853004
+   },
+   "1092": {
+    "mean": 0.29117,
+    "n": 3,
+    "equivalent": 2384.6146511122265,
+    "flag": "",
+    "saved": 1292.6146511122265
+   },
+   "2142": {
+    "mean": 0.8399233333333334,
+    "n": 3,
+    "equivalent": 7768.2737849565465,
+    "flag": "",
+    "saved": 5626.2737849565465
+   },
+   "4242": {
+    "mean": 0.9047799999999999,
+    "n": 2,
+    "equivalent": 8442,
+    "flag": ">",
+    "saved": 4200
+   },
+   "8442": {
+    "mean": 0.89634,
+    "n": 1,
+    "equivalent": 8442,
+    "flag": ">",
+    "saved": 0
+   }
+  },
+  "cl": {
+   "462": {
+    "mean": 0.26994,
+    "n": 1,
+    "equivalent": 2263.443186811176,
+    "flag": "",
+    "saved": 1801.443186811176
+   },
+   "1092": {
+    "mean": 0.27636,
+    "n": 1,
+    "equivalent": 2299.4215058207383,
+    "flag": "",
+    "saved": 1207.4215058207383
+   },
+   "2142": {
+    "mean": 0.33328,
+    "n": 1,
+    "equivalent": 2644.4906777876786,
+    "flag": "",
+    "saved": 502.4906777876786
+   },
+   "4242": {
+    "mean": 0.66045,
+    "n": 1,
+    "equivalent": 5498.835313103928,
+    "flag": "",
+    "saved": 1256.8353131039275
+   },
+   "8442": {
+    "mean": 0.95256,
+    "n": 1,
+    "equivalent": 8442,
+    "flag": ">",
+    "saved": 0
+   }
+  },
+  "b": {
+   "462": {
+    "mean": 0.290978,
+    "n": 5,
+    "equivalent": 2383.4902422184296,
+    "flag": "",
+    "saved": 1921.4902422184296
+   },
+   "1092": {
+    "mean": 0.567848,
+    "n": 5,
+    "equivalent": 4600.956889204977,
+    "flag": "",
+    "saved": 3508.9568892049774
+   },
+   "2142": {
+    "mean": 0.8259,
+    "n": 5,
+    "equivalent": 7561.359986710177,
+    "flag": "",
+    "saved": 5419.359986710177
+   },
+   "4242": {
+    "mean": 0.94813,
+    "n": 1,
+    "equivalent": 8442,
+    "flag": ">",
+    "saved": 4200
+   },
+   "8442": {
+    "mean": 0.94403,
+    "n": 1,
+    "equivalent": 8442,
+    "flag": ">",
+    "saved": 0
+   }
+  },
+  "a": {
+   "462": {
+    "mean": 0.24198,
+    "n": 1,
+    "equivalent": 1047.0880552239898,
+    "flag": "",
+    "saved": 585.0880552239898
+   },
+   "1092": {
+    "mean": 0.74167,
+    "n": 1,
+    "equivalent": 6429.497260595687,
+    "flag": "",
+    "saved": 5337.497260595687
+   },
+   "2142": {
+    "mean": 0.84683,
+    "n": 1,
+    "equivalent": 7872.252935458778,
+    "flag": "",
+    "saved": 5730.252935458778
+   },
+   "4242": {
+    "mean": 0.90054,
+    "n": 1,
+    "equivalent": 8442,
+    "flag": ">",
+    "saved": 4200
+   },
+   "8442": {
+    "mean": 0.91038,
+    "n": 1,
+    "equivalent": 8442,
+    "flag": ">",
+    "saved": 0
+   }
+  }
+ },
+ "cost": [
+  {
+   "cond": "d",
+   "probe_steps_mean": 0,
+   "tokens_mean": 318862.2,
+   "best_saving": 3891.2142096835587,
+   "best_budget": 4242
+  },
+  {
+   "cond": "e",
+   "probe_steps_mean": 0,
+   "tokens_mean": 7581073,
+   "best_saving": 3603.306982941249,
+   "best_budget": 2142
+  },
+  {
+   "cond": "b",
+   "probe_steps_mean": 0,
+   "tokens_mean": 5692737.4,
+   "best_saving": 5419.359986710177,
+   "best_budget": 2142
+  },
+  {
+   "cond": "c",
+   "probe_steps_mean": 20160,
+   "tokens_mean": 13621601,
+   "best_saving": 5626.2737849565465,
+   "best_budget": 2142
+  },
+  {
+   "cond": "cl",
+   "probe_steps_mean": 12600,
+   "tokens_mean": 10069547.5,
+   "best_saving": 1801.443186811176,
+   "best_budget": 462
+  },
+  {
+   "cond": "a",
+   "probe_steps_mean": 13440,
+   "tokens_mean": 23093448.666666668,
+   "best_saving": 5730.252935458778,
+   "best_budget": 2142
+  }
+ ]
+}

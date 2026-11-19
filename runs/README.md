@@ -4,7 +4,7 @@ Every training run of the Push-T experiment (Diffusion Policy, the authors' CNN 
 
 **197 runs recorded: 191 completed, 6 still training (and 14 more training without a record yet).** 32 full-length runs, 165 short-budget runs. Latest record made 2026-11-19 02:52 UTC.
 
-Contents: [1. Conditions](#1-conditions) · [2. Full-length runs](#2-full-length-runs-210000-gradient-steps) · [3. Short-budget sweep](#3-short-budget-sweep-90-demonstrations) · [4. One network on several seeds](#4-side-result-one-written-network-trained-on-several-seeds) · [5. Every run, one row each](#5-every-run-one-row-each)
+Contents: [1. Conditions](#1-conditions) · [2. Full-length runs](#2-full-length-runs-210000-gradient-steps) · [3. Short-budget sweep](#3-short-budget-sweep-90-demonstrations) · [4. One network on several seeds](#4-side-result-one-written-network-trained-on-several-seeds) · [5. Every run, one row each](#5-every-run-one-row-each) · [Speed-up and cost](#speed-up-and-cost)
 
 **One writer per seed.** In sections 2 and 3 every cell of a written condition comes from a network written for that seed alone, by its own writer session, so the spread over seeds includes the writer. Cells are empty until that seed's network exists and has run. Runs that put one network on several seeds are in section 4.
 
@@ -39,7 +39,7 @@ Scores are test coverage (`test/mean_score`, 0 to 1), the mean over the test epi
 | C, loss only: probes without task scores | 90 | 42 | 5 | 9,450 | 9,450 | **18,900** | 9% | 3,150 | 39 |
 | C, loss only: probes without task scores | 90 | 43 | 5 | 9,450 | 9,450 | **18,900** | 9% | 3,150 | 40 |
 | C, loss only: probes without task scores | 90 | 44 | 3 | 4,200 | 4,200 | **8,400** | 4% | 2,100 | 18 |
-| C, loss only: probes without task scores | 90 | 45 | 3 | 3,150 | 3,150 | **6,300** | 3% | 1,050 | 13 |
+| C, loss only: probes without task scores | 90 | 45 | 4 | 6,300 | 6,300 | **12,600** | 6% | 3,150 | 26 |
 | C, loss only: probes without task scores | 90 | 46 | 2 | 2,100 | 2,100 | **4,200** | 2% | 1,050 | 9 |
 | A: run records and probes | 90 | 42 | 6 | 10,500 | 10,500 | **21,000** | 10% | 4,200 | 32 |
 | A: run records and probes | 90 | 43 | 4 | 9,450 | 9,450 | **18,900** | 9% | 6,300 | 57 |
@@ -51,6 +51,96 @@ Scores are test coverage (`test/mean_score`, 0 to 1), the mean over the test epi
 | C: probes (network written for 90 demos) | 10 | 43 | 4 | 8,400 | 8,400 | **16,800** | 8% | 3,150 | 58 |
 | C: probes (network written for 90 demos) | 10 | 44 | 4 | 10,500 | 10,500 | **21,000** | 10% | 4,200 | 68 |
 | C: probes (network written for this demo count) | 10 | 42 | 5 | 9,450 | 9,450 | **18,900** | 9% | 3,150 | 76 |
+
+## Speed-up and cost
+
+How many training steps a written start saves, and what writing it cost. Built from the runs below (own writer per seed only) and the writer token table; the numbers are also in [`speedup.json`](speedup.json).
+
+### Steps to reach a score (full-length runs)
+
+First evaluation whose score reaches the threshold and whose average with the next two evaluations still does (so one lucky evaluation does not count). The first evaluation is after one epoch. Evaluations come every ~2,100 steps, so a value is known to about that step. Each cell: median over the seeds that reached it (seeds that reached it / seeds that ran far enough to tell). At 30 and 10 demonstrations no run reaches 0.8, so the thresholds there are fractions of the random start's final score at that demonstration count.
+
+**90 demonstrations** (random start's final score: mean 0.891 over 6 runs)
+
+| condition | steps to 0.5 | steps to 0.8 | steps to 0.9 |
+|---|---|---|---|
+| random start | **4,242** (6/6) | **6,342** (6/6) | **14,742** (6/6) |
+| D: one shot, no tools | **4,242** (3/3) | **4,242** (3/3) | **8,442** (3/3) |
+| E: saw the demonstrations | **2,142** (2/2) | **2,142** (2/2) | **6,342** (1/1) |
+| C: probes | **2,142** (2/2) | **3,192** (2/2) | **10,542** (2/2) |
+| B: run records | **2,142** (1/1) | **2,142** (1/1) | **10,542** (1/1) |
+| A: run records and probes | **2,142** (1/1) | **2,142** (1/1) | **4,242** (1/1) |
+
+**30 demonstrations** (random start's final score: mean 0.552 over 3 runs)
+
+| condition | steps to 50% of random's final (0.28) | steps to 80% of random's final (0.44) | steps to 100% of random's final (0.55) |
+|---|---|---|---|
+| random start | **2,114** (3/3) | **4,214** (3/3) | **10,514** (3/3) |
+| E: saw the demonstrations | **2,114** (1/1) | **2,114** (1/1) | **2,114** (1/1) |
+| C: probes (network written for 90 demos) | **2,114** (1/1) | **2,114** (1/1) | **2,114** (1/1) |
+| C: probes (network written for this demo count) | **2,114** (1/1) | **2,114** (1/1) | **2,114** (1/1) |
+| B: run records (network written for 90 demos) | **2,114** (1/1) | **2,114** (1/1) | **2,114** (1/1) |
+| B: run records (network written for this demo count) | **2,114** (1/1) | **2,114** (1/1) | **2,114** (1/1) |
+| A: run records and probes (network written for 90 demos) | **2,114** (1/1) | **2,114** (1/1) | **4,214** (1/1) |
+| A: run records and probes (network written for this demo count) | **2,114** (1/1) | **4,214** (1/1) | **4,214** (1/1) |
+| F: saw the pilot's networks and curves (network written for 90 demos) | **2,114** (1/1) | **2,114** (1/1) | **2,114** (1/1) |
+| plain control: writer not told about training | not reached (0/1) | not reached (0/1) | not reached (0/1) |
+
+### What a written start is worth in random-start steps (short-budget sweep, 90 demonstrations)
+
+Each run trains for the stated budget with its own learning-rate schedule and is scored at its last step (section 3). For a condition's mean score at a budget, the table gives the budget a random start needs for the same mean score, read off the random-start runs (linear in log steps between their budgets, after making their curve non-decreasing), and in brackets the steps saved. ">" means beyond the longest random-start budget measured; "≤" means no better than the shortest. Random start, mean score: 462 steps 0.135, 1,092 steps 0.247, 2,142 steps 0.230, 4,242 steps 0.526, 8,442 steps 0.883.
+
+| condition | 462 steps | 1,092 steps | 2,142 steps | 4,242 steps | 8,442 steps |
+|---|---|---|---|---|---|
+| D: one shot, no tools | 0.245 (5): **1,071** (+609) | 0.289 (5): **2,372** (+1,280) | 0.419 (5): **3,268** (+1,126) | 0.864 (5): **8,133** (+3,891) | 0.914 (4): > 8,442 |
+| E: saw the demonstrations | 0.281 (5): **2,328** (+1,866) | 0.417 (5): **3,246** (+2,154) | 0.683 (5): **5,745** (+3,603) | 0.654 (1): **5,429** (+1,187) | 0.833 (1): **7,668** (-774) |
+| C: probes | 0.256 (3): **2,190** (+1,728) | 0.291 (3): **2,385** (+1,293) | 0.840 (3): **7,768** (+5,626) | 0.905 (2): > 8,442 (> +4,200) | 0.896 (1): > 8,442 |
+| C, loss only: probes without task scores | 0.270 (1): **2,263** (+1,801) | 0.276 (1): **2,299** (+1,207) | 0.333 (1): **2,644** (+502) | 0.660 (1): **5,499** (+1,257) | 0.953 (1): > 8,442 |
+| B: run records | 0.291 (5): **2,383** (+1,921) | 0.568 (5): **4,601** (+3,509) | 0.826 (5): **7,561** (+5,419) | 0.948 (1): > 8,442 (> +4,200) | 0.944 (1): > 8,442 |
+| A: run records and probes | 0.242 (1): **1,047** (+585) | 0.742 (1): **6,429** (+5,337) | 0.847 (1): **7,872** (+5,730) | 0.901 (1): > 8,442 (> +4,200) | 0.910 (1): > 8,442 |
+
+Cell: mean score (seeds): random-start steps for the same score (steps saved).
+
+### What writing a network cost, against what it saved (90 demonstrations)
+
+Probe steps: training the writer had run on its drafts (probe seeds 1000/1001), counted in the same gradient steps as the runs. Best saving: the largest "steps saved" of that condition in the table above (a mean over seeds, at the budget where it is largest). GPU time uses one run alone on the PC (~24 steps/s). Tokens: finished writers only, as counted from the writer sessions (all tokens processed, including re-reads of the conversation; table below).
+
+| condition | writers | probe steps per writer (mean) | probe GPU minutes | tokens per writer (mean) | best saving (steps) | saving in GPU minutes | probe steps minus saving |
+|---|---|---|---|---|---|---|---|
+| D: one shot, no tools | 5 | 0 | 0.0 | 0.3M | 3,891 (at 4,242 steps) | 2.7 | -3,891 |
+| E: saw the demonstrations | 5 | 0 | 0.0 | 7.6M | 3,603 (at 2,142 steps) | 2.5 | -3,603 |
+| B: run records | 5 | 0 | 0.0 | 5.7M | 5,419 (at 2,142 steps) | 3.8 | -5,419 |
+| C: probes | 5 | 20,160 | 14.0 | 13.6M | 5,626 (at 2,142 steps) | 3.9 | +14,534 |
+| C, loss only: probes without task scores | 5 | 12,600 | 8.8 | 10.1M | 1,801 (at 462 steps) | 1.3 | +10,799 |
+| A: run records and probes | 5 | 13,440 | 9.3 | 23.1M | 5,730 (at 2,142 steps) | 4.0 | +7,710 |
+
+A positive last column means the writer's own probe training was longer than the training its network saved in one run. Conditions D, E and B run no training while writing (0 probe steps). The probe cost is paid once per network, so a network reused for several runs would spread it; here each network starts the runs of one seed.
+
+### Writer tokens, every finished writer
+
+One Claude session (claude-fable-5-2) writes each network. Tokens = input + cache writes + cache re-reads + output; most are re-reads, because the whole conversation is sent again on every tool call, so long probing sessions grow with the number of calls. Wall time is first to last message and includes probe waits and usage-limit pauses. Source: [`usage.json`](https://github.com/Aneeshers/justin-jobs/blob/main/code/pusht/written/own/usage.json), built from the writer transcripts by the queue session.
+
+| condition | demonstrations | writers finished | tokens per writer: median | range | output tokens per writer: median | total tokens | wall time per writer: median (min) |
+|---|---|---|---|---|---|---|---|
+| D: one shot, no tools | 90 | 5 | 0.3M | 0.2M to 0.4M | 162k | 1.6M | 28 |
+| E: saw the demonstrations | 90 | 5 | 6.2M | 2.5M to 17.9M | 250k | 37.9M | 53 |
+| C: probes | 90 | 5 | 14.2M | 9.4M to 17.0M | 174k | 68.1M | 611 |
+| C, loss only: probes without task scores | 90 | 2 | 10.1M | 9.0M to 11.2M | 209k | 20.1M | 413 |
+| B: run records | 90 | 5 | 4.9M | 3.3M to 9.6M | 197k | 28.5M | 43 |
+| A: run records and probes | 90 | 3 | 23.0M | 10.4M to 35.9M | 316k | 69.3M | 621 |
+| F: saw the pilot's networks and curves | 90 | 1 | 8.8M | 8.8M to 8.8M | 133k | 8.8M | 42 |
+| plain control: writer not told about training | 90 | 5 | 0.4M | 0.3M to 0.4M | 240k | 1.9M | 44 |
+| D: one shot, no tools | 30 | 3 | 0.3M | 0.3M to 0.3M | 171k | 1.0M | 29 |
+| E: saw the demonstrations | 30 | 1 | 6.0M | 6.0M to 6.0M | 217k | 6.0M | 52 |
+| C: probes (network written for this demo count) | 30 | 1 | 16.3M | 16.3M to 16.3M | 383k | 16.3M | 157 |
+| B: run records (network written for this demo count) | 30 | 1 | 11.2M | 11.2M to 11.2M | 272k | 11.2M | 179 |
+| A: run records and probes (network written for this demo count) | 30 | 1 | 30.0M | 30.0M to 30.0M | 308k | 30.0M | 168 |
+| D: one shot, no tools | 10 | 3 | 0.3M | 0.2M to 0.4M | 79k | 1.0M | 149 |
+| E: saw the demonstrations | 10 | 3 | 8.4M | 2.2M to 9.5M | 218k | 20.1M | 406 |
+| C: probes (network written for this demo count) | 10 | 3 | 4.7M | 3.3M to 315.7M | 233k | 323.7M | 294 |
+
+All 61 writer sessions so far, including 14 not finished or not used (1 abandoned, 8 running, 1 trial, 4 void): **675M tokens**. Notes on single writers are in usage.json (the C writer at 10 demonstrations, seed 42, polled its probes many times before background waits existed, which explains its size).
+
 
 ## 2. Full-length runs (210,000 gradient steps)
 
