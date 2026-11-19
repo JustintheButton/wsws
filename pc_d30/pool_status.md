@@ -1,10 +1,10 @@
-pool status at 2026-11-19 06:59:15 PST: 3 slots, 3 running, 26 pending
+pool status at 2026-11-19 08:09:51 PST: 3 slots, 3 running, 24 pending
 
 | run | state | attempts | epoch | evaluations | first four | best | mean of last 10 | hours so far |
 |---|---|---|---|---|---|---|---|---|
-| pc_w_sb201_written_b_d90_s43 | running | 1 | 39 | 8 | 0.138 0.234 0.287 0.313 | 0.655 | 0.378 | 0.24 |
-| pc_w_sb201_written_b_d90_s44 | running | 1 | 20 | 4 | 0.182 0.234 0.332 0.539 | 0.539 | 0.322 | 0.13 |
-| pc_w_sb201_written_b_d90_s45 | running | 1 |  | 0 | | | | -0.00 |
+| pc_w_sb101_written_e_d90_s43 | running | 1 | 5 | 1 | 0.143 | 0.143 | 0.143 | 0.05 |
+| pc_w_sb201_written_b_d90_s45 | running | 1 | 190 | 38 | 0.171 0.215 0.285 0.295 | 0.972 | 0.916 | 1.18 |
+| pc_w_sb201_written_b_d90_s46 | running | 1 | 25 | 5 | 0.178 0.223 0.298 0.283 | 0.298 | 0.244 | 0.16 |
 | pc_sb101_written_s_d90_s42 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_sb101_written_s_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_sb101_written_s_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
@@ -17,12 +17,10 @@ pool status at 2026-11-19 06:59:15 PST: 3 slots, 3 running, 26 pending
 | pc_sb201_written_s_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_a_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_cl_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
-| pc_w_sb101_written_e_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_e_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_e_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_e_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb201_written_a_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
-| pc_w_sb201_written_b_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb201_written_cl_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb201_written_e_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb201_written_e_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
@@ -202,6 +200,8 @@ pool status at 2026-11-19 06:59:15 PST: 3 slots, 3 running, 26 pending
 | pc_w_sb11_written_e_d90_s46 | done | 1 | 10 | 3 | 0.296 0.253 0.311 | 0.311 | 0.287 | 0.15 |
 | pc_w_sb201_written_a_d90_s43 | done | 1 | 200 | 41 | 0.156 0.293 0.389 0.654 | 0.957 | 0.904 | 4.94 |
 | pc_w_sb201_written_a_d90_s44 | done | 1 | 200 | 41 | 0.424 0.169 0.316 0.320 | 0.965 | 0.928 | 4.88 |
+| pc_w_sb201_written_b_d90_s43 | done | 1 | 200 | 41 | 0.138 0.234 0.287 0.313 | 0.972 | 0.953 | 1.26 |
+| pc_w_sb201_written_b_d90_s44 | done | 1 | 200 | 41 | 0.182 0.234 0.332 0.539 | 0.950 | 0.904 | 1.26 |
 | pc_w_sb201_written_c_d90_s43 | done | 1 | 200 | 41 | 0.131 0.118 0.122 0.129 | 0.915 | 0.855 | 1.49 |
 | pc_w_sb201_written_c_d90_s44 | done | 1 | 200 | 41 | 0.127 0.189 0.234 0.284 | 0.940 | 0.902 | 1.49 |
 | pc_w_sb201_written_c_d90_s45 | done | 1 | 200 | 41 | 0.113 0.175 0.300 0.272 | 0.953 | 0.933 | 1.48 |
