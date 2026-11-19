@@ -939,15 +939,15 @@
   },
   {
    "cond": "cl",
-   "probe_steps_mean": 18900,
-   "tokens_mean": 10069547.5,
+   "probe_steps_mean": 19320,
+   "tokens_mean": 8584406,
    "best_saving": 2596.038321257821,
    "best_budget": 4242
   },
   {
    "cond": "a",
    "probe_steps_mean": 18480,
-   "tokens_mean": 23093448.666666668,
+   "tokens_mean": 16600162,
    "best_saving": 4906.719347380714,
    "best_budget": 2142
   }
