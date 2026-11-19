@@ -94,11 +94,12 @@
      ]
     },
     "0.9": {
-     "median": 6342,
-     "reached": 1,
-     "known": 1,
+     "median": 25242.0,
+     "reached": 2,
+     "known": 2,
      "values": [
-      6342
+      6342,
+      44142
      ]
     }
    },
@@ -134,25 +135,31 @@
    "b": {
     "0.5": {
      "median": 2142,
-     "reached": 1,
-     "known": 1,
+     "reached": 3,
+     "known": 3,
      "values": [
+      2142,
+      2142,
       2142
      ]
     },
     "0.8": {
      "median": 2142,
-     "reached": 1,
-     "known": 1,
+     "reached": 3,
+     "known": 3,
      "values": [
+      2142,
+      2142,
       2142
      ]
     },
     "0.9": {
-     "median": 10542,
-     "reached": 1,
-     "known": 1,
+     "median": 6342,
+     "reached": 3,
+     "known": 3,
      "values": [
+      6342,
+      6342,
       10542
      ]
     }
@@ -187,19 +194,19 @@
     "0.5": {
      "median": null,
      "reached": 0,
-     "known": 0,
+     "known": 1,
      "values": []
     },
     "0.8": {
      "median": null,
      "reached": 0,
-     "known": 0,
+     "known": 1,
      "values": []
     },
     "0.9": {
      "median": null,
      "reached": 0,
-     "known": 0,
+     "known": 1,
      "values": []
     }
    }
@@ -459,6 +466,179 @@
      "values": []
     },
     "100% of random's final (0.55)": {
+     "median": null,
+     "reached": 0,
+     "known": 1,
+     "values": []
+    }
+   }
+  },
+  "10": {
+   "random": {
+    "50% of random's final (0.16)": {
+     "median": 2105,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      2105,
+      2105,
+      2105
+     ]
+    },
+    "80% of random's final (0.25)": {
+     "median": 4205,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      4205,
+      4205,
+      4205
+     ]
+    },
+    "100% of random's final (0.32)": {
+     "median": 6305,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      6305,
+      6305,
+      6305
+     ]
+    }
+   },
+   "d": {
+    "50% of random's final (0.16)": {
+     "median": 2105.0,
+     "reached": 4,
+     "known": 4,
+     "values": [
+      5,
+      2105,
+      2105,
+      2105
+     ]
+    },
+    "80% of random's final (0.25)": {
+     "median": 2105.0,
+     "reached": 4,
+     "known": 4,
+     "values": [
+      2105,
+      2105,
+      2105,
+      2105
+     ]
+    },
+    "100% of random's final (0.32)": {
+     "median": 3155.0,
+     "reached": 4,
+     "known": 4,
+     "values": [
+      2105,
+      2105,
+      4205,
+      4205
+     ]
+    }
+   },
+   "e": {
+    "50% of random's final (0.16)": {
+     "median": 2105,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      2105,
+      2105,
+      2105
+     ]
+    },
+    "80% of random's final (0.25)": {
+     "median": 2105,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      2105,
+      2105,
+      2105
+     ]
+    },
+    "100% of random's final (0.32)": {
+     "median": 2105,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      2105,
+      2105,
+      2105
+     ]
+    }
+   },
+   "cm": {
+    "50% of random's final (0.16)": {
+     "median": 2105,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2105
+     ]
+    },
+    "80% of random's final (0.25)": {
+     "median": 2105,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2105
+     ]
+    },
+    "100% of random's final (0.32)": {
+     "median": 4205,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      4205
+     ]
+    }
+   },
+   "b": {
+    "50% of random's final (0.16)": {
+     "median": 2105,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2105
+     ]
+    },
+    "80% of random's final (0.25)": {
+     "median": 2105,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2105
+     ]
+    },
+    "100% of random's final (0.32)": {
+     "median": 2105,
+     "reached": 1,
+     "known": 1,
+     "values": [
+      2105
+     ]
+    }
+   },
+   "p": {
+    "50% of random's final (0.16)": {
+     "median": null,
+     "reached": 0,
+     "known": 1,
+     "values": []
+    },
+    "80% of random's final (0.25)": {
+     "median": null,
+     "reached": 0,
+     "known": 1,
+     "values": []
+    },
+    "100% of random's final (0.32)": {
      "median": null,
      "reached": 0,
      "known": 1,

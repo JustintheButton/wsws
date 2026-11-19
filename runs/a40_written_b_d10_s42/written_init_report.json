@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 676,
+ "read": 676,
+ "entries_written": 1800262,
+ "numbers_written": 1809,
+ "total_weights": 65245718,
+ "nonzero_weights": 63442385,
+ "differs_from_random_init": 1795763,
+ "largest_abs": 40.0,
+ "errors": [],
+ "reply": "/iris/u/aneeshm/justin/runs/20261117-1203-pusht-d10-val420-pool/code/pusht/written/b_checkpoints.md",
+ "numbers_limit": 4000
+}
