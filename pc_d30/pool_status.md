@@ -1,15 +1,14 @@
-pool status at 2026-11-18 17:37:55 PST: 3 slots, 3 running, 18 pending
+pool status at 2026-11-18 18:38:00 PST: 3 slots, 3 running, 17 pending
 
 | run | state | attempts | epoch | evaluations | first four | best | mean of last 10 | hours so far |
 |---|---|---|---|---|---|---|---|---|
-| pc_w_sb101_written_c_d90_s46 | running | 1 | 46 | 10 | 0.111 0.165 0.227 0.246 | 0.735 | 0.358 | 0.57 |
-| pc_w_sb201_written_c_d90_s46 | running | 1 | 25 | 5 | 0.113 0.156 0.285 0.245 | 0.289 | 0.218 | 0.31 |
-| pc_w_sb201_written_d_d90_s46 | running | 1 | 60 | 12 | 0.110 0.104 0.101 0.156 | 0.484 | 0.281 | 0.70 |
+| pc_w_sb101_written_c_d90_s44 | running | 1 | 35 | 7 | 0.139 0.183 0.251 0.305 | 0.422 | 0.261 | 0.38 |
+| pc_w_sb201_written_c_d90_s46 | running | 1 | 118 | 24 | 0.113 0.156 0.285 0.245 | 0.911 | 0.887 | 1.31 |
+| pc_w_sb201_written_d_d90_s46 | running | 1 | 155 | 31 | 0.110 0.104 0.101 0.156 | 0.901 | 0.861 | 1.70 |
 | pc_w_sb101_written_b_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_b_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_b_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_b_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
-| pc_w_sb101_written_c_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_e_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_e_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_e_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
@@ -141,6 +140,7 @@ pool status at 2026-11-18 17:37:55 PST: 3 slots, 3 running, 18 pending
 | pc_sb51_written_e_d90_s44 | done | 1 | 50 | 11 | 0.336 0.321 0.273 0.304 | 0.379 | 0.329 | 0.33 |
 | pc_sb51_written_e_d90_s45 | done | 1 | 50 | 11 | 0.270 0.272 0.281 0.298 | 0.356 | 0.317 | 0.33 |
 | pc_sb51_written_e_d90_s46 | done | 1 | 50 | 11 | 0.275 0.246 0.291 0.296 | 0.362 | 0.306 | 0.33 |
+| pc_w_sb101_written_c_d90_s46 | done | 1 | 100 | 21 | 0.111 0.165 0.227 0.246 | 0.931 | 0.891 | 1.19 |
 | pc_w_sb101_written_d_d90_s43 | done | 1 | 100 | 21 | 0.196 0.122 0.195 0.273 | 0.854 | 0.739 | 1.08 |
 | pc_w_sb101_written_d_d90_s44 | done | 1 | 100 | 21 | 0.114 0.131 0.223 0.243 | 0.931 | 0.897 | 1.04 |
 | pc_w_sb101_written_d_d90_s45 | done | 1 | 100 | 21 | 0.102 0.111 0.301 0.320 | 0.940 | 0.867 | 1.02 |
