@@ -1,32 +1,65 @@
-pool status at 2026-11-18 23:56:55 PST: 3 slots, 3 running, 22 pending
+pool status at 2026-11-19 03:59:01 PST: 3 slots, 3 running, 55 pending
 
 | run | state | attempts | epoch | evaluations | first four | best | mean of last 10 | hours so far |
 |---|---|---|---|---|---|---|---|---|
-| pc_w_sb101_written_cl_d90_s43 | running | 1 | 5 | 1 | 0.114 | 0.114 | 0.114 | 0.06 |
-| pc_w_sb201_written_a_d90_s43 | running | 1 | 103 | 21 | 0.156 0.293 0.389 0.654 | 0.957 | 0.916 | 0.76 |
-| pc_w_sb201_written_a_d90_s44 | running | 1 | 65 | 13 | 0.424 0.169 0.316 0.320 | 0.857 | 0.588 | 0.49 |
+| pc_w_sb101_written_cl_d90_s43 | running | 1 | 90 | 18 | 0.114 0.165 0.240 0.285 | 0.907 | 0.855 | 4.09 |
+| pc_w_sb201_written_a_d90_s43 | running | 1 | 190 | 38 | 0.156 0.293 0.389 0.654 | 0.957 | 0.898 | 4.79 |
+| pc_w_sb201_written_a_d90_s44 | running | 1 | 150 | 30 | 0.424 0.169 0.316 0.320 | 0.941 | 0.922 | 4.53 |
+| pc_sb101_written_s_d90_s42 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb101_written_s_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb101_written_s_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb101_written_s_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb101_written_s_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb11_written_s_d90_s42 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb11_written_s_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb11_written_s_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb11_written_s_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb11_written_s_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb201_written_s_d90_s42 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb201_written_s_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb201_written_s_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb201_written_s_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb201_written_s_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb26_written_s_d90_s42 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb26_written_s_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb26_written_s_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb26_written_s_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb26_written_s_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb51_written_s_d90_s42 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb51_written_s_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb51_written_s_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb51_written_s_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb51_written_s_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_w_sb101_written_a_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_b_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_b_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_b_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_b_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_w_sb101_written_cl_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_e_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_e_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_e_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_e_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_w_sb11_written_a_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_w_sb11_written_cl_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_w_sb201_written_a_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb201_written_b_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb201_written_b_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb201_written_b_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb201_written_b_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb201_written_cl_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_w_sb201_written_cl_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb201_written_e_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb201_written_e_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb201_written_e_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb201_written_e_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_w_sb26_written_a_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_w_sb26_written_cl_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_w_sb51_written_a_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_w_sb51_written_cl_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_written_d_d30_s42 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_written_d_d30_s43 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_written_d_d30_s44 | pending | 0 |  | 0 | | | | 0.00 |
-| pc_w_written_p_d30_s42 | pending | 0 |  | 0 | | | | 0.00 |
-| pc_w_written_p_d30_s43 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_random_d30_s42 | done | 2 | 14999 | 100 | 0.115 0.345 0.492 0.541 | 0.625 | 0.546 | 13.64 |
 | pc_random_d30_s43 | done | 2 | 14999 | 100 | 0.128 0.336 0.495 0.532 | 0.653 | 0.598 | 13.65 |
 | pc_random_d30_s44 | done | 2 | 14999 | 100 | 0.118 0.336 0.497 0.518 | 0.618 | 0.512 | 13.65 |
