@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 1248,
+ "read": 1248,
+ "entries_written": 1777295,
+ "numbers_written": 2031,
+ "total_weights": 65245718,
+ "nonzero_weights": 63649585,
+ "differs_from_random_init": 1696306,
+ "largest_abs": 22.0,
+ "errors": [],
+ "reply": "/home/justin/justin-jobs/code/pusht/written/own/e_d90_s43.md",
+ "numbers_limit": 4000
+}
