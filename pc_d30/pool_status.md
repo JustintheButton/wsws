@@ -1,11 +1,10 @@
-pool status at 2026-11-18 22:38:19 PST: 3 slots, 3 running, 26 pending
+pool status at 2026-11-18 23:38:53 PST: 3 slots, 3 running, 23 pending
 
 | run | state | attempts | epoch | evaluations | first four | best | mean of last 10 | hours so far |
 |---|---|---|---|---|---|---|---|---|
-| pc_w_sb101_written_a_d90_s43 | running | 1 | 35 | 7 | 0.155 0.316 0.340 0.652 | 0.818 | 0.549 | 0.27 |
-| pc_w_sb201_written_c_d90_s43 | running | 1 | 125 | 25 | 0.131 0.118 0.122 0.129 | 0.915 | 0.879 | 0.93 |
-| pc_w_sb201_written_c_d90_s45 | running | 1 | 90 | 18 | 0.113 0.175 0.300 0.272 | 0.903 | 0.832 | 0.66 |
-| pc_w_sb101_written_a_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_w_sb101_written_a_d90_s44 | running | 1 | 70 | 14 | 0.417 0.237 0.319 0.314 | 0.870 | 0.645 | 0.51 |
+| pc_w_sb201_written_a_d90_s43 | running | 1 | 60 | 12 | 0.156 0.293 0.389 0.654 | 0.918 | 0.782 | 0.46 |
+| pc_w_sb201_written_a_d90_s44 | running | 1 | 25 | 5 | 0.424 0.169 0.316 0.320 | 0.424 | 0.318 | 0.19 |
 | pc_w_sb101_written_b_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_b_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_b_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
@@ -15,8 +14,6 @@ pool status at 2026-11-18 22:38:19 PST: 3 slots, 3 running, 26 pending
 | pc_w_sb101_written_e_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_e_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb101_written_e_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
-| pc_w_sb201_written_a_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
-| pc_w_sb201_written_a_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb201_written_b_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb201_written_b_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_w_sb201_written_b_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
@@ -149,6 +146,7 @@ pool status at 2026-11-18 22:38:19 PST: 3 slots, 3 running, 26 pending
 | pc_sb51_written_e_d90_s44 | done | 1 | 50 | 11 | 0.336 0.321 0.273 0.304 | 0.379 | 0.329 | 0.33 |
 | pc_sb51_written_e_d90_s45 | done | 1 | 50 | 11 | 0.270 0.272 0.281 0.298 | 0.356 | 0.317 | 0.33 |
 | pc_sb51_written_e_d90_s46 | done | 1 | 50 | 11 | 0.275 0.246 0.291 0.296 | 0.362 | 0.306 | 0.33 |
+| pc_w_sb101_written_a_d90_s43 | done | 1 | 100 | 21 | 0.155 0.316 0.340 0.652 | 0.922 | 0.903 | 0.77 |
 | pc_w_sb101_written_c_d90_s43 | done | 1 | 100 | 21 | 0.132 0.112 0.107 0.132 | 0.893 | 0.827 | 0.77 |
 | pc_w_sb101_written_c_d90_s44 | done | 1 | 100 | 21 | 0.139 0.183 0.251 0.305 | 0.933 | 0.903 | 1.16 |
 | pc_w_sb101_written_c_d90_s45 | done | 1 | 100 | 21 | 0.110 0.227 0.254 0.269 | 0.901 | 0.872 | 0.76 |
@@ -176,7 +174,9 @@ pool status at 2026-11-18 22:38:19 PST: 3 slots, 3 running, 26 pending
 | pc_w_sb11_written_e_d90_s44 | done | 1 | 10 | 3 | 0.165 0.274 0.265 | 0.274 | 0.235 | 0.16 |
 | pc_w_sb11_written_e_d90_s45 | done | 1 | 10 | 3 | 0.170 0.225 0.253 | 0.253 | 0.216 | 0.15 |
 | pc_w_sb11_written_e_d90_s46 | done | 1 | 10 | 3 | 0.296 0.253 0.311 | 0.311 | 0.287 | 0.15 |
+| pc_w_sb201_written_c_d90_s43 | done | 1 | 200 | 41 | 0.131 0.118 0.122 0.129 | 0.915 | 0.855 | 1.49 |
 | pc_w_sb201_written_c_d90_s44 | done | 1 | 200 | 41 | 0.127 0.189 0.234 0.284 | 0.940 | 0.902 | 1.49 |
+| pc_w_sb201_written_c_d90_s45 | done | 1 | 200 | 41 | 0.113 0.175 0.300 0.272 | 0.953 | 0.933 | 1.48 |
 | pc_w_sb201_written_c_d90_s46 | done | 1 | 200 | 41 | 0.113 0.156 0.285 0.245 | 0.944 | 0.912 | 2.29 |
 | pc_w_sb201_written_d_d90_s43 | done | 1 | 200 | 41 | 0.182 0.133 0.235 0.258 | 0.948 | 0.918 | 1.52 |
 | pc_w_sb201_written_d_d90_s44 | done | 1 | 200 | 41 | 0.114 0.146 0.230 0.300 | 0.966 | 0.914 | 1.64 |
