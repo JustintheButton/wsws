@@ -53,5 +53,49 @@
   "train_score": 0.6476,
   "train_loss": 83.633,
   "val_loss": 84.209
+ },
+ {
+  "condition": "p",
+  "demos": 30,
+  "seed": 42,
+  "network": "p_d30_s42.md",
+  "job": "20261119-0846-pusht-ws17-aswritten-p-s",
+  "test_score": 0.2394,
+  "train_score": 0.3127,
+  "train_loss": 80.631,
+  "val_loss": 80.68
+ },
+ {
+  "condition": "p",
+  "demos": 30,
+  "seed": 43,
+  "network": "p_d30_s43.md",
+  "job": "20261119-0846-pusht-ws17-aswritten-p-s",
+  "test_score": 0.6286,
+  "train_score": 0.6625,
+  "train_loss": 682.766,
+  "val_loss": 688.68
+ },
+ {
+  "condition": "p",
+  "demos": 10,
+  "seed": 44,
+  "network": "p_d10_s44.md",
+  "job": "20261119-0846-pusht-ws17-aswritten-p-s",
+  "test_score": 0.3604,
+  "train_score": 0.364,
+  "train_loss": 80.935,
+  "val_loss": 83.143
+ },
+ {
+  "condition": "s",
+  "demos": 90,
+  "seed": 42,
+  "network": "s_stats_d90.md",
+  "job": "20261119-0846-pusht-ws17-aswritten-p-s",
+  "test_score": 0.1132,
+  "train_score": 0.1163,
+  "train_loss": 0.089,
+  "val_loss": 0.091
  }
 ]

@@ -236,7 +236,20 @@ The written network evaluated once as it is (learning rate 0, the same 50 test e
 
 | condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 | mean (networks) | loss on demonstrations (range) |
 |---|---|---|---|---|---|---|---|
+| statistics start (no LLM) | 0.113 |  |  |  |  | **0.113** (1) | 0.089 to 0.089 |
 | plain control: writer not told about training | 0.220 | 0.318 | 0.530 | 0.441 | 0.601 | **0.422** (5) | 45.7 to 83.8 |
+
+**30 demonstrations**
+
+| condition | seed 42 | seed 43 | mean (networks) | loss on demonstrations (range) |
+|---|---|---|---|---|
+| plain control: writer not told about training | 0.239 | 0.629 | **0.434** (2) | 80.6 to 683 |
+
+**10 demonstrations**
+
+| condition | seed 44 | mean (networks) | loss on demonstrations (range) |
+|---|---|---|---|
+| plain control: writer not told about training | 0.360 | **0.360** (1) | 80.9 to 80.9 |
 
 Source: the cluster's `aswritten*` logs in `results/<job>/` of the job repository, collected into [`as_written.json`](as_written.json).
 
