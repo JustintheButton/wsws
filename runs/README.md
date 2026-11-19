@@ -13,7 +13,7 @@ Contents: [1. Conditions](#1-conditions) · [2. Full-length runs](#2-full-length
 | condition | what the writer of the starting weights had | group |
 |---|---|---|
 | `random` | random start (control) | no writer |
-| `s` | statistics start (baseline, no language model): built by code/pusht/stats_start.py from the training demonstrations' mean and covariance | no writer: built by a script from demonstration statistics |
+| `s` | statistics start on zeros (baseline, no language model): built by code/pusht/stats_start.py from the training demonstrations' mean and covariance, every other weight 0 | no writer: built by a script from demonstration statistics |
 | `d` | arm D: written in one shot, no tools | writer needs no finished run |
 | `e` | arm E: writer saw the training demonstrations of its setting | writer needs no finished run |
 | `c` | arm C: writer could probe short training runs | writer needs no finished run |
@@ -107,7 +107,7 @@ Each run trains for the stated budget with its own learning-rate schedule and is
 
 | condition | 462 steps | 1,092 steps | 2,142 steps | 4,242 steps | 8,442 steps |
 |---|---|---|---|---|---|
-| statistics start (no LLM) | 0.108 (5): ≤ 462 | 0.147 (5): **506** (-586) | 0.165 (5): **584** (-1,558) | 0.174 (5): **623** (-3,619) |  |
+| statistics start on zeros (no LLM) | 0.108 (5): ≤ 462 | 0.147 (5): **506** (-586) | 0.165 (5): **584** (-1,558) | 0.174 (5): **623** (-3,619) |  |
 | D: one shot, no tools | 0.245 (5): **1,071** (+609) | 0.289 (5): **2,372** (+1,280) | 0.419 (5): **3,268** (+1,126) | 0.864 (5): **8,133** (+3,891) | 0.907 (5): > 8,442 |
 | E: saw the demonstrations | 0.281 (5): **2,328** (+1,866) | 0.417 (5): **3,246** (+2,154) | 0.683 (5): **5,745** (+3,603) | 0.845 (5): **7,842** (+3,600) | 0.893 (5): > 8,442 |
 | C: probes | 0.225 (5): **921** (+459) | 0.317 (5): **2,542** (+1,450) | 0.798 (5): **7,167** (+5,025) | 0.902 (5): > 8,442 (> +4,200) | 0.902 (5): > 8,442 |
@@ -252,7 +252,7 @@ The written network evaluated once as it is (learning rate 0, the same 50 test e
 
 | condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 | mean (networks) | loss on demonstrations (range) |
 |---|---|---|---|---|---|---|---|
-| statistics start (no LLM) | 0.113 |  |  |  |  | **0.113** (1) | 0.089 to 0.089 |
+| statistics start on zeros (no LLM) | 0.113 |  |  |  |  | **0.113** (1) | 0.089 to 0.089 |
 | plain control: writer not told about training | 0.220 | 0.318 | 0.530 | 0.441 | 0.601 | **0.422** (5) | 45.7 to 83.8 |
 
 **30 demonstrations**
@@ -280,7 +280,7 @@ Mean score at the last step over the finished seeds (number of seeds; lowest to 
 | condition | 462 steps | 1,092 steps | 2,142 steps | 4,242 steps | 8,442 steps |
 |---|---|---|---|---|---|
 | random start | **0.135** (5; 0.12 to 0.15) | **0.247** (5; 0.21 to 0.27) | **0.230** (5; 0.17 to 0.27) | **0.526** (5; 0.46 to 0.58) | **0.883** (5; 0.84 to 0.94) |
-| statistics start (no LLM) | **0.108** (5; 0.09 to 0.12) | **0.147** (5; 0.11 to 0.17) | **0.165** (5; 0.14 to 0.18) | **0.174** (5; 0.15 to 0.19) |  |
+| statistics start on zeros (no LLM) | **0.108** (5; 0.09 to 0.12) | **0.147** (5; 0.11 to 0.17) | **0.165** (5; 0.14 to 0.18) | **0.174** (5; 0.15 to 0.19) |  |
 | D: one shot, no tools | **0.245** (5; 0.11 to 0.32) | **0.289** (5; 0.25 to 0.35) | **0.419** (5; 0.23 to 0.81) | **0.864** (5; 0.79 to 0.90) | **0.907** (5; 0.88 to 0.94) |
 | E: saw the demonstrations | **0.281** (5; 0.25 to 0.31) | **0.417** (5; 0.29 to 0.62) | **0.683** (5; 0.38 to 0.87) | **0.845** (5; 0.65 to 0.97) | **0.893** (5; 0.83 to 0.95) |
 | C: probes | **0.225** (5; 0.11 to 0.27) | **0.317** (5; 0.22 to 0.49) | **0.798** (5; 0.61 to 0.87) | **0.902** (5; 0.88 to 0.93) | **0.902** (5; 0.85 to 0.95) |
@@ -296,7 +296,7 @@ One run per cell (score at the last step):
 | condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 |
 |---|---|---|---|---|---|
 | random start | [0.134](pc_sb11_random_d90_s42/) | [0.134](pc_sb11_random_d90_s43/) | [0.118](pc_sb11_random_d90_s44/) | [0.154](pc_sb11_random_d90_s45/) | [0.133](pc_sb11_random_d90_s46/) |
-| statistics start (no LLM) | [0.099](pc_sb11_written_s_d90_s42/) | [0.120](pc_sb11_written_s_d90_s43/) | [0.120](pc_sb11_written_s_d90_s44/) | [0.090](pc_sb11_written_s_d90_s45/) | [0.110](pc_sb11_written_s_d90_s46/) |
+| statistics start on zeros (no LLM) | [0.099](pc_sb11_written_s_d90_s42/) | [0.120](pc_sb11_written_s_d90_s43/) | [0.120](pc_sb11_written_s_d90_s44/) | [0.090](pc_sb11_written_s_d90_s45/) | [0.110](pc_sb11_written_s_d90_s46/) |
 | D: one shot, no tools | [0.305](pc_sb11_written_d_d90_s42/) | [0.240](pc_w_sb11_written_d_d90_s43/) | [0.252](pc_w_sb11_written_d_d90_s44/) | [0.322](pc_w_sb11_written_d_d90_s45/) | [0.105](pc_w_sb11_written_d_d90_s46/) |
 | E: saw the demonstrations | [0.295](pc_sb11_written_e_d90_s42/) | [0.284](pc_w_sb11_written_e_d90_s43/) | [0.265](pc_w_sb11_written_e_d90_s44/) | [0.253](pc_w_sb11_written_e_d90_s45/) | [0.311](pc_w_sb11_written_e_d90_s46/) |
 | C: probes | [0.267](pc_sb11_written_c_d90_s42/) | [0.110](pc_w_sb11_written_c_d90_s43/) | [0.255](pc_w_sb11_written_c_d90_s44/) | [0.247](pc_w_sb11_written_c_d90_s45/) | [0.247](pc_w_sb11_written_c_d90_s46/) |
@@ -309,7 +309,7 @@ One run per cell (score at the last step):
 | condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 |
 |---|---|---|---|---|---|
 | random start | [0.213](pc_sb26_random_d90_s42/) | [0.248](pc_sb26_random_d90_s43/) | [0.267](pc_sb26_random_d90_s44/) | [0.262](pc_sb26_random_d90_s45/) | [0.247](pc_sb26_random_d90_s46/) |
-| statistics start (no LLM) | [0.153](pc_sb26_written_s_d90_s42/) | [0.162](pc_sb26_written_s_d90_s43/) | [0.166](pc_sb26_written_s_d90_s44/) | [0.143](pc_sb26_written_s_d90_s45/) | [0.109](pc_sb26_written_s_d90_s46/) |
+| statistics start on zeros (no LLM) | [0.153](pc_sb26_written_s_d90_s42/) | [0.162](pc_sb26_written_s_d90_s43/) | [0.166](pc_sb26_written_s_d90_s44/) | [0.143](pc_sb26_written_s_d90_s45/) | [0.109](pc_sb26_written_s_d90_s46/) |
 | D: one shot, no tools | [0.322](pc_sb26_written_d_d90_s42/) | [0.261](pc_w_sb26_written_d_d90_s43/) | [0.247](pc_w_sb26_written_d_d90_s44/) | [0.348](pc_w_sb26_written_d_d90_s45/) | [0.266](pc_w_sb26_written_d_d90_s46/) |
 | E: saw the demonstrations | [0.285](pc_sb26_written_e_d90_s42/) | [0.436](pc_w_sb26_written_e_d90_s43/) | [0.416](pc_w_sb26_written_e_d90_s44/) | [0.616](pc_w_sb26_written_e_d90_s45/) | [0.331](pc_w_sb26_written_e_d90_s46/) |
 | C: probes | [0.347](pc_sb26_written_c_d90_s42/) | [0.224](pc_w_sb26_written_c_d90_s43/) | [0.243](pc_w_sb26_written_c_d90_s44/) | [0.489](pc_w_sb26_written_c_d90_s45/) | [0.284](pc_w_sb26_written_c_d90_s46/) |
@@ -322,7 +322,7 @@ One run per cell (score at the last step):
 | condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 |
 |---|---|---|---|---|---|
 | random start | [0.227](pc_sb51_random_d90_s42/) | [0.224](pc_sb51_random_d90_s43/) | [0.261](pc_sb51_random_d90_s44/) | [0.269](pc_sb51_random_d90_s45/) | [0.169](pc_sb51_random_d90_s46/) |
-| statistics start (no LLM) | [0.142](pc_sb51_written_s_d90_s42/) | [0.185](pc_sb51_written_s_d90_s43/) | [0.178](pc_sb51_written_s_d90_s44/) | [0.156](pc_sb51_written_s_d90_s45/) | [0.166](pc_sb51_written_s_d90_s46/) |
+| statistics start on zeros (no LLM) | [0.142](pc_sb51_written_s_d90_s42/) | [0.185](pc_sb51_written_s_d90_s43/) | [0.178](pc_sb51_written_s_d90_s44/) | [0.156](pc_sb51_written_s_d90_s45/) | [0.166](pc_sb51_written_s_d90_s46/) |
 | D: one shot, no tools | [0.350](pc_sb51_written_d_d90_s42/) | [0.225](pc_w_sb51_written_d_d90_s43/) | [0.809](pc_w_sb51_written_d_d90_s44/) | [0.361](pc_w_sb51_written_d_d90_s45/) | [0.352](pc_w_sb51_written_d_d90_s46/) |
 | E: saw the demonstrations | [0.380](pc_sb51_written_e_d90_s42/) | [0.874](pc_w_sb51_written_e_d90_s43/) | [0.813](pc_w_sb51_written_e_d90_s44/) | [0.867](pc_w_sb51_written_e_d90_s45/) | [0.482](pc_w_sb51_written_e_d90_s46/) |
 | C: probes | [0.869](pc_sb51_written_c_d90_s42/) | [0.612](pc_w_sb51_written_c_d90_s43/) | [0.816](pc_w_sb51_written_c_d90_s44/) | [0.859](pc_w_sb51_written_c_d90_s45/) | [0.834](pc_w_sb51_written_c_d90_s46/) |
@@ -335,7 +335,7 @@ One run per cell (score at the last step):
 | condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 |
 |---|---|---|---|---|---|
 | random start | [0.576](pc_sb101_random_d90_s42/) | [0.489](pc_sb101_random_d90_s43/) | [0.457](pc_sb101_random_d90_s44/) | [0.538](pc_sb101_random_d90_s45/) | [0.569](pc_sb101_random_d90_s46/) |
-| statistics start (no LLM) | [0.190](pc_sb101_written_s_d90_s42/) | [0.156](pc_sb101_written_s_d90_s43/) | [0.185](pc_sb101_written_s_d90_s44/) | [0.154](pc_sb101_written_s_d90_s45/) | [0.184](pc_sb101_written_s_d90_s46/) |
+| statistics start on zeros (no LLM) | [0.190](pc_sb101_written_s_d90_s42/) | [0.156](pc_sb101_written_s_d90_s43/) | [0.185](pc_sb101_written_s_d90_s44/) | [0.154](pc_sb101_written_s_d90_s45/) | [0.184](pc_sb101_written_s_d90_s46/) |
 | D: one shot, no tools | [0.899](pc_sb101_written_d_d90_s42/) | [0.845](pc_w_sb101_written_d_d90_s43/) | [0.898](pc_w_sb101_written_d_d90_s44/) | [0.890](pc_w_sb101_written_d_d90_s45/) | [0.786](pc_w_sb101_written_d_d90_s46/) |
 | E: saw the demonstrations | [0.654](pc_sb101_written_e_d90_s42/) | [0.966](pc_w_sb101_written_e_d90_s43/) | [0.895](pc_w_sb101_written_e_d90_s44/) | [0.893](pc_w_sb101_written_e_d90_s45/) | [0.817](pc_w_sb101_written_e_d90_s46/) |
 | C: probes | [0.881](pc_sb101_written_c_d90_s42/) | [0.893](pc_w_sb101_written_c_d90_s43/) | [0.919](pc_w_sb101_written_c_d90_s44/) | [0.887](pc_w_sb101_written_c_d90_s45/) | [0.929](pc_w_sb101_written_c_d90_s46/) |
@@ -363,7 +363,7 @@ Short-budget sweep, 90 demonstrations: mean score at the last step (number of se
 
 | condition | 462 steps | 1,092 steps | 2,142 steps | 4,242 steps | 8,442 steps |
 |---|---|---|---|---|---|
-| statistics start (no LLM) | **0.108** (5; 0.09 to 0.12) | **0.147** (5; 0.11 to 0.17) | **0.165** (5; 0.14 to 0.18) | **0.174** (5; 0.15 to 0.19) |  |
+| statistics start on zeros (no LLM) | **0.108** (5; 0.09 to 0.12) | **0.147** (5; 0.11 to 0.17) | **0.165** (5; 0.14 to 0.18) | **0.174** (5; 0.15 to 0.19) |  |
 | D: one shot, no tools | **0.273** (5; 0.23 to 0.31) | **0.319** (5; 0.30 to 0.36) | **0.322** (5; 0.30 to 0.35) | **0.899** (1; 0.90 to 0.90) | **0.889** (1; 0.89 to 0.89) |
 | E: saw the demonstrations | **0.290** (5; 0.27 to 0.31) | **0.305** (5; 0.24 to 0.36) | **0.347** (5; 0.31 to 0.38) | **0.654** (1; 0.65 to 0.65) | **0.833** (1; 0.83 to 0.83) |
 | C: probes | **0.252** (5; 0.23 to 0.28) | **0.326** (5; 0.27 to 0.35) | **0.849** (5; 0.82 to 0.87) | **0.881** (1; 0.88 to 0.88) | **0.896** (1; 0.90 to 0.90) |
