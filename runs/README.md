@@ -2,7 +2,7 @@
 
 Every training run of the Push-T experiment (Diffusion Policy, the authors' CNN network; the starting weights are either the usual random draw or written by a language model). Each number links to that run's folder, whose README is the full record of the run (settings, machine, time, results) next to its result files.
 
-**272 runs recorded: 272 completed, 0 still training (and 13 more training without a record yet).** 36 full-length runs, 236 short-budget runs. Latest record made 2026-11-19 21:10 UTC.
+**275 runs recorded: 275 completed, 0 still training (and 13 more training without a record yet).** 36 full-length runs, 239 short-budget runs. Latest record made 2026-11-19 22:10 UTC.
 
 Contents: [1. Conditions](#1-conditions) · [2. Full-length runs](#2-full-length-runs-210000-gradient-steps) · [3. Short-budget sweep](#3-short-budget-sweep-90-demonstrations) · [4. One network on several seeds](#4-side-result-one-written-network-trained-on-several-seeds) · [5. Every run, one row each](#5-every-run-one-row-each) · [Speed-up and cost](#speed-up-and-cost)
 
@@ -41,13 +41,13 @@ Scores are test coverage (`test/mean_score`, 0 to 1), the mean over the test epi
 | C, loss only: probes without task scores | 90 | 43 | 5 | 9,450 | 9,450 | **18,900** | 9% | 3,150 | 40 |
 | C, loss only: probes without task scores | 90 | 44 | 6 | 9,450 | 9,450 | **18,900** | 9% | 2,100 | 41 |
 | C, loss only: probes without task scores | 90 | 45 | 5 | 9,450 | 9,450 | **18,900** | 9% | 3,150 | 41 |
-| C, loss only: probes without task scores | 90 | 46 | 4 | 6,300 | 6,300 | **12,600** | 6% | 3,150 | 26 |
+| C, loss only: probes without task scores | 90 | 46 | 5 | 9,450 | 9,450 | **18,900** | 9% | 3,150 | 39 |
 | A: run records and probes | 90 | 42 | 6 | 10,500 | 10,500 | **21,000** | 10% | 4,200 | 32 |
 | A: run records and probes | 90 | 43 | 4 | 9,450 | 9,450 | **18,900** | 9% | 6,300 | 57 |
 | A: run records and probes | 90 | 44 | 3 | 9,450 | 9,450 | **18,900** | 9% | 6,300 | 52 |
 | A: run records and probes | 90 | 45 | 6 | 9,450 | 9,450 | **18,900** | 9% | 4,200 | 69 |
 | A: run records and probes | 90 | 46 | 2 | 7,350 | 7,350 | **14,700** | 7% | 6,300 | 39 |
-| C: probes (network written for 90 demos) | 30 | 42 | 1 | 1,050 | 1,050 | **2,100** | 1% | 1,050 | 9 |
+| C: probes (network written for 90 demos) | 30 | 42 | 2 | 2,100 | 2,100 | **4,200** | 2% | 1,050 | 19 |
 | C: probes (network written for 90 demos) | 30 | 43 | 1 | 2,100 | 2,100 | **4,200** | 2% | 2,100 | 14 |
 | C: probes (network written for this demo count) | 30 | 44 | 5 | 9,450 | 9,450 | **18,900** | 9% | 4,200 | 74 |
 | A: run records and probes (network written for this demo count) | 30 | 44 | 4 | 10,500 | 10,500 | **21,000** | 10% | 4,200 | 65 |
@@ -107,7 +107,7 @@ Each run trains for the stated budget with its own learning-rate schedule and is
 
 | condition | 462 steps | 1,092 steps | 2,142 steps | 4,242 steps | 8,442 steps |
 |---|---|---|---|---|---|
-| statistics start on zeros (no LLM) | 0.108 (5): ≤ 462 | 0.147 (5): **506** (-586) | 0.165 (5): **584** (-1,558) | 0.174 (5): **623** (-3,619) |  |
+| statistics start on zeros (no LLM) | 0.108 (5): ≤ 462 | 0.147 (5): **506** (-586) | 0.165 (5): **584** (-1,558) | 0.174 (5): **623** (-3,619) | 0.194 (3): **724** (-7,718) |
 | D: one shot, no tools | 0.245 (5): **1,071** (+609) | 0.289 (5): **2,372** (+1,280) | 0.419 (5): **3,268** (+1,126) | 0.864 (5): **8,133** (+3,891) | 0.907 (5): > 8,442 |
 | E: saw the demonstrations | 0.281 (5): **2,328** (+1,866) | 0.417 (5): **3,246** (+2,154) | 0.683 (5): **5,745** (+3,603) | 0.845 (5): **7,842** (+3,600) | 0.893 (5): > 8,442 |
 | C: probes | 0.225 (5): **921** (+459) | 0.317 (5): **2,542** (+1,450) | 0.798 (5): **7,167** (+5,025) | 0.902 (5): > 8,442 (> +4,200) | 0.902 (5): > 8,442 |
@@ -127,7 +127,7 @@ Probe steps: training the writer had run on its drafts (probe seeds 1000/1001), 
 | E: saw the demonstrations | 5 | 0 | 0.0 | 7.6M | 3,603 (at 2,142 steps) | 2.5 | -3,603 |
 | B: run records | 5 | 0 | 0.0 | 5.7M | 5,419 (at 2,142 steps) | 3.8 | -5,419 |
 | C: probes | 5 | 20,160 | 14.0 | 13.6M | 5,025 (at 2,142 steps) | 3.5 | +15,135 |
-| C, loss only: probes without task scores | 5 | 17,640 | 12.2 | 10.1M | 2,596 (at 4,242 steps) | 1.8 | +15,044 |
+| C, loss only: probes without task scores | 5 | 18,900 | 13.1 | 10.1M | 2,596 (at 4,242 steps) | 1.8 | +16,304 |
 | A: run records and probes | 5 | 18,480 | 12.8 | 23.1M | 4,907 (at 2,142 steps) | 3.4 | +13,573 |
 
 A positive last column means the writer's own probe training was longer than the training its network saved in one run. Conditions D, E and B run no training while writing (0 probe steps). The probe cost is paid once per network, so a network reused for several runs would spread it; here each network starts the runs of one seed.
@@ -271,7 +271,7 @@ Source: the cluster's `aswritten*` logs in `results/<job>/` of the job repositor
 
 ## 3. Short-budget sweep (90 demonstrations)
 
-Each run trains for the stated number of gradient steps in total, with its own learning-rate schedule (cosine to zero at the run's last step; warm-up 10% of the budget, at most 500 steps), and is scored at its last step. 176 runs finished.
+Each run trains for the stated number of gradient steps in total, with its own learning-rate schedule (cosine to zero at the run's last step; warm-up 10% of the budget, at most 500 steps), and is scored at its last step. 179 runs finished.
 
 ![Score at the last step against training budget, one line per condition](sweep.png)
 
@@ -280,7 +280,7 @@ Mean score at the last step over the finished seeds (number of seeds; lowest to 
 | condition | 462 steps | 1,092 steps | 2,142 steps | 4,242 steps | 8,442 steps |
 |---|---|---|---|---|---|
 | random start | **0.135** (5; 0.12 to 0.15) | **0.247** (5; 0.21 to 0.27) | **0.230** (5; 0.17 to 0.27) | **0.526** (5; 0.46 to 0.58) | **0.883** (5; 0.84 to 0.94) |
-| statistics start on zeros (no LLM) | **0.108** (5; 0.09 to 0.12) | **0.147** (5; 0.11 to 0.17) | **0.165** (5; 0.14 to 0.18) | **0.174** (5; 0.15 to 0.19) |  |
+| statistics start on zeros (no LLM) | **0.108** (5; 0.09 to 0.12) | **0.147** (5; 0.11 to 0.17) | **0.165** (5; 0.14 to 0.18) | **0.174** (5; 0.15 to 0.19) | **0.194** (3; 0.17 to 0.21) |
 | D: one shot, no tools | **0.245** (5; 0.11 to 0.32) | **0.289** (5; 0.25 to 0.35) | **0.419** (5; 0.23 to 0.81) | **0.864** (5; 0.79 to 0.90) | **0.907** (5; 0.88 to 0.94) |
 | E: saw the demonstrations | **0.281** (5; 0.25 to 0.31) | **0.417** (5; 0.29 to 0.62) | **0.683** (5; 0.38 to 0.87) | **0.845** (5; 0.65 to 0.97) | **0.893** (5; 0.83 to 0.95) |
 | C: probes | **0.225** (5; 0.11 to 0.27) | **0.317** (5; 0.22 to 0.49) | **0.798** (5; 0.61 to 0.87) | **0.902** (5; 0.88 to 0.93) | **0.902** (5; 0.85 to 0.95) |
@@ -348,6 +348,7 @@ One run per cell (score at the last step):
 | condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 |
 |---|---|---|---|---|---|
 | random start | [0.940](pc_sb201_random_d90_s42/) | [0.870](pc_sb201_random_d90_s43/) | [0.840](pc_sb201_random_d90_s44/) | [0.866](pc_sb201_random_d90_s45/) | [0.900](pc_sb201_random_d90_s46/) |
+| statistics start on zeros (no LLM) | [0.171](pc_sb201_written_s_d90_s42/) | [0.212](pc_sb201_written_s_d90_s43/) | [0.197](pc_sb201_written_s_d90_s44/) |  |  |
 | D: one shot, no tools | [0.889](pc_sb201_written_d_d90_s42/) | [0.926](pc_w_sb201_written_d_d90_s43/) | [0.905](pc_w_sb201_written_d_d90_s44/) | [0.937](pc_w_sb201_written_d_d90_s45/) | [0.876](pc_w_sb201_written_d_d90_s46/) |
 | E: saw the demonstrations | [0.833](pc_sb201_written_e_d90_s42/) | [0.884](pc_w_sb201_written_e_d90_s43/) | [0.948](pc_w_sb201_written_e_d90_s44/) | [0.882](pc_w_sb201_written_e_d90_s45/) | [0.919](pc_w_sb201_written_e_d90_s46/) |
 | C: probes | [0.896](pc_sb201_written_c_d90_s42/) | [0.846](pc_w_sb201_written_c_d90_s43/) | [0.930](pc_w_sb201_written_c_d90_s44/) | [0.948](pc_w_sb201_written_c_d90_s45/) | [0.890](pc_w_sb201_written_c_d90_s46/) |
@@ -363,7 +364,7 @@ Short-budget sweep, 90 demonstrations: mean score at the last step (number of se
 
 | condition | 462 steps | 1,092 steps | 2,142 steps | 4,242 steps | 8,442 steps |
 |---|---|---|---|---|---|
-| statistics start on zeros (no LLM) | **0.108** (5; 0.09 to 0.12) | **0.147** (5; 0.11 to 0.17) | **0.165** (5; 0.14 to 0.18) | **0.174** (5; 0.15 to 0.19) |  |
+| statistics start on zeros (no LLM) | **0.108** (5; 0.09 to 0.12) | **0.147** (5; 0.11 to 0.17) | **0.165** (5; 0.14 to 0.18) | **0.174** (5; 0.15 to 0.19) | **0.194** (3; 0.17 to 0.21) |
 | D: one shot, no tools | **0.273** (5; 0.23 to 0.31) | **0.319** (5; 0.30 to 0.36) | **0.322** (5; 0.30 to 0.35) | **0.899** (1; 0.90 to 0.90) | **0.889** (1; 0.89 to 0.89) |
 | E: saw the demonstrations | **0.290** (5; 0.27 to 0.31) | **0.305** (5; 0.24 to 0.36) | **0.347** (5; 0.31 to 0.38) | **0.654** (1; 0.65 to 0.65) | **0.833** (1; 0.83 to 0.83) |
 | C: probes | **0.252** (5; 0.23 to 0.28) | **0.326** (5; 0.27 to 0.35) | **0.849** (5; 0.82 to 0.87) | **0.881** (1; 0.88 to 0.88) | **0.896** (1; 0.90 to 0.90) |
@@ -455,14 +456,17 @@ Full-length runs on a seed other than the network's own:
 | [pc_sb51_random_d90_s46](pc_sb51_random_d90_s46/) | random | 46 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 08:05 | 19.4 | 0 | 0.143 | 0.291 | 0.169 |
 | [pc_sb101_written_s_d90_s42](pc_sb101_written_s_d90_s42/) | s | 42 | 4242 | 424 | 210 | PC RTX 5070 Ti | completed | 4242 | 2026-11-19 18:40 | 38.6 | 0 | 0.113 | 0.200 | 0.190 |
 | [pc_sb11_written_s_d90_s42](pc_sb11_written_s_d90_s42/) | s | 42 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-19 12:06 | 5.1 | 0 | 0.111 | 0.120 | 0.099 |
+| [pc_sb201_written_s_d90_s42](pc_sb201_written_s_d90_s42/) | s | 42 | 8442 | 500 | 210 | PC RTX 5070 Ti | completed | 8442 | 2026-11-19 19:58 | 75.3 | 0 | 0.113 | 0.238 | 0.171 |
 | [pc_sb26_written_s_d90_s42](pc_sb26_written_s_d90_s42/) | s | 42 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-19 12:18 | 10.2 | 0 | 0.114 | 0.153 | 0.153 |
 | [pc_sb51_written_s_d90_s42](pc_sb51_written_s_d90_s42/) | s | 42 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-19 12:34 | 19.8 | 0 | 0.113 | 0.171 | 0.142 |
 | [pc_sb101_written_s_d90_s43](pc_sb101_written_s_d90_s43/) | s | 43 | 4242 | 424 | 210 | PC RTX 5070 Ti | completed | 4242 | 2026-11-19 18:47 | 38.4 | 0 | 0.096 | 0.211 | 0.156 |
 | [pc_sb11_written_s_d90_s43](pc_sb11_written_s_d90_s43/) | s | 43 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-19 12:07 | 5.1 | 0 | 0.097 | 0.120 | 0.120 |
+| [pc_sb201_written_s_d90_s43](pc_sb201_written_s_d90_s43/) | s | 43 | 8442 | 500 | 210 | PC RTX 5070 Ti | completed | 8442 | 2026-11-19 20:04 | 75.1 | 0 | 0.096 | 0.218 | 0.212 |
 | [pc_sb26_written_s_d90_s43](pc_sb26_written_s_d90_s43/) | s | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-19 12:20 | 10.3 | 0 | 0.096 | 0.162 | 0.162 |
 | [pc_sb51_written_s_d90_s43](pc_sb51_written_s_d90_s43/) | s | 43 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-19 12:39 | 19.7 | 0 | 0.096 | 0.185 | 0.185 |
 | [pc_sb101_written_s_d90_s44](pc_sb101_written_s_d90_s44/) | s | 44 | 4242 | 424 | 210 | PC RTX 5070 Ti | completed | 4242 | 2026-11-19 19:19 | 38.3 | 0 | 0.094 | 0.216 | 0.185 |
 | [pc_sb11_written_s_d90_s44](pc_sb11_written_s_d90_s44/) | s | 44 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-19 12:12 | 5.0 | 0 | 0.095 | 0.120 | 0.120 |
+| [pc_sb201_written_s_d90_s44](pc_sb201_written_s_d90_s44/) | s | 44 | 8442 | 500 | 210 | PC RTX 5070 Ti | completed | 8442 | 2026-11-19 20:24 | 75.2 | 0 | 0.096 | 0.249 | 0.197 |
 | [pc_sb26_written_s_d90_s44](pc_sb26_written_s_d90_s44/) | s | 44 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-19 12:23 | 10.4 | 0 | 0.097 | 0.166 | 0.166 |
 | [pc_sb51_written_s_d90_s44](pc_sb51_written_s_d90_s44/) | s | 44 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-19 12:41 | 19.7 | 0 | 0.095 | 0.178 | 0.178 |
 | [pc_sb101_written_s_d90_s45](pc_sb101_written_s_d90_s45/) | s | 45 | 4242 | 424 | 210 | PC RTX 5070 Ti | completed | 4242 | 2026-11-19 19:25 | 38.1 | 0 | 0.090 | 0.237 | 0.154 |
