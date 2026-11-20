@@ -2,7 +2,7 @@
 
 Every training run of the Push-T experiment (Diffusion Policy, the authors' CNN network; the starting weights are either the usual random draw or written by a language model). Each number links to that run's folder, whose README is the full record of the run (settings, machine, time, results) next to its result files.
 
-**354 runs recorded: 354 completed, 0 still training (and 5 more training without a record yet).** 69 full-length runs, 285 short-budget runs. Latest record made 2026-11-20 19:12 UTC.
+**355 runs recorded: 355 completed, 0 still training (and 4 more training without a record yet).** 70 full-length runs, 285 short-budget runs. Latest record made 2026-11-20 21:24 UTC.
 
 Contents: [1. Conditions](#1-conditions) · [2. Full-length runs](#2-full-length-runs-210000-gradient-steps) · [3. Short-budget sweep](#3-short-budget-sweep-90-demonstrations) · [4. One network on several seeds](#4-side-result-one-written-network-trained-on-several-seeds) · [5. Every run, one row each](#5-every-run-one-row-each) · [Speed-up and cost](#speed-up-and-cost)
 
@@ -219,14 +219,14 @@ Each cell is one run: the mean of its last 10 evaluations. *Italic with a percen
 | F: saw the pilot's networks and curves | [0.916](ws17_written_f_d90_s42/) |  |  |  |  | **0.916** (1) |
 | plain control: writer not told about training | [0.140](a40_written_p_d90_s42/) | [0.261](a40_w_written_p_d90_s43/) | [0.131](a40_w_written_p_d90_s44/) |  |  | **0.177** (3) |
 
-### 30 demonstrations (22 runs completed, 3 training)
+### 30 demonstrations (23 runs completed, 2 training)
 
 **Final score**
 
 | condition | seed 42 | seed 43 | seed 44 | mean (runs) |
 |---|---|---|---|---|
 | random start | [0.546](pc_random_d30_s42/) | [0.598](pc_random_d30_s43/) | [0.512](pc_random_d30_s44/) | **0.552** (3) |
-| D: one shot, no tools | *0.653 at 81%* | *0.610 at 73%* | *0.602 at 71%* |  |
+| D: one shot, no tools | [0.613](pc_w_written_d_d30_s42/) | *0.598 at 98%* | *0.590 at 96%* | **0.613** (1) |
 | E: saw the demonstrations | [0.513](a40_w_written_e_d30_s42/) | [0.561](a40_w_written_e_d30_s43/)‡ | [0.500](modal_written_e_d30_s44/)‡ | **0.525** (3) |
 | C: probes (network written for 90 demos) |  |  | [0.567](modal_written_c_d30_s44/) | **0.567** (1) |
 | C: probes (network written for this demo count) | [0.592](a40_w_written_cm_d30_s42/) | [0.552](a40_w_written_cm_d30_s43/) | [0.552](ws17_written_cm_d30_s44/) | **0.565** (3) |
@@ -242,7 +242,7 @@ Each cell is one run: the mean of its last 10 evaluations. *Italic with a percen
 | condition | seed 42 | seed 43 | seed 44 | mean (runs) |
 |---|---|---|---|---|
 | random start | [0.345](pc_random_d30_s42/) | [0.336](pc_random_d30_s43/) | [0.336](pc_random_d30_s44/) | **0.339** (3) |
-| D: one shot, no tools | 0.531 | 0.349 | 0.356 | **0.412** (3) |
+| D: one shot, no tools | [0.531](pc_w_written_d_d30_s42/) | 0.349 | 0.356 | **0.412** (3) |
 | E: saw the demonstrations | [0.562](a40_w_written_e_d30_s42/) | [0.646](a40_w_written_e_d30_s43/)‡ | [0.607](modal_written_e_d30_s44/)‡ | **0.605** (3) |
 | C: probes (network written for 90 demos) |  |  | [0.617](modal_written_c_d30_s44/) | **0.617** (1) |
 | C: probes (network written for this demo count) | [0.591](a40_w_written_cm_d30_s42/) | [0.418](a40_w_written_cm_d30_s43/) | [0.648](ws17_written_cm_d30_s44/) | **0.552** (3) |
@@ -459,6 +459,7 @@ Full-length runs on a seed other than the network's own:
 | [pc_random_d30_s42](pc_random_d30_s42/) | random | 30 | 42 | PC RTX 5070 Ti | completed | 210000 | 210000 | 420 | 2026-11-17 12:22 | 2026-11-18 02:25 | 13.64 | 1 | 0.115 | 0.625 | 0.570 | 0.546 | not reached |
 | [pc_random_d30_s43](pc_random_d30_s43/) | random | 30 | 43 | PC RTX 5070 Ti | completed | 210000 | 210000 | 420 | 2026-11-17 12:22 | 2026-11-18 02:25 | 13.64 | 1 | 0.128 | 0.653 | 0.576 | 0.598 | not reached |
 | [pc_random_d30_s44](pc_random_d30_s44/) | random | 30 | 44 | PC RTX 5070 Ti | completed | 210000 | 210000 | 420 | 2026-11-17 12:22 | 2026-11-18 02:25 | 13.64 | 1 | 0.118 | 0.618 | 0.510 | 0.512 | not reached |
+| [pc_w_written_d_d30_s42](pc_w_written_d_d30_s42/) | d | 30 | 42 | PC RTX 5070 Ti | completed | 210000 | 210000 | 420 | 2026-11-20 08:05 | 2026-11-20 21:24 | 12.79 | 0 | 0.125 | 0.740 | 0.607 | 0.613 | not reached |
 | [a40_w_written_e_d30_s42](a40_w_written_e_d30_s42/) | e | 30 | 42 | iris6 A40 | completed | 210000 | 210000 | 420 | 2026-11-19 09:37 | 2026-11-20 19:05 | 30.83 | 0 | 0.092 | 0.666 | 0.525 | 0.513 | not reached |
 | [a40_w_written_e_d30_s43](a40_w_written_e_d30_s43/) | e | 30 | 43 | iris6 A40 | completed | 210000 | 210000 | 420 | 2026-11-19 22:03 | 2026-11-20 19:05 | 20.67 | 0 | 0.099 | 0.719 | 0.526 | 0.561 | not reached |
 | [modal_written_e_d30_s44](modal_written_e_d30_s44/) | e | 30 | 44 | Modal A10G | completed | 210000 | 210000 | 420 | 2026-11-17 15:50 | 2026-11-17 20:46 | 4.87 | 0 | 0.104 | 0.616 | 0.479 | 0.500 | not reached |
