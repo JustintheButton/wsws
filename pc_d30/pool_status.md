@@ -1,12 +1,10 @@
-pool status at 2026-11-19 20:21:21 PST: 3 slots, 3 running, 11 pending
+pool status at 2026-11-19 21:21:26 PST: 3 slots, 3 running, 9 pending
 
 | run | state | attempts | epoch | evaluations | first four | best | mean of last 10 | hours so far |
 |---|---|---|---|---|---|---|---|---|
-| pc_sb101_written_sr_d90_s42 | running | 1 | 75 | 15 | 0.110 0.147 0.235 0.329 | 0.927 | 0.740 | 0.48 |
-| pc_sb101_written_sr_d90_s43 | running | 1 | 50 | 10 | 0.103 0.113 0.241 0.283 | 0.817 | 0.427 | 0.33 |
-| pc_w_sb201_written_cl_d90_s46 | running | 1 | 85 | 17 | 0.121 0.168 0.228 0.288 | 0.900 | 0.723 | 0.54 |
-| pc_sb101_written_sr_d90_s44 | pending | 0 |  | 0 | | | | 0.00 |
-| pc_sb101_written_sr_d90_s45 | pending | 0 |  | 0 | | | | 0.00 |
+| pc_sb101_written_sr_d90_s44 | running | 1 | 66 | 14 | 0.105 0.137 0.238 0.346 | 0.874 | 0.724 | 0.81 |
+| pc_sb101_written_sr_d90_s45 | running | 1 | 45 | 9 | 0.093 0.108 0.198 0.320 | 0.761 | 0.378 | 0.53 |
+| pc_w_sb201_written_cl_d90_s46 | running | 1 | 185 | 37 | 0.121 0.168 0.228 0.288 | 0.943 | 0.904 | 1.54 |
 | pc_sb101_written_sr_d90_s46 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_sb201_written_sr_d90_s42 | pending | 0 |  | 0 | | | | 0.00 |
 | pc_sb201_written_sr_d90_s43 | pending | 0 |  | 0 | | | | 0.00 |
@@ -35,6 +33,8 @@ pool status at 2026-11-19 20:21:21 PST: 3 slots, 3 running, 11 pending
 | pc_sb101_written_s_d90_s44 | done | 1 | 100 | 21 | 0.094 0.105 0.116 0.131 | 0.216 | 0.177 | 0.64 |
 | pc_sb101_written_s_d90_s45 | done | 1 | 100 | 21 | 0.090 0.098 0.085 0.114 | 0.237 | 0.172 | 0.64 |
 | pc_sb101_written_s_d90_s46 | done | 1 | 100 | 21 | 0.104 0.104 0.109 0.144 | 0.261 | 0.184 | 0.64 |
+| pc_sb101_written_sr_d90_s42 | done | 1 | 100 | 21 | 0.110 0.147 0.235 0.329 | 0.966 | 0.902 | 0.67 |
+| pc_sb101_written_sr_d90_s43 | done | 1 | 100 | 21 | 0.103 0.113 0.241 0.283 | 0.924 | 0.905 | 0.81 |
 | pc_sb11_random_d90_s42 | done | 4 | 10 | 3 | 0.122 0.159 0.134 | 0.159 | 0.138 | 0.30 |
 | pc_sb11_random_d90_s43 | done | 1 | 10 | 3 | 0.116 0.128 0.134 | 0.134 | 0.126 | 0.08 |
 | pc_sb11_random_d90_s44 | done | 1 | 10 | 3 | 0.115 0.122 0.118 | 0.122 | 0.118 | 0.09 |
