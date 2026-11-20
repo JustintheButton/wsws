@@ -1,0 +1,14 @@
+{
+ "base": "zero",
+ "statements": 195,
+ "read": 195,
+ "entries_written": 284,
+ "numbers_written": 228,
+ "total_weights": 65245718,
+ "nonzero_weights": 284,
+ "differs_from_random_init": 65231139,
+ "largest_abs": 16000.0,
+ "errors": [],
+ "reply": "/iris/u/aneeshm/justin/runs/20261118-2117-pusht-a40-own-batch2-add/code/pusht/written/own/p_d90_s43.md",
+ "numbers_limit": 4000
+}

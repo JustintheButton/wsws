@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 640,
+ "read": 640,
+ "entries_written": 1754660,
+ "numbers_written": 692,
+ "total_weights": 65245718,
+ "nonzero_weights": 63484573,
+ "differs_from_random_init": 1752586,
+ "largest_abs": 64.80000305175781,
+ "errors": [],
+ "reply": "/iris/u/aneeshm/justin/runs/20261119-0914-pusht-gpu0-own-d30-from-pc-add/code/pusht/written/own/e_d30_s42.md",
+ "numbers_limit": 4000
+}

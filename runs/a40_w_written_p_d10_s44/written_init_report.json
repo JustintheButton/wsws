@@ -1,0 +1,14 @@
+{
+ "base": "zero",
+ "statements": 77,
+ "read": 77,
+ "entries_written": 1155,
+ "numbers_written": 92,
+ "total_weights": 65245718,
+ "nonzero_weights": 1153,
+ "differs_from_random_init": 65231134,
+ "largest_abs": 8000.0,
+ "errors": [],
+ "reply": "/iris/u/aneeshm/justin/runs/20261119-0858-pusht-gpu0-own-p-d10-add/code/pusht/written/own/p_d10_s44.md",
+ "numbers_limit": 4000
+}

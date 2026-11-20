@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 404,
+ "read": 404,
+ "entries_written": 331260,
+ "numbers_written": 728,
+ "total_weights": 65245718,
+ "nonzero_weights": 65029799,
+ "differs_from_random_init": 262790,
+ "largest_abs": 1.0,
+ "errors": [],
+ "reply": "/iris/u/aneeshm/justin/runs/20261120-0126-pusht-gpu0-own-cm-d30-s42-add/code/pusht/written/own/cm_d30_s42.md",
+ "numbers_limit": 4000
+}

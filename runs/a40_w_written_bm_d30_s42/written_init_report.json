@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 1791,
+ "read": 1791,
+ "entries_written": 3313519,
+ "numbers_written": 2552,
+ "total_weights": 65245718,
+ "nonzero_weights": 62505334,
+ "differs_from_random_init": 3251383,
+ "largest_abs": 559.4419555664062,
+ "errors": [],
+ "reply": "/iris/u/aneeshm/justin/runs/20261119-2153-pusht-iris6-own-d30-b-e-add/code/pusht/written/own/bm_d30_s42.md",
+ "numbers_limit": 4000
+}

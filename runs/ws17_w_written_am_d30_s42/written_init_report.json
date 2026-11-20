@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 1376,
+ "read": 1376,
+ "entries_written": 8262096,
+ "numbers_written": 1813,
+ "total_weights": 65245718,
+ "nonzero_weights": 56975439,
+ "differs_from_random_init": 8259008,
+ "largest_abs": 192000.0,
+ "errors": [],
+ "reply": "/iris/u/aneeshm/justin/runs/20261120-0544-pusht-ws17-own-am-d30-s42-add/code/pusht/written/own/am_d30_s42.md",
+ "numbers_limit": 4000
+}
