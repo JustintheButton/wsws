@@ -47,7 +47,7 @@ Each run trains for the stated budget with its own learning-rate schedule and is
 
 | condition | 462 steps | 1,092 steps | 2,142 steps | 4,242 steps | 8,442 steps |
 |---|---|---|---|---|---|
-| statistics start (no LLM) | 0.258 (5): **2,198** (+1,736) | 0.405 (5): **3,153** (+2,061) | 0.822 (5): **7,511** (+5,369) |  |  |
+| statistics start (no LLM) | 0.258 (5): **2,198** (+1,736) | 0.405 (5): **3,153** (+2,061) | 0.822 (5): **7,511** (+5,369) | 0.885 (2): > 8,442 (> +4,200) |  |
 | statistics start on zeros (no LLM) | 0.108 (5): ≤ 462 | 0.147 (5): **506** (-586) | 0.165 (5): **584** (-1,558) | 0.174 (5): **623** (-3,619) | 0.182 (5): **661** (-7,781) |
 | D: one shot, no tools | 0.245 (5): **1,071** (+609) | 0.289 (5): **2,372** (+1,280) | 0.419 (5): **3,268** (+1,126) | 0.864 (5): **8,133** (+3,891) | 0.907 (5): > 8,442 |
 | E: saw the demonstrations | 0.281 (5): **2,328** (+1,866) | 0.417 (5): **3,246** (+2,154) | 0.683 (5): **5,745** (+3,603) | 0.845 (5): **7,842** (+3,600) | 0.893 (5): > 8,442 |
@@ -83,21 +83,21 @@ One Claude session (claude-fable-5-2) writes each network. Tokens = input + cach
 | D: one shot, no tools | 90 | 5 | 0.3M | 0.2M to 0.4M | 162k | 1.6M | 28 |
 | E: saw the demonstrations | 90 | 5 | 6.2M | 2.5M to 17.9M | 250k | 37.9M | 53 |
 | C: probes | 90 | 5 | 14.2M | 9.4M to 17.0M | 174k | 68.1M | 611 |
-| C, loss only: probes without task scores | 90 | 4 | 8.9M | 5.3M to 11.2M | 209k | 34.3M | 636 |
+| C, loss only: probes without task scores | 90 | 5 | 8.9M | 5.3M to 11.2M | 204k | 43.1M | 638 |
 | B: run records | 90 | 5 | 4.9M | 3.3M to 9.6M | 197k | 28.5M | 43 |
 | A: run records and probes | 90 | 5 | 10.4M | 3.9M to 35.9M | 194k | 83.0M | 630 |
 | F: saw the pilot's networks and curves | 90 | 1 | 8.8M | 8.8M to 8.8M | 133k | 8.8M | 42 |
 | plain control: writer not told about training | 90 | 5 | 0.4M | 0.3M to 0.4M | 240k | 1.9M | 44 |
 | D: one shot, no tools | 30 | 3 | 0.3M | 0.3M to 0.3M | 171k | 1.0M | 29 |
 | E: saw the demonstrations | 30 | 3 | 5.8M | 2.7M to 6.0M | 217k | 14.5M | 341 |
-| C: probes (network written for this demo count) | 30 | 1 | 16.3M | 16.3M to 16.3M | 383k | 16.3M | 157 |
+| C: probes (network written for this demo count) | 30 | 3 | 6.7M | 4.8M to 16.3M | 202k | 27.8M | 1001 |
 | B: run records (network written for this demo count) | 30 | 3 | 6.8M | 3.6M to 11.2M | 251k | 21.6M | 179 |
-| A: run records and probes (network written for this demo count) | 30 | 1 | 30.0M | 30.0M to 30.0M | 308k | 30.0M | 168 |
+| A: run records and probes (network written for this demo count) | 30 | 2 | 28.6M | 27.2M to 30.0M | 314k | 57.2M | 319 |
 | plain control: writer not told about training | 30 | 2 | 0.5M | 0.4M to 0.5M | 230k | 0.9M | 108 |
 | D: one shot, no tools | 10 | 3 | 0.3M | 0.2M to 0.4M | 79k | 1.0M | 149 |
 | E: saw the demonstrations | 10 | 3 | 8.4M | 2.2M to 9.5M | 218k | 20.1M | 406 |
 | C: probes (network written for this demo count) | 10 | 3 | 4.7M | 3.3M to 315.7M | 233k | 323.7M | 294 |
 | plain control: writer not told about training | 10 | 2 | 0.4M | 0.3M to 0.6M | 263k | 0.9M | 204 |
 
-All 70 writer sessions so far, including 11 not finished or not used (1 abandoned, 5 running, 1 trial, 4 void): **725M tokens**. Notes on single writers are in usage.json (the C writer at 10 demonstrations, seed 42, polled its probes many times before background waits existed, which explains its size).
+All 70 writer sessions so far, including 7 not finished or not used (1 abandoned, 1 running, 1 trial, 4 void): **760M tokens**. Notes on single writers are in usage.json (the C writer at 10 demonstrations, seed 42, polled its probes many times before background waits existed, which explains its size).
 

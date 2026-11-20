@@ -735,6 +735,13 @@
     "equivalent": 7511.13228365328,
     "flag": "",
     "saved": 5369.13228365328
+   },
+   "4242": {
+    "mean": 0.88474,
+    "n": 2,
+    "equivalent": 8442,
+    "flag": ">",
+    "saved": 4200
    }
   },
   "s": {
@@ -1036,7 +1043,7 @@
   {
    "cond": "cl",
    "probe_steps_mean": 19740,
-   "tokens_mean": 8584406,
+   "tokens_mean": 8620099.2,
    "best_saving": 3667.5317984792628,
    "best_budget": 4242
   },

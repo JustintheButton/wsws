@@ -2,11 +2,28 @@
 
 Every training run of the Push-T experiment (Diffusion Policy, the authors' CNN network; the starting weights are either the usual random draw or written by a language model). Each number links to that run's folder, whose README is the full record of the run (settings, machine, time, results) next to its result files.
 
-**320 runs recorded: 320 completed, 0 still training (and 20 more training without a record yet).** 46 full-length runs, 274 short-budget runs. Latest record made 2026-11-20 04:39 UTC.
+**322 runs recorded: 322 completed, 0 still training (and 20 more training without a record yet).** 46 full-length runs, 276 short-budget runs. Latest record made 2026-11-20 05:21 UTC.
 
 Contents: [1. Conditions](#1-conditions) · [2. Full-length runs](#2-full-length-runs-210000-gradient-steps) · [3. Short-budget sweep](#3-short-budget-sweep-90-demonstrations) · [4. One network on several seeds](#4-side-result-one-written-network-trained-on-several-seeds) · [5. Every run, one row each](#5-every-run-one-row-each) · [Speed-up and cost](#speed-up-and-cost)
 
 **One writer per seed.** In sections 2 and 3 every cell of a written condition comes from a network written for that seed alone, by its own writer session, so the spread over seeds includes the writer. Cells are empty until that seed's network exists and has run. Runs that put one network on several seeds are in section 4.
+
+**Writers that used torch or jax.** The writers' `./py` tool was described to them as Python with numpy, but torch and jax could also be imported. † = the writer computed gradients with autograd (gradient norms at its candidate starting weights; no optimizer, no update step, no changed weight kept). ‡ = it imported torch or jax, mostly to compute the network's outputs, without autograd. Neither breaks a stated rule (the prompt forbids gradient steps and fitting by optimization, and allows computing outputs); the networks are kept and marked so that any result can be checked without them. Found by scanning each writer's tool calls; the field is `torch_use` in [`usage.json`](../code/pusht/written/own/usage.json).
+
+| network | use | writer (condition, demos, seed) | runs from it on this page |
+|---|---|---|---|
+| `b_records_d30.md` | † autograd | bm, 30, 44 | 1 |
+| `own/am_d30_s42.md` | † autograd | am, 30, 42 | 0 |
+| `own/e_d10_s44.md` | † autograd | e, 10, 44 | 1 |
+| `a_all.md` | ‡ import | a, 90, 42 | 19 |
+| `a_all_d30.md` | ‡ import | am, 30, 44 | 1 |
+| `e_demos_d10.md` | ‡ import | e, 10, 42 | 1 |
+| `e_demos_d30.md` | ‡ import | e, 30, 44 | 1 |
+| `e_demos_d90.md` | ‡ import | e, 90, 42 | 18 |
+| `own/a_d90_s46.md` | ‡ import | a, 90, 46 | 5 |
+| `own/e_d30_s43.md` | ‡ import | e, 30, 43 | 1 |
+| `own/e_d90_s43.md` | ‡ import | e, 90, 43 | 6 |
+| `own/e_d90_s45.md` | ‡ import | e, 90, 45 | 5 |
 
 ## 1. Conditions
 
@@ -51,8 +68,8 @@ Scores are test coverage (`test/mean_score`, 0 to 1), the mean over the test epi
 | C: probes (network written for 90 demos) | 30 | 42 | 4 | 10,500 | 10,500 | **21,000** | 10% | 4,200 | 66 |
 | C: probes (network written for 90 demos) | 30 | 43 | 4 | 9,450 | 9,450 | **18,900** | 9% | 3,150 | 61 |
 | C: probes (network written for this demo count) | 30 | 44 | 5 | 9,450 | 9,450 | **18,900** | 9% | 4,200 | 74 |
-| A: run records and probes (network written for 90 demos) | 30 | 42 | 2 | 2,100 | 2,100 | **4,200** | 2% | 1,050 | 19 |
-| A: run records and probes (network written for 90 demos) | 30 | 43 | 3 | 3,150 | 3,150 | **6,300** | 3% | 1,050 | 28 |
+| A: run records and probes (network written for 90 demos) | 30 | 42 | 4 | 10,500 | 10,500 | **21,000** | 10% | 4,200 | 66 |
+| A: run records and probes (network written for 90 demos) | 30 | 43 | 5 | 9,450 | 8,666 | **18,116** | 9% | 4,200 | 66 |
 | A: run records and probes (network written for this demo count) | 30 | 44 | 4 | 10,500 | 10,500 | **21,000** | 10% | 4,200 | 65 |
 | C: probes (network written for 90 demos) | 10 | 43 | 4 | 8,400 | 8,400 | **16,800** | 8% | 3,150 | 58 |
 | C: probes (network written for 90 demos) | 10 | 44 | 4 | 10,500 | 10,500 | **21,000** | 10% | 4,200 | 68 |
@@ -111,7 +128,7 @@ Each run trains for the stated budget with its own learning-rate schedule and is
 
 | condition | 462 steps | 1,092 steps | 2,142 steps | 4,242 steps | 8,442 steps |
 |---|---|---|---|---|---|
-| statistics start (no LLM) | 0.258 (5): **2,198** (+1,736) | 0.405 (5): **3,153** (+2,061) | 0.822 (5): **7,511** (+5,369) |  |  |
+| statistics start (no LLM) | 0.258 (5): **2,198** (+1,736) | 0.405 (5): **3,153** (+2,061) | 0.822 (5): **7,511** (+5,369) | 0.885 (2): > 8,442 (> +4,200) |  |
 | statistics start on zeros (no LLM) | 0.108 (5): ≤ 462 | 0.147 (5): **506** (-586) | 0.165 (5): **584** (-1,558) | 0.174 (5): **623** (-3,619) | 0.182 (5): **661** (-7,781) |
 | D: one shot, no tools | 0.245 (5): **1,071** (+609) | 0.289 (5): **2,372** (+1,280) | 0.419 (5): **3,268** (+1,126) | 0.864 (5): **8,133** (+3,891) | 0.907 (5): > 8,442 |
 | E: saw the demonstrations | 0.281 (5): **2,328** (+1,866) | 0.417 (5): **3,246** (+2,154) | 0.683 (5): **5,745** (+3,603) | 0.845 (5): **7,842** (+3,600) | 0.893 (5): > 8,442 |
@@ -147,23 +164,23 @@ One Claude session (claude-fable-5-2) writes each network. Tokens = input + cach
 | D: one shot, no tools | 90 | 5 | 0.3M | 0.2M to 0.4M | 162k | 1.6M | 28 |
 | E: saw the demonstrations | 90 | 5 | 6.2M | 2.5M to 17.9M | 250k | 37.9M | 53 |
 | C: probes | 90 | 5 | 14.2M | 9.4M to 17.0M | 174k | 68.1M | 611 |
-| C, loss only: probes without task scores | 90 | 4 | 8.9M | 5.3M to 11.2M | 209k | 34.3M | 636 |
+| C, loss only: probes without task scores | 90 | 5 | 8.9M | 5.3M to 11.2M | 204k | 43.1M | 638 |
 | B: run records | 90 | 5 | 4.9M | 3.3M to 9.6M | 197k | 28.5M | 43 |
 | A: run records and probes | 90 | 5 | 10.4M | 3.9M to 35.9M | 194k | 83.0M | 630 |
 | F: saw the pilot's networks and curves | 90 | 1 | 8.8M | 8.8M to 8.8M | 133k | 8.8M | 42 |
 | plain control: writer not told about training | 90 | 5 | 0.4M | 0.3M to 0.4M | 240k | 1.9M | 44 |
 | D: one shot, no tools | 30 | 3 | 0.3M | 0.3M to 0.3M | 171k | 1.0M | 29 |
 | E: saw the demonstrations | 30 | 3 | 5.8M | 2.7M to 6.0M | 217k | 14.5M | 341 |
-| C: probes (network written for this demo count) | 30 | 1 | 16.3M | 16.3M to 16.3M | 383k | 16.3M | 157 |
+| C: probes (network written for this demo count) | 30 | 3 | 6.7M | 4.8M to 16.3M | 202k | 27.8M | 1001 |
 | B: run records (network written for this demo count) | 30 | 3 | 6.8M | 3.6M to 11.2M | 251k | 21.6M | 179 |
-| A: run records and probes (network written for this demo count) | 30 | 1 | 30.0M | 30.0M to 30.0M | 308k | 30.0M | 168 |
+| A: run records and probes (network written for this demo count) | 30 | 2 | 28.6M | 27.2M to 30.0M | 314k | 57.2M | 319 |
 | plain control: writer not told about training | 30 | 2 | 0.5M | 0.4M to 0.5M | 230k | 0.9M | 108 |
 | D: one shot, no tools | 10 | 3 | 0.3M | 0.2M to 0.4M | 79k | 1.0M | 149 |
 | E: saw the demonstrations | 10 | 3 | 8.4M | 2.2M to 9.5M | 218k | 20.1M | 406 |
 | C: probes (network written for this demo count) | 10 | 3 | 4.7M | 3.3M to 315.7M | 233k | 323.7M | 294 |
 | plain control: writer not told about training | 10 | 2 | 0.4M | 0.3M to 0.6M | 263k | 0.9M | 204 |
 
-All 70 writer sessions so far, including 11 not finished or not used (1 abandoned, 5 running, 1 trial, 4 void): **725M tokens**. Notes on single writers are in usage.json (the C writer at 10 demonstrations, seed 42, polled its probes many times before background waits existed, which explains its size).
+All 70 writer sessions so far, including 7 not finished or not used (1 abandoned, 1 running, 1 trial, 4 void): **760M tokens**. Notes on single writers are in usage.json (the C writer at 10 demonstrations, seed 42, polled its probes many times before background waits existed, which explains its size).
 
 
 ## 2. Full-length runs (210,000 gradient steps)
@@ -178,10 +195,10 @@ Each cell is one run: the mean of its last 10 evaluations. *Italic with a percen
 |---|---|---|---|---|---|---|
 | random start | [0.894](a40_random_d90_s42/) (a40)<br>[0.928](ws17_random_d90_s42/) (ws17) | [0.846](ws17_random_d90_s43/) | [0.893](a40_random_d90_s44/) | [0.887](a40_random_d90_s45/) | [0.899](a40_random_d90_s46/) | **0.891** (6) |
 | D: one shot, no tools | [0.912](a40_written_d_d90_s42/) | [0.824](ws17_w_written_d_d90_s43/) (ws17)<br>*0.578 at 3% (a40)* | [0.901](ws17_w_written_d_d90_s44/) |  |  | **0.879** (3) |
-| E: saw the demonstrations | [0.860](ws17_written_e_d90_s42/) | *0.896 at 83%* | *0.959 at 83%* |  |  | **0.860** (1) |
+| E: saw the demonstrations | [0.860](ws17_written_e_d90_s42/)‡ | *0.896‡ at 83%* | *0.959 at 83%* |  |  | **0.860** (1) |
 | C: probes | [0.902](a40_written_c_d90_s42/) | [0.922](ws17_w_written_c_d90_s43/) | *0.888 at 83%* | *0.918 at 85%* |  | **0.912** (2) |
 | B: run records | [0.890](a40_written_b_d90_s42/) | [0.939](ws17_w_written_b_d90_s43/) | [0.920](ws17_w_written_b_d90_s44/) |  |  | **0.917** (3) |
-| A: run records and probes | [0.949](a40_written_a_d90_s42/) | [0.908](a40_w_written_a_d90_s43/) | [0.951](a40_w_written_a_d90_s44/) |  |  | **0.936** (3) |
+| A: run records and probes | [0.949](a40_written_a_d90_s42/)‡ | [0.908](a40_w_written_a_d90_s43/) | [0.951](a40_w_written_a_d90_s44/) |  |  | **0.936** (3) |
 | F: saw the pilot's networks and curves | *0.944 at 69%* |  |  |  |  |  |
 | plain control: writer not told about training | [0.107](a40_written_p_d90_s42/) | *0.105 at 77%* | *0.112 at 68%* |  |  | **0.107** (1) |
 
@@ -191,10 +208,10 @@ Each cell is one run: the mean of its last 10 evaluations. *Italic with a percen
 |---|---|---|---|---|---|---|
 | random start | [0.268](a40_random_d90_s42/) (a40)<br>[0.269](ws17_random_d90_s42/) (ws17) | [0.250](ws17_random_d90_s43/) | [0.305](a40_random_d90_s44/) | [0.280](a40_random_d90_s45/) | [0.286](a40_random_d90_s46/) | **0.277** (6) |
 | D: one shot, no tools | [0.382](a40_written_d_d90_s42/) | [0.451](ws17_w_written_d_d90_s43/) (ws17)<br>0.425 (a40) | [0.833](ws17_w_written_d_d90_s44/) |  |  | **0.523** (4) |
-| E: saw the demonstrations | [0.337](ws17_written_e_d90_s42/) | 0.886 | 0.807 |  |  | **0.677** (3) |
+| E: saw the demonstrations | [0.337](ws17_written_e_d90_s42/)‡ | 0.886‡ | 0.807 |  |  | **0.677** (3) |
 | C: probes | [0.806](a40_written_c_d90_s42/) | [0.613](ws17_w_written_c_d90_s43/) | 0.713 | 0.821 |  | **0.738** (4) |
 | B: run records | [0.878](a40_written_b_d90_s42/) | [0.852](ws17_w_written_b_d90_s43/) | [0.897](ws17_w_written_b_d90_s44/) |  |  | **0.876** (3) |
-| A: run records and probes | [0.870](a40_written_a_d90_s42/) | [0.908](a40_w_written_a_d90_s43/) | [0.786](a40_w_written_a_d90_s44/) |  |  | **0.855** (3) |
+| A: run records and probes | [0.870](a40_written_a_d90_s42/)‡ | [0.908](a40_w_written_a_d90_s43/) | [0.786](a40_w_written_a_d90_s44/) |  |  | **0.855** (3) |
 | F: saw the pilot's networks and curves | 0.916 |  |  |  |  | **0.916** (1) |
 | plain control: writer not told about training | [0.140](a40_written_p_d90_s42/) | 0.261 | 0.131 |  |  | **0.177** (3) |
 
@@ -205,13 +222,13 @@ Each cell is one run: the mean of its last 10 evaluations. *Italic with a percen
 | condition | seed 42 | seed 43 | seed 44 | mean (runs) |
 |---|---|---|---|---|
 | random start | [0.546](pc_random_d30_s42/) | [0.598](pc_random_d30_s43/) | [0.512](pc_random_d30_s44/) | **0.552** (3) |
-| E: saw the demonstrations | *0.615 at 56%* | *0.578 at 18%* | [0.500](modal_written_e_d30_s44/) | **0.500** (1) |
+| E: saw the demonstrations | *0.615 at 56%* | *0.578‡ at 18%* | [0.500](modal_written_e_d30_s44/)‡ | **0.500** (1) |
 | C: probes (network written for 90 demos) |  |  | [0.567](modal_written_c_d30_s44/) | **0.567** (1) |
 | C: probes (network written for this demo count) | *0.551 at 8%* |  | [0.552](ws17_written_cm_d30_s44/) | **0.552** (1) |
 | B: run records (network written for 90 demos) |  |  | [0.495](modal_written_b_d30_s44/) | **0.495** (1) |
-| B: run records (network written for this demo count) | *0.552 at 34%* | *0.618 at 34%* | [0.535](ws17_written_bm_d30_s44/) | **0.535** (1) |
-| A: run records and probes (network written for 90 demos) |  |  | [0.497](modal_written_a_d30_s44/) | **0.497** (1) |
-| A: run records and probes (network written for this demo count) |  |  | [0.544](ws17_written_am_d30_s44/) | **0.544** (1) |
+| B: run records (network written for this demo count) | *0.552 at 34%* | *0.618 at 34%* | [0.535](ws17_written_bm_d30_s44/)† | **0.535** (1) |
+| A: run records and probes (network written for 90 demos) |  |  | [0.497](modal_written_a_d30_s44/)‡ | **0.497** (1) |
+| A: run records and probes (network written for this demo count) |  |  | [0.544](ws17_written_am_d30_s44/)‡ | **0.544** (1) |
 | F: saw the pilot's networks and curves (network written for 90 demos) |  |  | [0.533](modal_written_f_d30_s44/) | **0.533** (1) |
 | plain control: writer not told about training | *0.108 at 56%* | *0.104 at 56%* | [0.098](modal_written_p_d30_s44/) | **0.098** (1) |
 
@@ -220,13 +237,13 @@ Each cell is one run: the mean of its last 10 evaluations. *Italic with a percen
 | condition | seed 42 | seed 43 | seed 44 | mean (runs) |
 |---|---|---|---|---|
 | random start | [0.345](pc_random_d30_s42/) | [0.336](pc_random_d30_s43/) | [0.336](pc_random_d30_s44/) | **0.339** (3) |
-| E: saw the demonstrations | 0.562 | 0.646 | [0.607](modal_written_e_d30_s44/) | **0.605** (3) |
+| E: saw the demonstrations | 0.562 | 0.646‡ | [0.607](modal_written_e_d30_s44/)‡ | **0.605** (3) |
 | C: probes (network written for 90 demos) |  |  | [0.617](modal_written_c_d30_s44/) | **0.617** (1) |
 | C: probes (network written for this demo count) | 0.591 |  | [0.648](ws17_written_cm_d30_s44/) | **0.619** (2) |
 | B: run records (network written for 90 demos) |  |  | [0.568](modal_written_b_d30_s44/) | **0.568** (1) |
-| B: run records (network written for this demo count) | 0.703 | 0.503 | [0.595](ws17_written_bm_d30_s44/) | **0.600** (3) |
-| A: run records and probes (network written for 90 demos) |  |  | [0.530](modal_written_a_d30_s44/) | **0.530** (1) |
-| A: run records and probes (network written for this demo count) |  |  | [0.435](ws17_written_am_d30_s44/) | **0.435** (1) |
+| B: run records (network written for this demo count) | 0.703 | 0.503 | [0.595](ws17_written_bm_d30_s44/)† | **0.600** (3) |
+| A: run records and probes (network written for 90 demos) |  |  | [0.530](modal_written_a_d30_s44/)‡ | **0.530** (1) |
+| A: run records and probes (network written for this demo count) |  |  | [0.435](ws17_written_am_d30_s44/)‡ | **0.435** (1) |
 | F: saw the pilot's networks and curves (network written for 90 demos) |  |  | [0.609](modal_written_f_d30_s44/) | **0.609** (1) |
 | plain control: writer not told about training | 0.120 | 0.108 | [0.189](modal_written_p_d30_s44/) | **0.139** (3) |
 
@@ -238,7 +255,7 @@ Each cell is one run: the mean of its last 10 evaluations. *Italic with a percen
 |---|---|---|---|---|
 | random start | [0.301](a40_random_d10_s42/) | [0.317](a40_random_d10_s43/) | [0.328](a40_random_d10_s44/) | **0.315** (3) |
 | D: one shot, no tools | [0.308](a40_w_written_d_d10_s42/) (a40)<br>[0.329](a40_written_d_d10_s42/) (a40) | [0.331](a40_w_written_d_d10_s43/) | [0.292](a40_w_written_d_d10_s44/) | **0.315** (4) |
-| E: saw the demonstrations | [0.345](a40_written_e_d10_s42/) | *0.431 at 96%* | *0.360 at 96%* | **0.345** (1) |
+| E: saw the demonstrations | [0.345](a40_written_e_d10_s42/)‡ | *0.431 at 96%* | *0.360† at 96%* | **0.345** (1) |
 | C: probes (network written for this demo count) | [0.345](a40_written_cm_d10_s42/) | [0.333](a40_w_written_cm_d10_s43/) | *0.358 at 50%* | **0.339** (2) |
 | B: run records (network written for 90 demos) | [0.358](a40_written_b_d10_s42/) |  |  | **0.358** (1) |
 | plain control: writer not told about training | [0.109](a40_written_p_d10_s42/) | *0.123 at 57%* | *0.125 at 57%* | **0.109** (1) |
@@ -249,7 +266,7 @@ Each cell is one run: the mean of its last 10 evaluations. *Italic with a percen
 |---|---|---|---|---|
 | random start | [0.229](a40_random_d10_s42/) | [0.238](a40_random_d10_s43/) | [0.169](a40_random_d10_s44/) | **0.212** (3) |
 | D: one shot, no tools | [0.395](a40_w_written_d_d10_s42/) (a40)<br>[0.259](a40_written_d_d10_s42/) (a40) | [0.309](a40_w_written_d_d10_s43/) | [0.367](a40_w_written_d_d10_s44/) | **0.333** (4) |
-| E: saw the demonstrations | [0.383](a40_written_e_d10_s42/) | 0.429 | 0.333 | **0.382** (3) |
+| E: saw the demonstrations | [0.383](a40_written_e_d10_s42/)‡ | 0.429 | 0.333† | **0.382** (3) |
 | C: probes (network written for this demo count) | [0.306](a40_written_cm_d10_s42/) | [0.349](a40_w_written_cm_d10_s43/) | 0.469 | **0.375** (3) |
 | B: run records (network written for 90 demos) | [0.362](a40_written_b_d10_s42/) |  |  | **0.362** (1) |
 | plain control: writer not told about training | [0.119](a40_written_p_d10_s42/) | 0.117 | 0.106 | **0.114** (3) |
@@ -281,7 +298,7 @@ Source: the cluster's `aswritten*` logs in `results/<job>/` of the job repositor
 
 ## 3. Short-budget sweep (90 demonstrations)
 
-Each run trains for the stated number of gradient steps in total, with its own learning-rate schedule (cosine to zero at the run's last step; warm-up 10% of the budget, at most 500 steps), and is scored at its last step. 214 runs finished.
+Each run trains for the stated number of gradient steps in total, with its own learning-rate schedule (cosine to zero at the run's last step; warm-up 10% of the budget, at most 500 steps), and is scored at its last step. 216 runs finished.
 
 ![Score at the last step against training budget, one line per condition](sweep.png)
 
@@ -290,7 +307,7 @@ Mean score at the last step over the finished seeds (number of seeds; lowest to 
 | condition | 462 steps | 1,092 steps | 2,142 steps | 4,242 steps | 8,442 steps |
 |---|---|---|---|---|---|
 | random start | **0.135** (5; 0.12 to 0.15) | **0.247** (5; 0.21 to 0.27) | **0.230** (5; 0.17 to 0.27) | **0.526** (5; 0.46 to 0.58) | **0.883** (5; 0.84 to 0.94) |
-| statistics start (no LLM) | **0.258** (5; 0.20 to 0.30) | **0.405** (5; 0.31 to 0.47) | **0.822** (5; 0.79 to 0.89) |  |  |
+| statistics start (no LLM) | **0.258** (5; 0.20 to 0.30) | **0.405** (5; 0.31 to 0.47) | **0.822** (5; 0.79 to 0.89) | **0.885** (2; 0.87 to 0.90) |  |
 | statistics start on zeros (no LLM) | **0.108** (5; 0.09 to 0.12) | **0.147** (5; 0.11 to 0.17) | **0.165** (5; 0.14 to 0.18) | **0.174** (5; 0.15 to 0.19) | **0.182** (5; 0.16 to 0.21) |
 | D: one shot, no tools | **0.245** (5; 0.11 to 0.32) | **0.289** (5; 0.25 to 0.35) | **0.419** (5; 0.23 to 0.81) | **0.864** (5; 0.79 to 0.90) | **0.907** (5; 0.88 to 0.94) |
 | E: saw the demonstrations | **0.281** (5; 0.25 to 0.31) | **0.417** (5; 0.29 to 0.62) | **0.683** (5; 0.38 to 0.87) | **0.845** (5; 0.65 to 0.97) | **0.893** (5; 0.83 to 0.95) |
@@ -310,11 +327,11 @@ One run per cell (score at the last step):
 | statistics start (no LLM) | [0.282](pc_sb11_written_sr_d90_s42/) | [0.291](pc_sb11_written_sr_d90_s43/) | [0.303](pc_sb11_written_sr_d90_s44/) | [0.202](pc_sb11_written_sr_d90_s45/) | [0.212](pc_sb11_written_sr_d90_s46/) |
 | statistics start on zeros (no LLM) | [0.099](pc_sb11_written_s_d90_s42/) | [0.120](pc_sb11_written_s_d90_s43/) | [0.120](pc_sb11_written_s_d90_s44/) | [0.090](pc_sb11_written_s_d90_s45/) | [0.110](pc_sb11_written_s_d90_s46/) |
 | D: one shot, no tools | [0.305](pc_sb11_written_d_d90_s42/) | [0.240](pc_w_sb11_written_d_d90_s43/) | [0.252](pc_w_sb11_written_d_d90_s44/) | [0.322](pc_w_sb11_written_d_d90_s45/) | [0.105](pc_w_sb11_written_d_d90_s46/) |
-| E: saw the demonstrations | [0.295](pc_sb11_written_e_d90_s42/) | [0.284](pc_w_sb11_written_e_d90_s43/) | [0.265](pc_w_sb11_written_e_d90_s44/) | [0.253](pc_w_sb11_written_e_d90_s45/) | [0.311](pc_w_sb11_written_e_d90_s46/) |
+| E: saw the demonstrations | [0.295](pc_sb11_written_e_d90_s42/)‡ | [0.284](pc_w_sb11_written_e_d90_s43/)‡ | [0.265](pc_w_sb11_written_e_d90_s44/) | [0.253](pc_w_sb11_written_e_d90_s45/)‡ | [0.311](pc_w_sb11_written_e_d90_s46/) |
 | C: probes | [0.267](pc_sb11_written_c_d90_s42/) | [0.110](pc_w_sb11_written_c_d90_s43/) | [0.255](pc_w_sb11_written_c_d90_s44/) | [0.247](pc_w_sb11_written_c_d90_s45/) | [0.247](pc_w_sb11_written_c_d90_s46/) |
 | C, loss only: probes without task scores | [0.270](pc_sb11_written_cl_d90_s42/) | [0.286](pc_w_sb11_written_cl_d90_s43/) | [0.290](pc_w_sb11_written_cl_d90_s44/) | [0.340](pc_w_sb11_written_cl_d90_s45/) | [0.223](pc_w_sb11_written_cl_d90_s46/) |
 | B: run records | [0.220](pc_sb11_written_b_d90_s42/) | [0.303](pc_w_sb11_written_b_d90_s43/) | [0.338](pc_w_sb11_written_b_d90_s44/) | [0.308](pc_w_sb11_written_b_d90_s45/) | [0.285](pc_w_sb11_written_b_d90_s46/) |
-| A: run records and probes | [0.242](pc_sb11_written_a_d90_s42/) | [0.419](pc_w_sb11_written_a_d90_s43/) | [0.314](pc_w_sb11_written_a_d90_s44/) | [0.260](pc_w_sb11_written_a_d90_s45/) | [0.216](pc_w_sb11_written_a_d90_s46/) |
+| A: run records and probes | [0.242](pc_sb11_written_a_d90_s42/)‡ | [0.419](pc_w_sb11_written_a_d90_s43/) | [0.314](pc_w_sb11_written_a_d90_s44/) | [0.260](pc_w_sb11_written_a_d90_s45/) | [0.216](pc_w_sb11_written_a_d90_s46/)‡ |
 
 **1,092 steps**
 
@@ -324,11 +341,11 @@ One run per cell (score at the last step):
 | statistics start (no LLM) | [0.466](pc_sb26_written_sr_d90_s42/) | [0.370](pc_sb26_written_sr_d90_s43/) | [0.473](pc_sb26_written_sr_d90_s44/) | [0.403](pc_sb26_written_sr_d90_s45/) | [0.312](pc_sb26_written_sr_d90_s46/) |
 | statistics start on zeros (no LLM) | [0.153](pc_sb26_written_s_d90_s42/) | [0.162](pc_sb26_written_s_d90_s43/) | [0.166](pc_sb26_written_s_d90_s44/) | [0.143](pc_sb26_written_s_d90_s45/) | [0.109](pc_sb26_written_s_d90_s46/) |
 | D: one shot, no tools | [0.322](pc_sb26_written_d_d90_s42/) | [0.261](pc_w_sb26_written_d_d90_s43/) | [0.247](pc_w_sb26_written_d_d90_s44/) | [0.348](pc_w_sb26_written_d_d90_s45/) | [0.266](pc_w_sb26_written_d_d90_s46/) |
-| E: saw the demonstrations | [0.285](pc_sb26_written_e_d90_s42/) | [0.436](pc_w_sb26_written_e_d90_s43/) | [0.416](pc_w_sb26_written_e_d90_s44/) | [0.616](pc_w_sb26_written_e_d90_s45/) | [0.331](pc_w_sb26_written_e_d90_s46/) |
+| E: saw the demonstrations | [0.285](pc_sb26_written_e_d90_s42/)‡ | [0.436](pc_w_sb26_written_e_d90_s43/)‡ | [0.416](pc_w_sb26_written_e_d90_s44/) | [0.616](pc_w_sb26_written_e_d90_s45/)‡ | [0.331](pc_w_sb26_written_e_d90_s46/) |
 | C: probes | [0.347](pc_sb26_written_c_d90_s42/) | [0.224](pc_w_sb26_written_c_d90_s43/) | [0.243](pc_w_sb26_written_c_d90_s44/) | [0.489](pc_w_sb26_written_c_d90_s45/) | [0.284](pc_w_sb26_written_c_d90_s46/) |
 | C, loss only: probes without task scores | [0.276](pc_sb26_written_cl_d90_s42/) | [0.338](pc_w_sb26_written_cl_d90_s43/) | [0.275](pc_w_sb26_written_cl_d90_s44/) | [0.244](pc_w_sb26_written_cl_d90_s45/) | [0.278](pc_w_sb26_written_cl_d90_s46/) |
 | B: run records | [0.679](pc_sb26_written_b_d90_s42/) | [0.447](pc_w_sb26_written_b_d90_s43/) | [0.821](pc_w_sb26_written_b_d90_s44/) | [0.534](pc_w_sb26_written_b_d90_s45/) | [0.358](pc_w_sb26_written_b_d90_s46/) |
-| A: run records and probes | [0.742](pc_sb26_written_a_d90_s42/) | [0.779](pc_w_sb26_written_a_d90_s43/) | [0.336](pc_w_sb26_written_a_d90_s44/) | [0.294](pc_w_sb26_written_a_d90_s45/) | [0.250](pc_w_sb26_written_a_d90_s46/) |
+| A: run records and probes | [0.742](pc_sb26_written_a_d90_s42/)‡ | [0.779](pc_w_sb26_written_a_d90_s43/) | [0.336](pc_w_sb26_written_a_d90_s44/) | [0.294](pc_w_sb26_written_a_d90_s45/) | [0.250](pc_w_sb26_written_a_d90_s46/)‡ |
 
 **2,142 steps**
 
@@ -338,24 +355,25 @@ One run per cell (score at the last step):
 | statistics start (no LLM) | [0.803](pc_sb51_written_sr_d90_s42/) | [0.810](pc_sb51_written_sr_d90_s43/) | [0.889](pc_sb51_written_sr_d90_s44/) | [0.823](pc_sb51_written_sr_d90_s45/) | [0.787](pc_sb51_written_sr_d90_s46/) |
 | statistics start on zeros (no LLM) | [0.142](pc_sb51_written_s_d90_s42/) | [0.185](pc_sb51_written_s_d90_s43/) | [0.178](pc_sb51_written_s_d90_s44/) | [0.156](pc_sb51_written_s_d90_s45/) | [0.166](pc_sb51_written_s_d90_s46/) |
 | D: one shot, no tools | [0.350](pc_sb51_written_d_d90_s42/) | [0.225](pc_w_sb51_written_d_d90_s43/) | [0.809](pc_w_sb51_written_d_d90_s44/) | [0.361](pc_w_sb51_written_d_d90_s45/) | [0.352](pc_w_sb51_written_d_d90_s46/) |
-| E: saw the demonstrations | [0.380](pc_sb51_written_e_d90_s42/) | [0.874](pc_w_sb51_written_e_d90_s43/) | [0.813](pc_w_sb51_written_e_d90_s44/) | [0.867](pc_w_sb51_written_e_d90_s45/) | [0.482](pc_w_sb51_written_e_d90_s46/) |
+| E: saw the demonstrations | [0.380](pc_sb51_written_e_d90_s42/)‡ | [0.874](pc_w_sb51_written_e_d90_s43/)‡ | [0.813](pc_w_sb51_written_e_d90_s44/) | [0.867](pc_w_sb51_written_e_d90_s45/)‡ | [0.482](pc_w_sb51_written_e_d90_s46/) |
 | C: probes | [0.869](pc_sb51_written_c_d90_s42/) | [0.612](pc_w_sb51_written_c_d90_s43/) | [0.816](pc_w_sb51_written_c_d90_s44/) | [0.859](pc_w_sb51_written_c_d90_s45/) | [0.834](pc_w_sb51_written_c_d90_s46/) |
 | C, loss only: probes without task scores | [0.333](pc_sb51_written_cl_d90_s42/) | [0.884](pc_w_sb51_written_cl_d90_s43/) | [0.701](pc_w_sb51_written_cl_d90_s44/) | [0.494](pc_w_sb51_written_cl_d90_s45/) | [0.673](pc_w_sb51_written_cl_d90_s46/) |
 | B: run records | [0.835](pc_sb51_written_b_d90_s42/) | [0.804](pc_w_sb51_written_b_d90_s43/) | [0.877](pc_w_sb51_written_b_d90_s44/) | [0.937](pc_w_sb51_written_b_d90_s45/) | [0.677](pc_w_sb51_written_b_d90_s46/) |
-| A: run records and probes | [0.847](pc_sb51_written_a_d90_s42/) | [0.871](pc_w_sb51_written_a_d90_s43/) | [0.791](pc_w_sb51_written_a_d90_s44/) | [0.647](pc_w_sb51_written_a_d90_s45/) | [0.649](pc_w_sb51_written_a_d90_s46/) |
+| A: run records and probes | [0.847](pc_sb51_written_a_d90_s42/)‡ | [0.871](pc_w_sb51_written_a_d90_s43/) | [0.791](pc_w_sb51_written_a_d90_s44/) | [0.647](pc_w_sb51_written_a_d90_s45/) | [0.649](pc_w_sb51_written_a_d90_s46/)‡ |
 
 **4,242 steps**
 
 | condition | seed 42 | seed 43 | seed 44 | seed 45 | seed 46 |
 |---|---|---|---|---|---|
 | random start | [0.576](pc_sb101_random_d90_s42/) | [0.489](pc_sb101_random_d90_s43/) | [0.457](pc_sb101_random_d90_s44/) | [0.538](pc_sb101_random_d90_s45/) | [0.569](pc_sb101_random_d90_s46/) |
+| statistics start (no LLM) | [0.871](pc_sb101_written_sr_d90_s42/) | [0.898](pc_sb101_written_sr_d90_s43/) |  |  |  |
 | statistics start on zeros (no LLM) | [0.190](pc_sb101_written_s_d90_s42/) | [0.156](pc_sb101_written_s_d90_s43/) | [0.185](pc_sb101_written_s_d90_s44/) | [0.154](pc_sb101_written_s_d90_s45/) | [0.184](pc_sb101_written_s_d90_s46/) |
 | D: one shot, no tools | [0.899](pc_sb101_written_d_d90_s42/) | [0.845](pc_w_sb101_written_d_d90_s43/) | [0.898](pc_w_sb101_written_d_d90_s44/) | [0.890](pc_w_sb101_written_d_d90_s45/) | [0.786](pc_w_sb101_written_d_d90_s46/) |
-| E: saw the demonstrations | [0.654](pc_sb101_written_e_d90_s42/) | [0.966](pc_w_sb101_written_e_d90_s43/) | [0.895](pc_w_sb101_written_e_d90_s44/) | [0.893](pc_w_sb101_written_e_d90_s45/) | [0.817](pc_w_sb101_written_e_d90_s46/) |
+| E: saw the demonstrations | [0.654](pc_sb101_written_e_d90_s42/)‡ | [0.966](pc_w_sb101_written_e_d90_s43/)‡ | [0.895](pc_w_sb101_written_e_d90_s44/) | [0.893](pc_w_sb101_written_e_d90_s45/)‡ | [0.817](pc_w_sb101_written_e_d90_s46/) |
 | C: probes | [0.881](pc_sb101_written_c_d90_s42/) | [0.893](pc_w_sb101_written_c_d90_s43/) | [0.919](pc_w_sb101_written_c_d90_s44/) | [0.887](pc_w_sb101_written_c_d90_s45/) | [0.929](pc_w_sb101_written_c_d90_s46/) |
 | C, loss only: probes without task scores | [0.660](pc_sb101_written_cl_d90_s42/) | [0.887](pc_w_sb101_written_cl_d90_s43/) | [0.877](pc_w_sb101_written_cl_d90_s44/) | [0.881](pc_w_sb101_written_cl_d90_s45/) | [0.941](pc_w_sb101_written_cl_d90_s46/) |
 | B: run records | [0.948](pc_sb101_written_b_d90_s42/) | [0.856](pc_w_sb101_written_b_d90_s43/) | [0.909](pc_w_sb101_written_b_d90_s44/) | [0.890](pc_w_sb101_written_b_d90_s45/) | [0.940](pc_w_sb101_written_b_d90_s46/) |
-| A: run records and probes | [0.901](pc_sb101_written_a_d90_s42/) | [0.883](pc_w_sb101_written_a_d90_s43/) | [0.898](pc_w_sb101_written_a_d90_s44/) | [0.876](pc_w_sb101_written_a_d90_s45/) | [0.933](pc_w_sb101_written_a_d90_s46/) |
+| A: run records and probes | [0.901](pc_sb101_written_a_d90_s42/)‡ | [0.883](pc_w_sb101_written_a_d90_s43/) | [0.898](pc_w_sb101_written_a_d90_s44/) | [0.876](pc_w_sb101_written_a_d90_s45/) | [0.933](pc_w_sb101_written_a_d90_s46/)‡ |
 
 **8,442 steps**
 
@@ -364,11 +382,11 @@ One run per cell (score at the last step):
 | random start | [0.940](pc_sb201_random_d90_s42/) | [0.870](pc_sb201_random_d90_s43/) | [0.840](pc_sb201_random_d90_s44/) | [0.866](pc_sb201_random_d90_s45/) | [0.900](pc_sb201_random_d90_s46/) |
 | statistics start on zeros (no LLM) | [0.171](pc_sb201_written_s_d90_s42/) | [0.212](pc_sb201_written_s_d90_s43/) | [0.197](pc_sb201_written_s_d90_s44/) | [0.170](pc_sb201_written_s_d90_s45/) | [0.157](pc_sb201_written_s_d90_s46/) |
 | D: one shot, no tools | [0.889](pc_sb201_written_d_d90_s42/) | [0.926](pc_w_sb201_written_d_d90_s43/) | [0.905](pc_w_sb201_written_d_d90_s44/) | [0.937](pc_w_sb201_written_d_d90_s45/) | [0.876](pc_w_sb201_written_d_d90_s46/) |
-| E: saw the demonstrations | [0.833](pc_sb201_written_e_d90_s42/) | [0.884](pc_w_sb201_written_e_d90_s43/) | [0.948](pc_w_sb201_written_e_d90_s44/) | [0.882](pc_w_sb201_written_e_d90_s45/) | [0.919](pc_w_sb201_written_e_d90_s46/) |
+| E: saw the demonstrations | [0.833](pc_sb201_written_e_d90_s42/)‡ | [0.884](pc_w_sb201_written_e_d90_s43/)‡ | [0.948](pc_w_sb201_written_e_d90_s44/) | [0.882](pc_w_sb201_written_e_d90_s45/)‡ | [0.919](pc_w_sb201_written_e_d90_s46/) |
 | C: probes | [0.896](pc_sb201_written_c_d90_s42/) | [0.846](pc_w_sb201_written_c_d90_s43/) | [0.930](pc_w_sb201_written_c_d90_s44/) | [0.948](pc_w_sb201_written_c_d90_s45/) | [0.890](pc_w_sb201_written_c_d90_s46/) |
 | C, loss only: probes without task scores | [0.953](pc_sb201_written_cl_d90_s42/) | [0.913](pc_w_sb201_written_cl_d90_s43/) | [0.875](pc_w_sb201_written_cl_d90_s44/) | [0.884](pc_w_sb201_written_cl_d90_s45/) |  |
 | B: run records | [0.944](pc_sb201_written_b_d90_s42/) | [0.945](pc_w_sb201_written_b_d90_s43/) | [0.911](pc_w_sb201_written_b_d90_s44/) | [0.937](pc_w_sb201_written_b_d90_s45/) | [0.873](pc_w_sb201_written_b_d90_s46/) |
-| A: run records and probes | [0.910](pc_sb201_written_a_d90_s42/) | [0.925](pc_w_sb201_written_a_d90_s43/) | [0.924](pc_w_sb201_written_a_d90_s44/) | [0.902](pc_w_sb201_written_a_d90_s45/) | [0.923](pc_w_sb201_written_a_d90_s46/) |
+| A: run records and probes | [0.910](pc_sb201_written_a_d90_s42/)‡ | [0.925](pc_w_sb201_written_a_d90_s43/) | [0.924](pc_w_sb201_written_a_d90_s44/) | [0.902](pc_w_sb201_written_a_d90_s45/) | [0.923](pc_w_sb201_written_a_d90_s46/)‡ |
 
 ## 4. Side result: one written network trained on several seeds
 
@@ -378,7 +396,7 @@ Short-budget sweep, 90 demonstrations: mean score at the last step (number of se
 
 | condition | 462 steps | 1,092 steps | 2,142 steps | 4,242 steps | 8,442 steps |
 |---|---|---|---|---|---|
-| statistics start (no LLM) | **0.258** (5; 0.20 to 0.30) | **0.405** (5; 0.31 to 0.47) | **0.822** (5; 0.79 to 0.89) |  |  |
+| statistics start (no LLM) | **0.258** (5; 0.20 to 0.30) | **0.405** (5; 0.31 to 0.47) | **0.822** (5; 0.79 to 0.89) | **0.885** (2; 0.87 to 0.90) |  |
 | statistics start on zeros (no LLM) | **0.108** (5; 0.09 to 0.12) | **0.147** (5; 0.11 to 0.17) | **0.165** (5; 0.14 to 0.18) | **0.174** (5; 0.15 to 0.19) | **0.182** (5; 0.16 to 0.21) |
 | D: one shot, no tools | **0.273** (5; 0.23 to 0.31) | **0.319** (5; 0.30 to 0.36) | **0.322** (5; 0.30 to 0.35) | **0.899** (1; 0.90 to 0.90) | **0.889** (1; 0.89 to 0.89) |
 | E: saw the demonstrations | **0.290** (5; 0.27 to 0.31) | **0.305** (5; 0.24 to 0.36) | **0.347** (5; 0.31 to 0.38) | **0.654** (1; 0.65 to 0.65) | **0.833** (1; 0.83 to 0.83) |
@@ -479,9 +497,11 @@ Full-length runs on a seed other than the network's own:
 | [pc_sb201_random_d90_s46](pc_sb201_random_d90_s46/) | random | 46 | 8442 | 500 | 210 | PC RTX 5070 Ti | completed | 8442 | 2026-11-18 18:16 | 96.6 | 0 | 0.125 | 0.901 | 0.900 |
 | [pc_sb26_random_d90_s46](pc_sb26_random_d90_s46/) | random | 46 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-18 04:11 | 10.0 | 0 | 0.127 | 0.247 | 0.247 |
 | [pc_sb51_random_d90_s46](pc_sb51_random_d90_s46/) | random | 46 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-18 08:05 | 19.4 | 0 | 0.143 | 0.291 | 0.169 |
+| [pc_sb101_written_sr_d90_s42](pc_sb101_written_sr_d90_s42/) | sr | 42 | 4242 | 424 | 210 | PC RTX 5070 Ti | completed | 4242 | 2026-11-20 03:52 | 39.5 | 0 | 0.110 | 0.966 | 0.871 |
 | [pc_sb11_written_sr_d90_s42](pc_sb11_written_sr_d90_s42/) | sr | 42 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-19 22:42 | 10.0 | 0 | 0.114 | 0.282 | 0.282 |
 | [pc_sb26_written_sr_d90_s42](pc_sb26_written_sr_d90_s42/) | sr | 42 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-19 23:11 | 20.0 | 0 | 0.114 | 0.466 | 0.466 |
 | [pc_sb51_written_sr_d90_s42](pc_sb51_written_sr_d90_s42/) | sr | 42 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-19 23:40 | 31.8 | 0 | 0.110 | 0.803 | 0.803 |
+| [pc_sb101_written_sr_d90_s43](pc_sb101_written_sr_d90_s43/) | sr | 43 | 4242 | 424 | 210 | PC RTX 5070 Ti | completed | 4242 | 2026-11-20 04:01 | 48.2 | 0 | 0.103 | 0.924 | 0.898 |
 | [pc_sb11_written_sr_d90_s43](pc_sb11_written_sr_d90_s43/) | sr | 43 | 462 | 46 | 210 | PC RTX 5070 Ti | completed | 462 | 2026-11-19 22:53 | 10.3 | 0 | 0.119 | 0.291 | 0.291 |
 | [pc_sb26_written_sr_d90_s43](pc_sb26_written_sr_d90_s43/) | sr | 43 | 1092 | 109 | 210 | PC RTX 5070 Ti | completed | 1092 | 2026-11-19 23:12 | 19.6 | 0 | 0.113 | 0.399 | 0.370 |
 | [pc_sb51_written_sr_d90_s43](pc_sb51_written_sr_d90_s43/) | sr | 43 | 2142 | 214 | 210 | PC RTX 5070 Ti | completed | 2142 | 2026-11-19 23:51 | 27.0 | 0 | 0.113 | 0.810 | 0.810 |
