@@ -76,59 +76,68 @@
    },
    "e": {
     "0.5": {
-     "median": 2142.0,
-     "reached": 2,
-     "known": 2,
+     "median": 2142,
+     "reached": 3,
+     "known": 3,
      "values": [
       2142,
-      2142
+      2142,
+      4242
      ]
     },
     "0.8": {
-     "median": 2142.0,
-     "reached": 2,
-     "known": 2,
+     "median": 2142,
+     "reached": 3,
+     "known": 3,
      "values": [
       2142,
-      2142
+      2142,
+      6342
      ]
     },
     "0.9": {
-     "median": 25242.0,
-     "reached": 2,
-     "known": 2,
+     "median": 44142,
+     "reached": 3,
+     "known": 3,
      "values": [
       6342,
-      44142
+      44142,
+      165942
      ]
     }
    },
    "c": {
     "0.5": {
      "median": 2142.0,
-     "reached": 2,
-     "known": 2,
+     "reached": 4,
+     "known": 4,
      "values": [
+      2142,
+      2142,
       2142,
       2142
      ]
     },
     "0.8": {
      "median": 3192.0,
-     "reached": 2,
-     "known": 2,
+     "reached": 4,
+     "known": 4,
      "values": [
       2142,
+      2142,
+      4242,
       4242
      ]
     },
     "0.9": {
      "median": 10542.0,
-     "reached": 2,
-     "known": 2,
+     "reached": 4,
+     "known": 4,
      "values": [
+      4242,
       6342,
-      14742
+      14742,
+      27342
      ]
     }
    },
@@ -167,6 +176,38 @@
    "a": {
     "0.5": {
      "median": 2142,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      2142,
+      2142,
+      2142
+     ]
+    },
+    "0.8": {
+     "median": 2142,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      2142,
+      2142,
+      4242
+     ]
+    },
+    "0.9": {
+     "median": 4242,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      2142,
+      4242,
+      4242
+     ]
+    }
+   },
+   "f": {
+    "0.5": {
+     "median": 2142,
      "reached": 1,
      "known": 1,
      "values": [
@@ -182,11 +223,11 @@
      ]
     },
     "0.9": {
-     "median": 4242,
+     "median": 2142,
      "reached": 1,
      "known": 1,
      "values": [
-      4242
+      2142
      ]
     }
    },
@@ -247,25 +288,31 @@
    "e": {
     "50% of random's final (0.28)": {
      "median": 2114,
-     "reached": 1,
-     "known": 1,
+     "reached": 3,
+     "known": 3,
      "values": [
+      2114,
+      2114,
       2114
      ]
     },
     "80% of random's final (0.44)": {
      "median": 2114,
-     "reached": 1,
-     "known": 1,
+     "reached": 3,
+     "known": 3,
      "values": [
+      2114,
+      2114,
       2114
      ]
     },
     "100% of random's final (0.55)": {
      "median": 2114,
-     "reached": 1,
-     "known": 1,
+     "reached": 3,
+     "known": 3,
      "values": [
+      2114,
+      2114,
       2114
      ]
     }
@@ -298,26 +345,29 @@
    },
    "cm": {
     "50% of random's final (0.28)": {
-     "median": 2114,
-     "reached": 1,
-     "known": 1,
+     "median": 2114.0,
+     "reached": 2,
+     "known": 2,
      "values": [
+      2114,
       2114
      ]
     },
     "80% of random's final (0.44)": {
-     "median": 2114,
-     "reached": 1,
-     "known": 1,
+     "median": 2114.0,
+     "reached": 2,
+     "known": 2,
      "values": [
+      2114,
       2114
      ]
     },
     "100% of random's final (0.55)": {
-     "median": 2114,
-     "reached": 1,
-     "known": 1,
+     "median": 2114.0,
+     "reached": 2,
+     "known": 2,
      "values": [
+      2114,
       2114
      ]
     }
@@ -351,26 +401,32 @@
    "bm": {
     "50% of random's final (0.28)": {
      "median": 2114,
-     "reached": 1,
-     "known": 1,
+     "reached": 3,
+     "known": 3,
      "values": [
+      2114,
+      2114,
       2114
      ]
     },
     "80% of random's final (0.44)": {
      "median": 2114,
-     "reached": 1,
-     "known": 1,
+     "reached": 3,
+     "known": 3,
      "values": [
+      2114,
+      2114,
       2114
      ]
     },
     "100% of random's final (0.55)": {
      "median": 2114,
-     "reached": 1,
-     "known": 1,
+     "reached": 3,
+     "known": 3,
      "values": [
-      2114
+      2114,
+      2114,
+      4214
      ]
     }
    },
@@ -454,10 +510,12 @@
    },
    "p": {
     "50% of random's final (0.28)": {
-     "median": null,
-     "reached": 0,
-     "known": 1,
-     "values": []
+     "median": 14,
+     "reached": 1,
+     "known": 2,
+     "values": [
+      14
+     ]
     },
     "80% of random's final (0.44)": {
      "median": null,
@@ -576,25 +634,31 @@
    "cm": {
     "50% of random's final (0.16)": {
      "median": 2105,
-     "reached": 1,
-     "known": 1,
+     "reached": 3,
+     "known": 3,
      "values": [
+      5,
+      2105,
       2105
      ]
     },
     "80% of random's final (0.25)": {
      "median": 2105,
-     "reached": 1,
-     "known": 1,
+     "reached": 3,
+     "known": 3,
      "values": [
+      2105,
+      2105,
       2105
      ]
     },
     "100% of random's final (0.32)": {
-     "median": 4205,
-     "reached": 1,
-     "known": 1,
+     "median": 2105,
+     "reached": 3,
+     "known": 3,
      "values": [
+      2105,
+      2105,
       4205
      ]
     }
@@ -627,10 +691,12 @@
    },
    "p": {
     "50% of random's final (0.16)": {
-     "median": null,
-     "reached": 0,
-     "known": 1,
-     "values": []
+     "median": 5,
+     "reached": 1,
+     "known": 2,
+     "values": [
+      5
+     ]
     },
     "80% of random's final (0.25)": {
      "median": null,

@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 1812,
+ "read": 1812,
+ "entries_written": 3189114,
+ "numbers_written": 1974,
+ "total_weights": 65245718,
+ "nonzero_weights": 62803779,
+ "differs_from_random_init": 3177615,
+ "largest_abs": 800.0,
+ "errors": [],
+ "reply": "/iris/u/aneeshm/justin/runs/20261118-2221-pusht-gpu1-own-a-d90-add/code/pusht/written/own/a_d90_s43.md",
+ "numbers_limit": 4000
+}

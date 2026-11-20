@@ -8,10 +8,11 @@ First evaluation whose score reaches the threshold and whose average with the ne
 |---|---|---|---|
 | random start | **4,242** (6/6) | **6,342** (6/6) | **14,742** (6/6) |
 | D: one shot, no tools | **4,242** (3/3) | **4,242** (3/3) | **8,442** (3/3) |
-| E: saw the demonstrations | **2,142** (2/2) | **2,142** (2/2) | **25,242** (2/2) |
-| C: probes | **2,142** (2/2) | **3,192** (2/2) | **10,542** (2/2) |
+| E: saw the demonstrations | **2,142** (3/3) | **2,142** (3/3) | **44,142** (3/3) |
+| C: probes | **2,142** (4/4) | **3,192** (4/4) | **10,542** (4/4) |
 | B: run records | **2,142** (3/3) | **2,142** (3/3) | **6,342** (3/3) |
-| A: run records and probes | **2,142** (1/1) | **2,142** (1/1) | **4,242** (1/1) |
+| A: run records and probes | **2,142** (3/3) | **2,142** (3/3) | **4,242** (3/3) |
+| F: saw the pilot's networks and curves | **2,142** (1/1) | **2,142** (1/1) | **2,142** (1/1) |
 | plain control: writer not told about training | not reached (0/1) | not reached (0/1) | not reached (0/1) |
 
 **30 demonstrations** (random start's final score: mean 0.552 over 3 runs)
@@ -19,15 +20,15 @@ First evaluation whose score reaches the threshold and whose average with the ne
 | condition | steps to 50% of random's final (0.28) | steps to 80% of random's final (0.44) | steps to 100% of random's final (0.55) |
 |---|---|---|---|
 | random start | **2,114** (3/3) | **4,214** (3/3) | **10,514** (3/3) |
-| E: saw the demonstrations | **2,114** (1/1) | **2,114** (1/1) | **2,114** (1/1) |
+| E: saw the demonstrations | **2,114** (3/3) | **2,114** (3/3) | **2,114** (3/3) |
 | C: probes (network written for 90 demos) | **2,114** (1/1) | **2,114** (1/1) | **2,114** (1/1) |
-| C: probes (network written for this demo count) | **2,114** (1/1) | **2,114** (1/1) | **2,114** (1/1) |
+| C: probes (network written for this demo count) | **2,114** (2/2) | **2,114** (2/2) | **2,114** (2/2) |
 | B: run records (network written for 90 demos) | **2,114** (1/1) | **2,114** (1/1) | **2,114** (1/1) |
-| B: run records (network written for this demo count) | **2,114** (1/1) | **2,114** (1/1) | **2,114** (1/1) |
+| B: run records (network written for this demo count) | **2,114** (3/3) | **2,114** (3/3) | **2,114** (3/3) |
 | A: run records and probes (network written for 90 demos) | **2,114** (1/1) | **2,114** (1/1) | **4,214** (1/1) |
 | A: run records and probes (network written for this demo count) | **2,114** (1/1) | **4,214** (1/1) | **4,214** (1/1) |
 | F: saw the pilot's networks and curves (network written for 90 demos) | **2,114** (1/1) | **2,114** (1/1) | **2,114** (1/1) |
-| plain control: writer not told about training | not reached (0/1) | not reached (0/1) | not reached (0/1) |
+| plain control: writer not told about training | **14** (1/2) | not reached (0/1) | not reached (0/1) |
 
 **10 demonstrations** (random start's final score: mean 0.315 over 3 runs)
 
@@ -36,9 +37,9 @@ First evaluation whose score reaches the threshold and whose average with the ne
 | random start | **2,105** (3/3) | **4,205** (3/3) | **6,305** (3/3) |
 | D: one shot, no tools | **2,105** (4/4) | **2,105** (4/4) | **3,155** (4/4) |
 | E: saw the demonstrations | **2,105** (3/3) | **2,105** (3/3) | **2,105** (3/3) |
-| C: probes (network written for this demo count) | **2,105** (1/1) | **2,105** (1/1) | **4,205** (1/1) |
+| C: probes (network written for this demo count) | **2,105** (3/3) | **2,105** (3/3) | **2,105** (3/3) |
 | B: run records (network written for 90 demos) | **2,105** (1/1) | **2,105** (1/1) | **2,105** (1/1) |
-| plain control: writer not told about training | not reached (0/1) | not reached (0/1) | not reached (0/1) |
+| plain control: writer not told about training | **5** (1/2) | not reached (0/1) | not reached (0/1) |
 
 ### What a written start is worth in random-start steps (short-budget sweep, 90 demonstrations)
 

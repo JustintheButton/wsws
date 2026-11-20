@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 124,
+ "read": 124,
+ "entries_written": 1392766,
+ "numbers_written": 124,
+ "total_weights": 65245718,
+ "nonzero_weights": 63838862,
+ "differs_from_random_init": 1392529,
+ "largest_abs": 14.0,
+ "errors": [],
+ "reply": "/iris/u/aneeshm/justin/runs/20261118-2156-pusht-gpu1-own-d-d10-add/code/pusht/written/own/d_d10_s44.md",
+ "numbers_limit": 4000
+}

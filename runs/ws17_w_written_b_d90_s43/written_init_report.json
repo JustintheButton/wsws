@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 908,
+ "read": 908,
+ "entries_written": 5693245,
+ "numbers_written": 996,
+ "total_weights": 65245718,
+ "nonzero_weights": 59772169,
+ "differs_from_random_init": 5467883,
+ "largest_abs": 414.777099609375,
+ "errors": [],
+ "reply": "/iris/u/aneeshm/justin/runs/20261118-1023-pusht-ws17-own-b-d90-add/code/pusht/written/own/b_d90_s43.md",
+ "numbers_limit": 4000
+}

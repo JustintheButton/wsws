@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 65,
+ "read": 65,
+ "entries_written": 57006358,
+ "numbers_written": 65,
+ "total_weights": 65245718,
+ "nonzero_weights": 65225468,
+ "differs_from_random_init": 57006354,
+ "largest_abs": 1.0624959468841553,
+ "errors": [],
+ "reply": "/iris/u/aneeshm/justin/runs/20261118-2141-pusht-ws17-own-c-d90-add/code/pusht/written/own/c_d90_s43.md",
+ "numbers_limit": 4000
+}
