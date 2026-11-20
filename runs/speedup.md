@@ -51,9 +51,9 @@ Each run trains for the stated budget with its own learning-rate schedule and is
 | D: one shot, no tools | 0.245 (5): **1,071** (+609) | 0.289 (5): **2,372** (+1,280) | 0.419 (5): **3,268** (+1,126) | 0.864 (5): **8,133** (+3,891) | 0.907 (5): > 8,442 |
 | E: saw the demonstrations | 0.281 (5): **2,328** (+1,866) | 0.417 (5): **3,246** (+2,154) | 0.683 (5): **5,745** (+3,603) | 0.845 (5): **7,842** (+3,600) | 0.893 (5): > 8,442 |
 | C: probes | 0.225 (5): **921** (+459) | 0.317 (5): **2,542** (+1,450) | 0.798 (5): **7,167** (+5,025) | 0.902 (5): > 8,442 (> +4,200) | 0.902 (5): > 8,442 |
-| C, loss only: probes without task scores | 0.282 (5): **2,330** (+1,868) | 0.282 (5): **2,333** (+1,241) | 0.617 (5): **5,059** (+2,917) | 0.774 (2): **6,838** (+2,596) | 0.933 (2): > 8,442 |
+| C, loss only: probes without task scores | 0.282 (5): **2,330** (+1,868) | 0.282 (5): **2,333** (+1,241) | 0.617 (5): **5,059** (+2,917) | 0.849 (5): **7,910** (+3,668) | 0.906 (4): > 8,442 |
 | B: run records | 0.291 (5): **2,383** (+1,921) | 0.568 (5): **4,601** (+3,509) | 0.826 (5): **7,561** (+5,419) | 0.909 (5): > 8,442 (> +4,200) | 0.922 (5): > 8,442 |
-| A: run records and probes | 0.290 (5): **2,378** (+1,916) | 0.480 (5): **3,796** (+2,704) | 0.761 (5): **6,673** (+4,531) | 0.903 (4): > 8,442 (> +4,200) | 0.920 (3): > 8,442 |
+| A: run records and probes | 0.290 (5): **2,378** (+1,916) | 0.480 (5): **3,796** (+2,704) | 0.761 (5): **6,673** (+4,531) | 0.898 (5): > 8,442 (> +4,200) | 0.917 (5): > 8,442 |
 
 Cell: mean score (seeds): random-start steps for the same score (steps saved).
 
@@ -68,7 +68,7 @@ Probe steps: training the writer had run on its drafts (probe seeds 1000/1001), 
 | E: saw the demonstrations | 5 | 0 | 0.0 | 7.6M | 3,603 (at 2,142 steps) | 2.5 | -3,603 |
 | B: run records | 5 | 0 | 0.0 | 5.7M | 5,419 (at 2,142 steps) | 3.8 | -5,419 |
 | C: probes | 5 | 20,160 | 14.0 | 13.6M | 5,025 (at 2,142 steps) | 3.5 | +15,135 |
-| C, loss only: probes without task scores | 5 | 19,740 | 13.7 | 8.6M | 2,917 (at 2,142 steps) | 2.0 | +16,823 |
+| C, loss only: probes without task scores | 5 | 19,740 | 13.7 | 8.6M | 3,668 (at 4,242 steps) | 2.5 | +16,072 |
 | A: run records and probes | 5 | 18,480 | 12.8 | 16.6M | 4,531 (at 2,142 steps) | 3.1 | +13,949 |
 
 A positive last column means the writer's own probe training was longer than the training its network saved in one run. Conditions D, E and B run no training while writing (0 probe steps). The probe cost is paid once per network, so a network reused for several runs would spread it; here each network starts the runs of one seed.
