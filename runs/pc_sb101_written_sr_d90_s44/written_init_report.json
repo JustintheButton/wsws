@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 804,
+ "read": 804,
+ "entries_written": 475135,
+ "numbers_written": 2523,
+ "total_weights": 65245718,
+ "nonzero_weights": 64761896,
+ "differs_from_random_init": 472140,
+ "largest_abs": 1928.7769775390625,
+ "errors": [],
+ "reply": "/home/justin/justin-jobs/code/pusht/written/sr_stats_d90.md",
+ "numbers_limit": 4000
+}
