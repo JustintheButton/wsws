@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 317,
+ "read": 317,
+ "entries_written": 202560,
+ "numbers_written": 317,
+ "total_weights": 65245718,
+ "nonzero_weights": 65034914,
+ "differs_from_random_init": 201222,
+ "largest_abs": 4.0,
+ "errors": [],
+ "reply": "/home/justin/justin-jobs/code/pusht/written/own/d_d30_s43.md",
+ "numbers_limit": 4000
+}
