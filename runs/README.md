@@ -69,7 +69,7 @@ Scores are test coverage (`test/mean_score`, 0 to 1), the mean over the test epi
 | C: probes (network written for 90 demos) | 30 | 43 | 4 | 9,450 | 9,450 | **18,900** | 9% | 3,150 | 61 |
 | C: probes (network written for this demo count) | 30 | 44 | 5 | 9,450 | 9,450 | **18,900** | 9% | 4,200 | 74 |
 | A: run records and probes (network written for 90 demos) | 30 | 42 | 4 | 10,500 | 10,500 | **21,000** | 10% | 4,200 | 66 |
-| A: run records and probes (network written for 90 demos) | 30 | 43 | 5 | 9,450 | 8,666 | **18,116** | 9% | 4,200 | 66 |
+| A: run records and probes (network written for 90 demos) | 30 | 43 | 6 | 10,500 | 9,716 | **20,216** | 10% | 4,200 | 78 |
 | A: run records and probes (network written for this demo count) | 30 | 44 | 4 | 10,500 | 10,500 | **21,000** | 10% | 4,200 | 65 |
 | C: probes (network written for 90 demos) | 10 | 43 | 4 | 8,400 | 8,400 | **16,800** | 8% | 3,150 | 58 |
 | C: probes (network written for 90 demos) | 10 | 44 | 4 | 10,500 | 10,500 | **21,000** | 10% | 4,200 | 68 |
@@ -173,14 +173,14 @@ One Claude session (claude-fable-5-2) writes each network. Tokens = input + cach
 | E: saw the demonstrations | 30 | 3 | 5.8M | 2.7M to 6.0M | 217k | 14.5M | 341 |
 | C: probes (network written for this demo count) | 30 | 3 | 6.7M | 4.8M to 16.3M | 202k | 27.8M | 1001 |
 | B: run records (network written for this demo count) | 30 | 3 | 6.8M | 3.6M to 11.2M | 251k | 21.6M | 179 |
-| A: run records and probes (network written for this demo count) | 30 | 2 | 28.6M | 27.2M to 30.0M | 314k | 57.2M | 319 |
+| A: run records and probes (network written for this demo count) | 30 | 3 | 27.2M | 10.9M to 30.0M | 308k | 68.1M | 471 |
 | plain control: writer not told about training | 30 | 2 | 0.5M | 0.4M to 0.5M | 230k | 0.9M | 108 |
 | D: one shot, no tools | 10 | 3 | 0.3M | 0.2M to 0.4M | 79k | 1.0M | 149 |
 | E: saw the demonstrations | 10 | 3 | 8.4M | 2.2M to 9.5M | 218k | 20.1M | 406 |
 | C: probes (network written for this demo count) | 10 | 3 | 4.7M | 3.3M to 315.7M | 233k | 323.7M | 294 |
 | plain control: writer not told about training | 10 | 2 | 0.4M | 0.3M to 0.6M | 263k | 0.9M | 204 |
 
-All 70 writer sessions so far, including 7 not finished or not used (1 abandoned, 1 running, 1 trial, 4 void): **760M tokens**. Notes on single writers are in usage.json (the C writer at 10 demonstrations, seed 42, polled its probes many times before background waits existed, which explains its size).
+All 70 writer sessions so far, including 6 not finished or not used (1 abandoned, 1 trial, 4 void): **761M tokens**. Notes on single writers are in usage.json (the C writer at 10 demonstrations, seed 42, polled its probes many times before background waits existed, which explains its size).
 
 
 ## 2. Full-length runs (210,000 gradient steps)
