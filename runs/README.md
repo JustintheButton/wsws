@@ -226,7 +226,7 @@ Each cell is one run: the mean of its last 10 evaluations. *Italic with a percen
 | condition | seed 42 | seed 43 | seed 44 | mean (runs) |
 |---|---|---|---|---|
 | random start | [0.546](pc_random_d30_s42/) | [0.598](pc_random_d30_s43/) | [0.512](pc_random_d30_s44/) | **0.552** (3) |
-| D: one shot, no tools | *0.683 at 27%* | *0.637 at 18%* | *0.588 at 17%* |  |
+| D: one shot, no tools | *0.653 at 81%* | *0.610 at 73%* | *0.602 at 71%* |  |
 | E: saw the demonstrations | *0.562 at 77%* | *0.552‡ at 40%* | [0.500](modal_written_e_d30_s44/)‡ | **0.500** (1) |
 | C: probes (network written for 90 demos) |  |  | [0.567](modal_written_c_d30_s44/) | **0.567** (1) |
 | C: probes (network written for this demo count) | *0.651 at 29%* | *0.584 at 11%* | [0.552](ws17_written_cm_d30_s44/) | **0.552** (1) |
