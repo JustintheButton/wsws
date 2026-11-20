@@ -285,6 +285,38 @@
      ]
     }
    },
+   "d": {
+    "50% of random's final (0.28)": {
+     "median": 2114,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      2114,
+      2114,
+      2114
+     ]
+    },
+    "80% of random's final (0.44)": {
+     "median": 4214,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      2114,
+      4214,
+      4214
+     ]
+    },
+    "100% of random's final (0.55)": {
+     "median": 4214,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      4214,
+      4214,
+      6314
+     ]
+    }
+   },
    "e": {
     "50% of random's final (0.28)": {
      "median": 2114,
@@ -737,11 +769,18 @@
     "saved": 5369.13228365328
    },
    "4242": {
-    "mean": 0.88474,
-    "n": 2,
+    "mean": 0.895136,
+    "n": 5,
     "equivalent": 8442,
     "flag": ">",
     "saved": 4200
+   },
+   "8442": {
+    "mean": 0.916054,
+    "n": 5,
+    "equivalent": 8442,
+    "flag": ">",
+    "saved": 0
    }
   },
   "s": {
@@ -922,8 +961,8 @@
     "saved": 3667.5317984792628
    },
    "8442": {
-    "mean": 0.906025,
-    "n": 4,
+    "mean": 0.90374,
+    "n": 5,
     "equivalent": 8442,
     "flag": ">",
     "saved": 0
