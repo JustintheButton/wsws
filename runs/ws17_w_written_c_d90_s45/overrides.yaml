@@ -1,0 +1,10 @@
+- training.seed=45
+- training.device=cuda:0
+- logging.mode=offline
+- task.dataset.zarr_path=/iris/u/aneeshm/justin/data/pusht_dp/data/pusht/pusht_cchi_v7_replay.zarr
+- task.env_runner.n_train_vis=0
+- task.env_runner.n_test_vis=0
+- checkpoint.topk.k=1
+- dataloader.num_workers=0
+- val_dataloader.num_workers=0
+- _target_=wsw_workspace.TrainWSW
