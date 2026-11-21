@@ -7,7 +7,7 @@ First evaluation whose score reaches the threshold and whose average with the ne
 | condition | steps to 0.5 | steps to 0.8 | steps to 0.9 |
 |---|---|---|---|
 | random start | **4,242** (6/6) | **6,342** (6/6) | **14,742** (6/6) |
-| statistics start (no LLM) | **2,142** (2/2) | **2,142** (2/2) | **4,242** (2/2) |
+| statistics start (no LLM) | **2,142** (3/3) | **2,142** (3/3) | **4,242** (3/3) |
 | D: one shot, no tools | **4,242** (3/3) | **4,242** (3/3) | **8,442** (3/3) |
 | E: saw the demonstrations | **2,142** (3/3) | **2,142** (3/3) | **44,142** (3/3) |
 | C: probes | **2,142** (4/4) | **3,192** (4/4) | **10,542** (4/4) |

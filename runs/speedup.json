@@ -44,28 +44,31 @@
    },
    "sr": {
     "0.5": {
-     "median": 2142.0,
-     "reached": 2,
-     "known": 2,
+     "median": 2142,
+     "reached": 3,
+     "known": 3,
      "values": [
+      2142,
       2142,
       2142
      ]
     },
     "0.8": {
-     "median": 2142.0,
-     "reached": 2,
-     "known": 2,
+     "median": 2142,
+     "reached": 3,
+     "known": 3,
      "values": [
+      2142,
       2142,
       2142
      ]
     },
     "0.9": {
-     "median": 4242.0,
-     "reached": 2,
-     "known": 2,
+     "median": 4242,
+     "reached": 3,
+     "known": 3,
      "values": [
+      4242,
       4242,
       4242
      ]
