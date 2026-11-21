@@ -2,7 +2,7 @@
 
 Every training run of the Push-T experiment (Diffusion Policy, the authors' CNN network; the starting weights are either the usual random draw or written by a language model). Each number links to that run's folder, whose README is the full record of the run (settings, machine, time, results) next to its result files.
 
-**359 runs recorded: 359 completed, 0 still training (and 1 more training without a record yet).** 74 full-length runs, 285 short-budget runs. Latest record made 2026-11-21 00:40 UTC.
+**362 runs recorded: 362 completed, 0 still training (and 4 more training without a record yet).** 77 full-length runs, 285 short-budget runs. Latest record made 2026-11-21 19:49 UTC.
 
 Contents: [1. Conditions](#1-conditions) · [2. Full-length runs](#2-full-length-runs-210000-gradient-steps) · [3. Short-budget sweep](#3-short-budget-sweep-90-demonstrations) · [4. One network on several seeds](#4-side-result-one-written-network-trained-on-several-seeds) · [5. Every run, one row each](#5-every-run-one-row-each) · [Speed-up and cost](#speed-up-and-cost)
 
@@ -42,6 +42,7 @@ Contents: [1. Conditions](#1-conditions) · [2. Full-length runs](#2-full-length
 | `a` | arm A: run records and probes | writer reads finished runs |
 | `am` | arm A: run records and probes (network written from this demo count's own information) | writer reads finished runs |
 | `f` | arm F: writer saw the pilot's written networks and curves | writer reads finished runs |
+| `fm` | arm F: writer saw the pilot's written networks and curves (network written from this demo count's own information) | writer reads finished runs |
 | `p` | plain written control (writer not told about training) | control: writer not told about training |
 
 Scores are test coverage (`test/mean_score`, 0 to 1), the mean over the test episodes of one evaluation.
@@ -111,13 +112,14 @@ First evaluation whose score reaches the threshold and whose average with the ne
 | A: run records and probes (network written for 90 demos) | **2,114** (1/1) | **2,114** (1/1) | **4,214** (1/1) |
 | A: run records and probes (network written for this demo count) | **2,114** (3/3) | **2,114** (3/3) | **4,214** (3/3) |
 | F: saw the pilot's networks and curves (network written for 90 demos) | **2,114** (1/1) | **2,114** (1/1) | **2,114** (1/1) |
+| F: saw the pilot's networks and curves (network written for this demo count) | **2,114** (3/3) | **2,114** (3/3) | **4,214** (3/3) |
 | plain control: writer not told about training | **14** (1/3) | not reached (0/3) | not reached (0/3) |
 
 **10 demonstrations** (random start's final score: mean 0.315 over 3 runs)
 
 | condition | steps to 50% of random's final (0.16) | steps to 80% of random's final (0.25) | steps to 100% of random's final (0.32) |
 |---|---|---|---|
-| random start | **2,105** (3/3) | **4,205** (3/3) | **6,305** (3/3) |
+| random start | **2,105** (6/6) | **4,205** (6/6) | **6,305** (6/6) |
 | D: one shot, no tools | **2,105** (4/4) | **2,105** (4/4) | **3,155** (4/4) |
 | E: saw the demonstrations | **2,105** (3/3) | **2,105** (3/3) | **2,105** (3/3) |
 | C: probes (network written for this demo count) | **2,105** (3/3) | **2,105** (3/3) | **2,105** (3/3) |
@@ -169,20 +171,21 @@ One Claude session (claude-fable-5-2) writes each network. Tokens = input + cach
 | C, loss only: probes without task scores | 90 | 5 | 8.9M | 5.3M to 11.2M | 204k | 43.1M | 638 |
 | B: run records | 90 | 5 | 4.9M | 3.3M to 9.6M | 197k | 28.5M | 43 |
 | A: run records and probes | 90 | 5 | 10.4M | 3.9M to 35.9M | 194k | 83.0M | 630 |
-| F: saw the pilot's networks and curves | 90 | 1 | 8.8M | 8.8M to 8.8M | 133k | 8.8M | 42 |
+| F: saw the pilot's networks and curves | 90 | 3 | 1.6M | 1.5M to 8.8M | 74k | 12.0M | 15 |
 | plain control: writer not told about training | 90 | 5 | 0.4M | 0.3M to 0.4M | 240k | 1.9M | 44 |
 | D: one shot, no tools | 30 | 3 | 0.3M | 0.3M to 0.3M | 171k | 1.0M | 29 |
 | E: saw the demonstrations | 30 | 3 | 5.8M | 2.7M to 6.0M | 217k | 14.5M | 341 |
 | C: probes (network written for this demo count) | 30 | 3 | 6.7M | 4.8M to 16.3M | 202k | 27.8M | 1001 |
 | B: run records (network written for this demo count) | 30 | 3 | 6.8M | 3.6M to 11.2M | 251k | 21.6M | 179 |
 | A: run records and probes (network written for this demo count) | 30 | 3 | 27.2M | 10.9M to 30.0M | 308k | 68.1M | 471 |
+| F: saw the pilot's networks and curves (network written for this demo count) | 30 | 3 | 1.7M | 1.3M to 2.5M | 54k | 5.5M | 10 |
 | plain control: writer not told about training | 30 | 2 | 0.5M | 0.4M to 0.5M | 230k | 0.9M | 108 |
 | D: one shot, no tools | 10 | 3 | 0.3M | 0.2M to 0.4M | 79k | 1.0M | 149 |
 | E: saw the demonstrations | 10 | 3 | 8.4M | 2.2M to 9.5M | 218k | 20.1M | 406 |
 | C: probes (network written for this demo count) | 10 | 3 | 4.7M | 3.3M to 315.7M | 233k | 323.7M | 294 |
 | plain control: writer not told about training | 10 | 2 | 0.4M | 0.3M to 0.6M | 263k | 0.9M | 204 |
 
-All 70 writer sessions so far, including 6 not finished or not used (1 abandoned, 1 trial, 4 void): **761M tokens**. Notes on single writers are in usage.json (the C writer at 10 demonstrations, seed 42, polled its probes many times before background waits existed, which explains its size).
+All 75 writer sessions so far, including 6 not finished or not used (1 abandoned, 1 trial, 4 void): **770M tokens**. Notes on single writers are in usage.json (the C writer at 10 demonstrations, seed 42, polled its probes many times before background waits existed, which explains its size).
 
 
 ## 2. Full-length runs (210,000 gradient steps)
@@ -219,7 +222,7 @@ Each cell is one run: the mean of its last 10 evaluations. *Italic with a percen
 | F: saw the pilot's networks and curves | [0.916](ws17_written_f_d90_s42/) |  |  |  |  | **0.916** (1) |
 | plain control: writer not told about training | [0.140](a40_written_p_d90_s42/) | [0.261](a40_w_written_p_d90_s43/) | [0.131](a40_w_written_p_d90_s44/) |  |  | **0.177** (3) |
 
-### 30 demonstrations (25 runs completed, 0 training)
+### 30 demonstrations (28 runs completed, 0 training)
 
 **Final score**
 
@@ -235,6 +238,7 @@ Each cell is one run: the mean of its last 10 evaluations. *Italic with a percen
 | A: run records and probes (network written for 90 demos) |  |  | [0.497](modal_written_a_d30_s44/)‡ | **0.497** (1) |
 | A: run records and probes (network written for this demo count) | [0.531](ws17_w_written_am_d30_s42/)† | [0.574](ws17_w_written_am_d30_s43/) | [0.544](ws17_written_am_d30_s44/)‡ | **0.550** (3) |
 | F: saw the pilot's networks and curves (network written for 90 demos) |  |  | [0.533](modal_written_f_d30_s44/) | **0.533** (1) |
+| F: saw the pilot's networks and curves (network written for this demo count) | [0.565](pc_w_written_fm_d30_s42/) | [0.559](pc_w_written_fm_d30_s43/) | [0.611](pc_w_written_fm_d30_s44/) | **0.578** (3) |
 | plain control: writer not told about training | [0.107](a40_w_written_p_d30_s42/) | [0.104](a40_w_written_p_d30_s43/) | [0.098](modal_written_p_d30_s44/) | **0.103** (3) |
 
 **Early score: the evaluation at about 2,100 steps (1% of the run)**
@@ -251,15 +255,16 @@ Each cell is one run: the mean of its last 10 evaluations. *Italic with a percen
 | A: run records and probes (network written for 90 demos) |  |  | [0.530](modal_written_a_d30_s44/)‡ | **0.530** (1) |
 | A: run records and probes (network written for this demo count) | [0.607](ws17_w_written_am_d30_s42/)† | [0.477](ws17_w_written_am_d30_s43/) | [0.435](ws17_written_am_d30_s44/)‡ | **0.506** (3) |
 | F: saw the pilot's networks and curves (network written for 90 demos) |  |  | [0.609](modal_written_f_d30_s44/) | **0.609** (1) |
+| F: saw the pilot's networks and curves (network written for this demo count) | [0.541](pc_w_written_fm_d30_s42/) | [0.477](pc_w_written_fm_d30_s43/) | [0.493](pc_w_written_fm_d30_s44/) | **0.503** (3) |
 | plain control: writer not told about training | [0.120](a40_w_written_p_d30_s42/) | [0.108](a40_w_written_p_d30_s43/) | [0.189](modal_written_p_d30_s44/) | **0.139** (3) |
 
-### 10 demonstrations (17 runs completed, 0 training)
+### 10 demonstrations (17 runs completed, 3 training)
 
 **Final score**
 
 | condition | seed 42 | seed 43 | seed 44 | mean (runs) |
 |---|---|---|---|---|
-| random start | [0.301](a40_random_d10_s42/) | [0.317](a40_random_d10_s43/) | [0.328](a40_random_d10_s44/) | **0.315** (3) |
+| random start | [0.301](a40_random_d10_s42/) (a40)<br>*0.338 at 20% (pc)* | [0.317](a40_random_d10_s43/) (a40)<br>*0.357 at 20% (pc)* | [0.328](a40_random_d10_s44/) (a40)<br>*0.385 at 20% (pc)* | **0.315** (3) |
 | D: one shot, no tools | [0.308](a40_w_written_d_d10_s42/) (a40)<br>[0.329](a40_written_d_d10_s42/) (a40) | [0.331](a40_w_written_d_d10_s43/) | [0.292](a40_w_written_d_d10_s44/) | **0.315** (4) |
 | E: saw the demonstrations | [0.345](a40_written_e_d10_s42/)‡ | [0.424](a40_w_written_e_d10_s43/) | [0.361](a40_w_written_e_d10_s44/)† | **0.376** (3) |
 | C: probes (network written for this demo count) | [0.345](a40_written_cm_d10_s42/) | [0.333](a40_w_written_cm_d10_s43/) | [0.313](a40_w_written_cm_d10_s44/) | **0.330** (3) |
@@ -270,7 +275,7 @@ Each cell is one run: the mean of its last 10 evaluations. *Italic with a percen
 
 | condition | seed 42 | seed 43 | seed 44 | mean (runs) |
 |---|---|---|---|---|
-| random start | [0.229](a40_random_d10_s42/) | [0.238](a40_random_d10_s43/) | [0.169](a40_random_d10_s44/) | **0.212** (3) |
+| random start | [0.229](a40_random_d10_s42/) (a40)<br>0.234 (pc) | [0.238](a40_random_d10_s43/) (a40)<br>0.232 (pc) | [0.169](a40_random_d10_s44/) (a40)<br>0.166 (pc) | **0.211** (6) |
 | D: one shot, no tools | [0.395](a40_w_written_d_d10_s42/) (a40)<br>[0.259](a40_written_d_d10_s42/) (a40) | [0.309](a40_w_written_d_d10_s43/) | [0.367](a40_w_written_d_d10_s44/) | **0.333** (4) |
 | E: saw the demonstrations | [0.383](a40_written_e_d10_s42/)‡ | [0.429](a40_w_written_e_d10_s43/) | [0.333](a40_w_written_e_d10_s44/)† | **0.382** (3) |
 | C: probes (network written for this demo count) | [0.306](a40_written_cm_d10_s42/) | [0.349](a40_w_written_cm_d10_s43/) | [0.469](a40_w_written_cm_d10_s44/) | **0.375** (3) |
@@ -480,6 +485,9 @@ Full-length runs on a seed other than the network's own:
 | [ws17_w_written_am_d30_s43](ws17_w_written_am_d30_s43/) | am | 30 | 43 | ws17 RTX A5000 | completed | 210000 | 210000 | 420 | 2026-11-20 07:11 | 2026-11-20 19:05 | 10.46 | 0 | 0.124 | 0.684 | 0.562 | 0.574 | not reached |
 | [ws17_written_am_d30_s44](ws17_written_am_d30_s44/) | am | 30 | 44 | ws17 RTX A5000 | completed | 210000 | 210000 | 420 | 2026-11-18 12:24 | 2026-11-18 21:10 | 7.39 | 0 | 0.128 | 0.671 | 0.550 | 0.544 | not reached |
 | [modal_written_f_d30_s44](modal_written_f_d30_s44/) | f (90-demo network) | 30 | 44 | Modal A10G | completed | 210000 | 210000 | 420 | 2026-11-17 15:50 | 2026-11-17 20:46 | 4.88 | 0 | 0.113 | 0.620 | 0.522 | 0.533 | not reached |
+| [pc_w_written_fm_d30_s42](pc_w_written_fm_d30_s42/) | fm | 30 | 42 | PC RTX 5070 Ti | completed | 210000 | 210000 | 420 | 2026-11-21 06:22 | 2026-11-21 19:49 | 12.96 | 0 | 0.120 | 0.640 | 0.561 | 0.565 | not reached |
+| [pc_w_written_fm_d30_s43](pc_w_written_fm_d30_s43/) | fm | 30 | 43 | PC RTX 5070 Ti | completed | 210000 | 210000 | 420 | 2026-11-21 06:22 | 2026-11-21 19:49 | 12.97 | 0 | 0.096 | 0.664 | 0.549 | 0.559 | not reached |
+| [pc_w_written_fm_d30_s44](pc_w_written_fm_d30_s44/) | fm | 30 | 44 | PC RTX 5070 Ti | completed | 210000 | 210000 | 420 | 2026-11-21 06:22 | 2026-11-21 19:49 | 12.96 | 0 | 0.128 | 0.722 | 0.646 | 0.611 | not reached |
 | [a40_w_written_p_d30_s42](a40_w_written_p_d30_s42/) | p | 30 | 42 | iris6 A40 | completed | 210000 | 210000 | 420 | 2026-11-19 09:37 | 2026-11-20 19:05 | 30.83 | 0 | 0.232 | 0.232 | 0.115 | 0.107 | not reached |
 | [a40_w_written_p_d30_s43](a40_w_written_p_d30_s43/) | p | 30 | 43 | iris6 A40 | completed | 210000 | 210000 | 420 | 2026-11-19 09:37 | 2026-11-20 19:05 | 30.83 | 0 | 0.639 | 0.639 | 0.100 | 0.104 | not reached |
 | [modal_written_p_d30_s44](modal_written_p_d30_s44/) | p | 30 | 44 | Modal A10G | completed | 210000 | 210000 | 420 | 2026-11-17 12:31 | 2026-11-17 17:39 | 4.92 | 1 | 0.220 | 0.220 | 0.107 | 0.098 | not reached |
