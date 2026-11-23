@@ -43,7 +43,7 @@ First evaluation whose score reaches the threshold and whose average with the ne
 | C: probes (network written for this demo count) | **2,105** (3/3) | **2,105** (3/3) | **2,105** (3/3) |
 | B: run records (network written for 90 demos) | **2,105** (1/1) | **2,105** (1/1) | **2,105** (1/1) |
 | B: run records (network written for this demo count) | **2,105** (3/3) | **10,505** (3/3) | **21,005** (3/3) |
-| A: run records and probes (network written for this demo count) | **5** (1/1) | **2,105** (1/1) | **2,105** (1/1) |
+| A: run records and probes (network written for this demo count) | **2,105** (3/3) | **10,505** (3/3) | **25,205** (3/3) |
 | plain control: writer not told about training | **5** (1/3) | not reached (0/3) | not reached (0/3) |
 
 ### What a written start is worth in random-start steps (short-budget sweep, 90 demonstrations)

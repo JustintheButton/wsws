@@ -837,27 +837,33 @@
    },
    "am": {
     "50% of random's final (0.15)": {
-     "median": 5,
-     "reached": 1,
-     "known": 1,
+     "median": 2105,
+     "reached": 3,
+     "known": 3,
      "values": [
-      5
+      5,
+      2105,
+      4205
      ]
     },
     "80% of random's final (0.25)": {
-     "median": 2105,
-     "reached": 1,
-     "known": 1,
+     "median": 10505,
+     "reached": 3,
+     "known": 3,
      "values": [
-      2105
+      2105,
+      10505,
+      18905
      ]
     },
     "100% of random's final (0.31)": {
-     "median": 2105,
-     "reached": 1,
-     "known": 1,
+     "median": 25205,
+     "reached": 3,
+     "known": 3,
      "values": [
-      2105
+      2105,
+      25205,
+      37805
      ]
     }
    },
