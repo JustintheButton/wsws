@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 74,
+ "read": 74,
+ "entries_written": 60415744,
+ "numbers_written": 74,
+ "total_weights": 65245718,
+ "nonzero_weights": 65231125,
+ "differs_from_random_init": 60415743,
+ "largest_abs": 2.7948808670043945,
+ "errors": [],
+ "reply": "/home/justin/justin-jobs/code/pusht/written/own/am_d10_s44.md",
+ "numbers_limit": 4000
+}
