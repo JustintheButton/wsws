@@ -1,0 +1,809 @@
+{
+ "name": "pc_w_written_am_d10_s43",
+ "state": "completed",
+ "condition": "am",
+ "condition_label": "arm A: run records and probes (network written from this demo count's own information)",
+ "demos": 10,
+ "seed": 43,
+ "where": {
+  "host_label": "PC RTX 5070 Ti",
+  "hostname": "DESKTOP-OJLBDBK",
+  "gpus": [
+   "NVIDIA GeForce RTX 5070 Ti, 16303 MiB, 610.88"
+  ],
+  "torch": "2.7.1+cu128",
+  "python": "3.9.25",
+  "note": "up to 3 runs shared the GPU; no MPS; paused while Valorant is open",
+  "run_dir": "/home/justin/wsw_dp/runs/pc_w_written_am_d10_s43",
+  "record_made_from_fetched_files": false,
+  "checkpoint": "/home/justin/wsw_dp/runs/pc_w_written_am_d10_s43/checkpoints/latest.ckpt",
+  "checkpoint_bytes": 1044733759
+ },
+ "start": {
+  "kind": "written",
+  "reply_file": "am_d10_s43.md",
+  "reply_sha256": "04c801a89f35dc1ff14a890b5f715981fe8108724287fc8c635cf4795e75f730",
+  "reply_sha256_of": "the file the run was started with",
+  "written_init_report": {
+   "base": "random_init",
+   "statements": 1274,
+   "read": 1274,
+   "entries_written": 15730932,
+   "numbers_written": 1412,
+   "total_weights": 65245718,
+   "nonzero_weights": 55357872,
+   "differs_from_random_init": 9883259,
+   "largest_abs": 20000.0,
+   "reply": "/home/justin/justin-jobs/code/pusht/written/own/am_d10_s43.md",
+   "numbers_limit": 4000
+  },
+  "written_init_errors": 0
+ },
+ "settings": {
+  "config name": "train_diffusion_unet_lowdim",
+  "training seed": 43,
+  "training demonstrations (max_train_episodes)": 10,
+  "dataset seed": 42,
+  "validation share of episodes": 0.02,
+  "epochs": 42000,
+  "batch size": 256,
+  "evaluation every (epochs)": 420,
+  "checkpoint every (epochs)": 420,
+  "keep the last checkpoint": true,
+  "validation every (epochs)": 84,
+  "sampling diagnostic every (epochs)": 42,
+  "learning rate": 0.0001,
+  "weight decay": 1e-06,
+  "betas": [
+   0.95,
+   0.999
+  ],
+  "lr schedule": "cosine",
+  "lr warmup steps": 500,
+  "gradient accumulation": 1,
+  "EMA of weights": true,
+  "horizon / observation steps / action steps": [
+   16,
+   2,
+   8
+  ],
+  "diffusion steps (training / inference)": [
+   100,
+   100
+  ],
+  "U-Net widths": [
+   256,
+   512,
+   1024
+  ],
+  "test episodes per evaluation": 50,
+  "test start seed": 100000,
+  "train-start episodes per evaluation": 6,
+  "episode length limit": 300,
+  "data loader workers (train / validation)": [
+   0,
+   0
+  ],
+  "device": "cuda:0",
+  "workspace class": "wsw_workspace.TrainWSW"
+ },
+ "overrides": [
+  "- training.seed=43",
+  "- training.device=cuda:0",
+  "- logging.mode=offline",
+  "- task.dataset.zarr_path=/home/justin/wsw_dp/data/pusht/pusht_cchi_v7_replay.zarr",
+  "- task.env_runner.n_train_vis=0",
+  "- task.env_runner.n_test_vis=0",
+  "- checkpoint.topk.k=1",
+  "- dataloader.num_workers=0",
+  "- val_dataloader.num_workers=0",
+  "- _target_=wsw_workspace.TrainWSW",
+  "- task.dataset.max_train_episodes=10",
+  "- training.num_epochs=42000",
+  "- training.rollout_every=420",
+  "- training.checkpoint_every=420",
+  "- training.val_every=84",
+  "- training.sample_every=42",
+  ""
+ ],
+ "steps": {
+  "done": 210000,
+  "planned": 210000,
+  "per_epoch": 5,
+  "epochs_done": 42000,
+  "epochs_planned": 42000
+ },
+ "observed": {
+  "rows": 210000,
+  "validation_every_steps": 420,
+  "validation_spacing_exceptions": 0,
+  "validations": 500,
+  "evaluation_every_steps": 2100,
+  "evaluation_spacing_exceptions": 0,
+  "sampling_every_steps": 210,
+  "sampling_spacing_exceptions": 0,
+  "sampling_diagnostics": 1000,
+  "lr_peak": 0.0001,
+  "lr_peak_step": 499,
+  "lr_last": 0.0,
+  "first_10_train_losses": [
+   0.078966,
+   0.081799,
+   0.086419,
+   0.085034,
+   0.081991,
+   0.093069,
+   0.078195,
+   0.12069,
+   0.11772,
+   0.10184
+  ]
+ },
+ "time": {
+  "started_utc": "2026-11-22 23:48:20 UTC",
+  "ended_utc": "2026-11-23 12:49:59 UTC",
+  "log_last_written_utc": "2026-11-23 12:49:59 UTC",
+  "wall_hours": 13.028,
+  "hours_training_steps": 8.248,
+  "hours_rollouts": 3.511,
+  "hours_validation": 0.38863,
+  "hours_sampling_diagnostic": 0.81999,
+  "hours_checkpoints": 0.038331,
+  "hours_not_in_any_phase": 0.021716,
+  "steps_per_second_while_training": 7.0724,
+  "seconds_per_rollout": 126.4,
+  "restarts": 0,
+  "restart_times_utc": [],
+  "pool_attempts": 1,
+  "queue_state": "done",
+  "done_line": "WSW_DONE epochs=42000 global_step=210000 restarts=0"
+ },
+ "results": {
+  "evaluations": 100,
+  "score_first_evaluation": 0.23775,
+  "score_first_evaluation_at_step": 5,
+  "score_best": 0.53137,
+  "score_best_at_step": 2105,
+  "score_last": 0.33574,
+  "score_last_at_step": 207905,
+  "score_mean_last_10": 0.33164,
+  "score_min_last_10": 0.32341,
+  "train_start_score_last": 0.45371,
+  "steps_to_0.5": 2105,
+  "epochs90_to_0.5": 50.119,
+  "steps_to_0.8": null,
+  "epochs90_to_0.8": null,
+  "steps_to_0.9": null,
+  "epochs90_to_0.9": null,
+  "train_loss_first_epoch": 0.082842,
+  "train_loss_last_epoch": 8.407e-06,
+  "val_loss_first": 0.10144,
+  "val_loss_last": 0.14941,
+  "val_loss_min": 0.034257,
+  "action_error_last": 0.17216,
+  "grad_norm_max": 89.53,
+  "nonfinite_steps": 0
+ },
+ "evaluations": {
+  "columns": [
+   "global_step",
+   "epoch",
+   "test_mean_score",
+   "train_mean_score"
+  ],
+  "rows": [
+   [
+    4,
+    0,
+    0.23775,
+    0.21289
+   ],
+   [
+    2104,
+    420,
+    0.53137,
+    0.38393
+   ],
+   [
+    4204,
+    840,
+    0.44497,
+    0.54538
+   ],
+   [
+    6304,
+    1260,
+    0.47287,
+    0.44914
+   ],
+   [
+    8404,
+    1680,
+    0.42493,
+    0.37997
+   ],
+   [
+    10504,
+    2100,
+    0.47019,
+    0.52566
+   ],
+   [
+    12604,
+    2520,
+    0.45523,
+    0.33182
+   ],
+   [
+    14704,
+    2940,
+    0.39144,
+    0.4776
+   ],
+   [
+    16804,
+    3360,
+    0.43032,
+    0.48591
+   ],
+   [
+    18904,
+    3780,
+    0.36213,
+    0.32238
+   ],
+   [
+    21004,
+    4200,
+    0.4306,
+    0.30714
+   ],
+   [
+    23104,
+    4620,
+    0.41768,
+    0.3826
+   ],
+   [
+    25204,
+    5040,
+    0.3536,
+    0.40107
+   ],
+   [
+    27304,
+    5460,
+    0.37547,
+    0.51221
+   ],
+   [
+    29404,
+    5880,
+    0.42045,
+    0.38656
+   ],
+   [
+    31504,
+    6300,
+    0.38116,
+    0.4954
+   ],
+   [
+    33604,
+    6720,
+    0.38185,
+    0.5407
+   ],
+   [
+    35704,
+    7140,
+    0.35438,
+    0.52106
+   ],
+   [
+    37804,
+    7560,
+    0.37963,
+    0.40283
+   ],
+   [
+    39904,
+    7980,
+    0.35613,
+    0.53526
+   ],
+   [
+    42004,
+    8400,
+    0.37902,
+    0.39559
+   ],
+   [
+    44104,
+    8820,
+    0.36781,
+    0.45876
+   ],
+   [
+    46204,
+    9240,
+    0.36344,
+    0.44165
+   ],
+   [
+    48304,
+    9660,
+    0.36466,
+    0.52403
+   ],
+   [
+    50404,
+    10080,
+    0.39512,
+    0.50638
+   ],
+   [
+    52504,
+    10500,
+    0.36059,
+    0.51069
+   ],
+   [
+    54604,
+    10920,
+    0.35427,
+    0.52281
+   ],
+   [
+    56704,
+    11340,
+    0.37635,
+    0.43265
+   ],
+   [
+    58804,
+    11760,
+    0.35555,
+    0.51701
+   ],
+   [
+    60904,
+    12180,
+    0.34435,
+    0.50647
+   ],
+   [
+    63004,
+    12600,
+    0.33563,
+    0.54128
+   ],
+   [
+    65104,
+    13020,
+    0.33134,
+    0.52329
+   ],
+   [
+    67204,
+    13440,
+    0.34304,
+    0.53909
+   ],
+   [
+    69304,
+    13860,
+    0.34625,
+    0.52446
+   ],
+   [
+    71404,
+    14280,
+    0.37531,
+    0.44498
+   ],
+   [
+    73504,
+    14700,
+    0.37156,
+    0.52109
+   ],
+   [
+    75604,
+    15120,
+    0.36958,
+    0.52321
+   ],
+   [
+    77704,
+    15540,
+    0.35367,
+    0.50145
+   ],
+   [
+    79804,
+    15960,
+    0.36243,
+    0.49426
+   ],
+   [
+    81904,
+    16380,
+    0.34656,
+    0.53992
+   ],
+   [
+    84004,
+    16800,
+    0.33909,
+    0.53078
+   ],
+   [
+    86104,
+    17220,
+    0.36816,
+    0.53656
+   ],
+   [
+    88204,
+    17640,
+    0.3803,
+    0.47988
+   ],
+   [
+    90304,
+    18060,
+    0.34252,
+    0.52695
+   ],
+   [
+    92404,
+    18480,
+    0.33276,
+    0.51582
+   ],
+   [
+    94504,
+    18900,
+    0.35797,
+    0.52972
+   ],
+   [
+    96604,
+    19320,
+    0.34861,
+    0.51915
+   ],
+   [
+    98704,
+    19740,
+    0.34891,
+    0.53923
+   ],
+   [
+    100804,
+    20160,
+    0.35078,
+    0.53357
+   ],
+   [
+    102904,
+    20580,
+    0.34317,
+    0.52009
+   ],
+   [
+    105004,
+    21000,
+    0.36027,
+    0.5249
+   ],
+   [
+    107104,
+    21420,
+    0.34887,
+    0.51301
+   ],
+   [
+    109204,
+    21840,
+    0.34871,
+    0.53642
+   ],
+   [
+    111304,
+    22260,
+    0.33888,
+    0.50274
+   ],
+   [
+    113404,
+    22680,
+    0.33864,
+    0.53436
+   ],
+   [
+    115504,
+    23100,
+    0.35513,
+    0.47854
+   ],
+   [
+    117604,
+    23520,
+    0.33309,
+    0.51516
+   ],
+   [
+    119704,
+    23940,
+    0.33063,
+    0.52687
+   ],
+   [
+    121804,
+    24360,
+    0.34029,
+    0.50185
+   ],
+   [
+    123904,
+    24780,
+    0.33784,
+    0.53717
+   ],
+   [
+    126004,
+    25200,
+    0.34441,
+    0.46531
+   ],
+   [
+    128104,
+    25620,
+    0.3509,
+    0.53498
+   ],
+   [
+    130204,
+    26040,
+    0.33261,
+    0.47604
+   ],
+   [
+    132304,
+    26460,
+    0.34379,
+    0.47419
+   ],
+   [
+    134404,
+    26880,
+    0.34418,
+    0.53073
+   ],
+   [
+    136504,
+    27300,
+    0.33051,
+    0.53988
+   ],
+   [
+    138604,
+    27720,
+    0.33515,
+    0.4718
+   ],
+   [
+    140704,
+    28140,
+    0.33735,
+    0.46677
+   ],
+   [
+    142804,
+    28560,
+    0.33295,
+    0.46028
+   ],
+   [
+    144904,
+    28980,
+    0.33914,
+    0.46909
+   ],
+   [
+    147004,
+    29400,
+    0.33567,
+    0.46289
+   ],
+   [
+    149104,
+    29820,
+    0.33841,
+    0.47011
+   ],
+   [
+    151204,
+    30240,
+    0.33908,
+    0.46928
+   ],
+   [
+    153304,
+    30660,
+    0.32915,
+    0.45699
+   ],
+   [
+    155404,
+    31080,
+    0.34436,
+    0.46424
+   ],
+   [
+    157504,
+    31500,
+    0.33848,
+    0.46908
+   ],
+   [
+    159604,
+    31920,
+    0.33534,
+    0.46511
+   ],
+   [
+    161704,
+    32340,
+    0.33721,
+    0.46588
+   ],
+   [
+    163804,
+    32760,
+    0.34233,
+    0.45797
+   ],
+   [
+    165904,
+    33180,
+    0.3355,
+    0.44524
+   ],
+   [
+    168004,
+    33600,
+    0.33971,
+    0.45121
+   ],
+   [
+    170104,
+    34020,
+    0.3291,
+    0.4452
+   ],
+   [
+    172204,
+    34440,
+    0.33809,
+    0.44579
+   ],
+   [
+    174304,
+    34860,
+    0.32396,
+    0.46003
+   ],
+   [
+    176404,
+    35280,
+    0.33469,
+    0.44508
+   ],
+   [
+    178504,
+    35700,
+    0.33127,
+    0.4529
+   ],
+   [
+    180604,
+    36120,
+    0.32291,
+    0.45794
+   ],
+   [
+    182704,
+    36540,
+    0.32931,
+    0.42978
+   ],
+   [
+    184804,
+    36960,
+    0.33139,
+    0.45335
+   ],
+   [
+    186904,
+    37380,
+    0.32612,
+    0.44585
+   ],
+   [
+    189004,
+    37800,
+    0.33485,
+    0.44807
+   ],
+   [
+    191104,
+    38220,
+    0.32641,
+    0.45028
+   ],
+   [
+    193204,
+    38640,
+    0.33716,
+    0.45239
+   ],
+   [
+    195304,
+    39060,
+    0.33125,
+    0.45094
+   ],
+   [
+    197404,
+    39480,
+    0.33562,
+    0.44903
+   ],
+   [
+    199504,
+    39900,
+    0.33245,
+    0.45532
+   ],
+   [
+    201604,
+    40320,
+    0.32341,
+    0.45058
+   ],
+   [
+    203704,
+    40740,
+    0.33351,
+    0.4548
+   ],
+   [
+    205804,
+    41160,
+    0.32596,
+    0.45968
+   ],
+   [
+    207904,
+    41580,
+    0.33574,
+    0.45371
+   ]
+  ]
+ },
+ "record_made_utc": "2026-11-23 12:52:00 UTC",
+ "url": "https://github.com/JustintheButton/wsws/tree/main/runs/pc_w_written_am_d10_s43",
+ "files": [
+  "README.md",
+  "run.json",
+  "curves.json",
+  "config.yaml",
+  "overrides.yaml",
+  "written_init_report.json",
+  "timing.jsonl.gz",
+  "am_d10_s43.md"
+ ]
+}
