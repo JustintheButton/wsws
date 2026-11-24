@@ -1,10 +1,10 @@
-pool status at 2026-11-24 10:59:57 PST: 3 slots, 3 running, 0 pending
+pool status at 2026-11-24 12:00:32 PST: 3 slots, 3 running, 0 pending
 
 | run | state | attempts | epoch | evaluations | first four | best | mean of last 10 | hours so far |
 |---|---|---|---|---|---|---|---|---|
-| pc_w_written_fm_d10_s42 | running | 1 | 36626 | 88 | 0.118 0.394 0.396 0.481 | 0.481 | 0.347 | 11.50 |
-| pc_w_written_fm_d10_s43 | running | 1 | 36624 | 88 | 0.259 0.326 0.430 0.515 | 0.610 | 0.440 | 11.50 |
-| pc_w_written_fm_d10_s44 | running | 1 | 37800 | 90 | 0.170 0.238 0.219 0.286 | 0.370 | 0.314 | 11.58 |
+| pc_w_written_fm_d10_s42 | running | 1 | 39900 | 95 | 0.118 0.394 0.396 0.481 | 0.481 | 0.348 | 12.51 |
+| pc_w_written_fm_d10_s43 | running | 1 | 39900 | 95 | 0.259 0.326 0.430 0.515 | 0.610 | 0.431 | 12.51 |
+| pc_w_written_fm_d10_s44 | running | 1 | 41120 | 98 | 0.170 0.238 0.219 0.286 | 0.370 | 0.306 | 12.59 |
 | pc_random_d10_s42 | done | 1 | 41999 | 100 | 0.118 0.234 0.294 0.372 | 0.391 | 0.280 | 13.09 |
 | pc_random_d10_s43 | done | 1 | 41999 | 100 | 0.113 0.232 0.331 0.386 | 0.392 | 0.312 | 13.09 |
 | pc_random_d10_s44 | done | 1 | 41999 | 100 | 0.123 0.166 0.330 0.335 | 0.437 | 0.321 | 13.09 |
