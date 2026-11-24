@@ -1,0 +1,16 @@
+- training.seed=42
+- training.device=cuda:0
+- logging.mode=offline
+- task.dataset.zarr_path=/home/justin/wsw_dp/data/pusht/pusht_cchi_v7_replay.zarr
+- task.env_runner.n_train_vis=0
+- task.env_runner.n_test_vis=0
+- checkpoint.topk.k=1
+- dataloader.num_workers=0
+- val_dataloader.num_workers=0
+- _target_=wsw_workspace.TrainWSW
+- task.dataset.max_train_episodes=10
+- training.num_epochs=42000
+- training.rollout_every=420
+- training.checkpoint_every=420
+- training.val_every=84
+- training.sample_every=42

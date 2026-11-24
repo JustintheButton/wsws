@@ -1,0 +1,14 @@
+{
+ "base": "random_init",
+ "statements": 1053,
+ "read": 1053,
+ "entries_written": 1529471,
+ "numbers_written": 1053,
+ "total_weights": 65245718,
+ "nonzero_weights": 63710942,
+ "differs_from_random_init": 1525581,
+ "largest_abs": 40.0,
+ "errors": [],
+ "reply": "/home/justin/justin-jobs/code/pusht/written/own/fm_d10_s42.md",
+ "numbers_limit": 4000
+}
