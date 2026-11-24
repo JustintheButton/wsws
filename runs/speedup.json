@@ -867,6 +867,38 @@
      ]
     }
    },
+   "fm": {
+    "50% of random's final (0.15)": {
+     "median": 5,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      5,
+      5,
+      2105
+     ]
+    },
+    "80% of random's final (0.25)": {
+     "median": 2105,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      5,
+      2105,
+      6305
+     ]
+    },
+    "100% of random's final (0.31)": {
+     "median": 2105,
+     "reached": 3,
+     "known": 3,
+     "values": [
+      2105,
+      2105,
+      25205
+     ]
+    }
+   },
    "p": {
     "50% of random's final (0.15)": {
      "median": 5,

@@ -44,6 +44,7 @@ First evaluation whose score reaches the threshold and whose average with the ne
 | B: run records (network written for 90 demos) | **2,105** (1/1) | **2,105** (1/1) | **2,105** (1/1) |
 | B: run records (network written for this demo count) | **2,105** (3/3) | **10,505** (3/3) | **21,005** (3/3) |
 | A: run records and probes (network written for this demo count) | **2,105** (3/3) | **10,505** (3/3) | **25,205** (3/3) |
+| F: saw the pilot's networks and curves (network written for this demo count) | **5** (3/3) | **2,105** (3/3) | **2,105** (3/3) |
 | plain control: writer not told about training | **5** (1/3) | not reached (0/3) | not reached (0/3) |
 
 ### What a written start is worth in random-start steps (short-budget sweep, 90 demonstrations)
@@ -105,7 +106,8 @@ One Claude session (claude-fable-5-2) writes each network. Tokens = input + cach
 | C: probes (network written for this demo count) | 10 | 3 | 4.7M | 3.3M to 315.7M | 233k | 323.7M | 294 |
 | B: run records (network written for this demo count) | 10 | 3 | 1.4M | 1.4M to 2.4M | 68k | 5.1M | 13 |
 | A: run records and probes (network written for this demo count) | 10 | 3 | 18.0M | 3.3M to 23.0M | 261k | 44.4M | 730 |
+| F: saw the pilot's networks and curves (network written for this demo count) | 10 | 3 | 2.0M | 2.0M to 2.2M | 92k | 6.3M | 1108 |
 | plain control: writer not told about training | 10 | 2 | 0.4M | 0.3M to 0.6M | 263k | 0.9M | 204 |
 
-All 81 writer sessions so far, including 6 not finished or not used (1 abandoned, 1 trial, 4 void): **819M tokens**. Notes on single writers are in usage.json (the C writer at 10 demonstrations, seed 42, polled its probes many times before background waits existed, which explains its size).
+All 84 writer sessions so far, including 6 not finished or not used (1 abandoned, 1 trial, 4 void): **826M tokens**. Notes on single writers are in usage.json (the C writer at 10 demonstrations, seed 42, polled its probes many times before background waits existed, which explains its size).
 
