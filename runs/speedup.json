@@ -240,26 +240,32 @@
    "f": {
     "0.5": {
      "median": 2142,
-     "reached": 1,
-     "known": 1,
+     "reached": 3,
+     "known": 3,
      "values": [
+      2142,
+      2142,
       2142
      ]
     },
     "0.8": {
      "median": 2142,
-     "reached": 1,
-     "known": 1,
+     "reached": 3,
+     "known": 3,
      "values": [
-      2142
+      2142,
+      2142,
+      4242
      ]
     },
     "0.9": {
-     "median": 2142,
-     "reached": 1,
-     "known": 1,
+     "median": 4242,
+     "reached": 3,
+     "known": 3,
      "values": [
-      2142
+      2142,
+      4242,
+      8442
      ]
     }
    },

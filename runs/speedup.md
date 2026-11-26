@@ -13,7 +13,7 @@ First evaluation whose score reaches the threshold and whose average with the ne
 | C: probes | **2,142** (4/4) | **3,192** (4/4) | **10,542** (4/4) |
 | B: run records | **2,142** (3/3) | **2,142** (3/3) | **6,342** (3/3) |
 | A: run records and probes | **2,142** (3/3) | **2,142** (3/3) | **4,242** (3/3) |
-| F: saw the pilot's networks and curves | **2,142** (1/1) | **2,142** (1/1) | **2,142** (1/1) |
+| F: saw the pilot's networks and curves | **2,142** (3/3) | **2,142** (3/3) | **4,242** (3/3) |
 | plain control: writer not told about training | not reached (0/3) | not reached (0/3) | not reached (0/3) |
 
 **30 demonstrations** (random start's final score: mean 0.552 over 3 runs)
