@@ -1,5 +1,7 @@
 # Push-T results
 
+> Overview with charts: [README at the top of the repository](../README.md).
+
 Every training run of the Push-T experiment (Diffusion Policy, the authors' CNN network; the starting weights are either the usual random draw or written by a language model). Each number links to that run's folder, whose README is the full record of the run (settings, machine, time, results) next to its result files.
 
 **376 runs recorded: 376 completed, 0 still training.** 91 full-length runs, 285 short-budget runs. Latest record made 2026-11-26 02:13 UTC.

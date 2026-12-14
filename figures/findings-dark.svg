@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 209" width="880" height="209" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="Four findings of the Push-T experiment: Written starts learn faster: 0.83 vs 0.23 random; A script does just as well: 0.82 at 2,142 steps; They finish close together: 0.88–0.94 vs 0.89 random; Less data, little difference: 0.29–0.38 vs 0.31 random">
+<line x1="0.0" y1="1.0" x2="880.0" y2="1.0" stroke="#efefef" stroke-width="2"/>
+<text x="0.0" y="30.0" font-size="13.5" fill="#efefef" text-anchor="start" font-weight="600">Written starts learn faster</text>
+<text x="0.0" y="66.0" font-size="30" fill="#efefef" text-anchor="start" font-weight="600">0.83</text>
+<text x="0.0" y="88.0" font-size="13.5" fill="#9c9c9c" text-anchor="start" font-weight="400">vs 0.23 random</text>
+<text x="0.0" y="114.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">Score after 2,142 training steps:</text>
+<text x="0.0" y="131.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">the best language-model start</text>
+<text x="0.0" y="148.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">(B) against a random start. Mean</text>
+<text x="0.0" y="165.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">of 5 seeds.</text>
+<line x1="214.0" y1="14.0" x2="214.0" y2="205.0" stroke="#262b33" stroke-width="1"/>
+<text x="226.0" y="30.0" font-size="13.5" fill="#efefef" text-anchor="start" font-weight="600">A script does just as well</text>
+<text x="226.0" y="66.0" font-size="30" fill="#efefef" text-anchor="start" font-weight="600">0.82</text>
+<text x="226.0" y="88.0" font-size="13.5" fill="#9c9c9c" text-anchor="start" font-weight="400">at 2,142 steps</text>
+<text x="226.0" y="114.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">A start computed from the</text>
+<text x="226.0" y="131.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">demonstrations&#x27; statistics, with</text>
+<text x="226.0" y="148.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">no language model. It was</text>
+<text x="226.0" y="165.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">designed after seeing arm E&#x27;s</text>
+<text x="226.0" y="182.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">networks.</text>
+<line x1="440.0" y1="14.0" x2="440.0" y2="205.0" stroke="#262b33" stroke-width="1"/>
+<text x="452.0" y="30.0" font-size="13.5" fill="#efefef" text-anchor="start" font-weight="600">They finish close together</text>
+<text x="452.0" y="66.0" font-size="30" fill="#efefef" text-anchor="start" font-weight="600">0.88–0.94</text>
+<text x="452.0" y="88.0" font-size="13.5" fill="#9c9c9c" text-anchor="start" font-weight="400">vs 0.89 random</text>
+<text x="452.0" y="114.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">Final score after 210,000 steps</text>
+<text x="452.0" y="131.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">at 90 demonstrations, mean per</text>
+<text x="452.0" y="148.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">written arm. The script start</text>
+<text x="452.0" y="165.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">ends at 0.94.</text>
+<line x1="666.0" y1="14.0" x2="666.0" y2="205.0" stroke="#262b33" stroke-width="1"/>
+<text x="678.0" y="30.0" font-size="13.5" fill="#efefef" text-anchor="start" font-weight="600">Less data, little difference</text>
+<text x="678.0" y="66.0" font-size="30" fill="#efefef" text-anchor="start" font-weight="600">0.29–0.38</text>
+<text x="678.0" y="88.0" font-size="13.5" fill="#9c9c9c" text-anchor="start" font-weight="400">vs 0.31 random</text>
+<text x="678.0" y="114.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">Final score with only 10</text>
+<text x="678.0" y="131.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">demonstrations. Every start,</text>
+<text x="678.0" y="148.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">written or random, ends far</text>
+<text x="678.0" y="165.0" font-size="12.5" fill="#9c9c9c" text-anchor="start" font-weight="400">below 0.9.</text>
+</svg>

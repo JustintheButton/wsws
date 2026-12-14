@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 294" width="880" height="294" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="Tokens used per written network, one dot per writer, by start. Medians: D 324K, E 6.0M, C 11.3M, C-loss 8.9M, B 3.8M, A 18.0M, F 2.0M, Plain 389K">
+<line x1="196.0" y1="10.0" x2="196.0" y2="250.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="196.0" y="268.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.1M</text>
+<line x1="340.4" y1="10.0" x2="340.4" y2="250.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="340.4" y="268.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1M</text>
+<line x1="484.7" y1="10.0" x2="484.7" y2="250.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="484.7" y="268.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10M</text>
+<line x1="629.1" y1="10.0" x2="629.1" y2="250.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="629.1" y="268.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100M</text>
+<text x="463.0" y="288.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">tokens per writer (log scale)</text>
+<line x1="196.0" y1="25.0" x2="730.0" y2="25.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="184.0" y="29.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="400">D · One shot</text>
+<circle cx="234.2" cy="22.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="238.7" cy="25.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="267.4" cy="28.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="267.5" cy="22.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="267.7" cy="25.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="269.6" cy="28.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="270.2" cy="22.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="272.6" cy="25.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="273.6" cy="28.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="289.7" cy="22.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="290.0" cy="25.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<line x1="269.6" y1="15.0" x2="269.6" y2="35.0" stroke="#191919" stroke-width="2.2"/>
+<text x="742.0" y="29.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">median 324K</text>
+<text x="821.3" y="29.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">· 11</text>
+<line x1="196.0" y1="55.0" x2="730.0" y2="55.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="184.0" y="59.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="400">E · Saw the demos</text>
+<circle cx="389.1" cy="52.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="397.8" cy="55.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="403.1" cy="58.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="406.6" cy="52.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="450.1" cy="55.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="452.5" cy="58.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="454.3" cy="52.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="474.1" cy="55.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="474.4" cy="58.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="481.7" cy="52.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="521.2" cy="55.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<line x1="452.5" y1="45.0" x2="452.5" y2="65.0" stroke="#191919" stroke-width="2.2"/>
+<text x="742.0" y="59.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">median 6.0M</text>
+<text x="820.0" y="59.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">· 11</text>
+<line x1="196.0" y1="85.0" x2="730.0" y2="85.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="184.0" y="89.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="400">C · Probes</text>
+<circle cx="415.3" cy="82.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="437.3" cy="85.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="438.8" cy="88.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="459.5" cy="82.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="480.7" cy="85.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="492.2" cy="88.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="506.9" cy="82.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="515.1" cy="85.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="515.4" cy="88.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="518.0" cy="82.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="701.2" cy="85.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<line x1="492.2" y1="75.0" x2="492.2" y2="95.0" stroke="#191919" stroke-width="2.2"/>
+<text x="742.0" y="89.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">median 11.3M</text>
+<text x="827.0" y="89.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">· 11</text>
+<line x1="196.0" y1="115.0" x2="730.0" y2="115.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="184.0" y="119.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="400">C-loss · Loss-only probes</text>
+<circle cx="444.7" cy="112.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="476.4" cy="115.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="477.6" cy="118.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="477.8" cy="112.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="491.7" cy="115.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<line x1="477.6" y1="105.0" x2="477.6" y2="125.0" stroke="#191919" stroke-width="2.2"/>
+<text x="742.0" y="119.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">median 8.9M</text>
+<text x="820.0" y="119.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">· 5</text>
+<line x1="196.0" y1="145.0" x2="730.0" y2="145.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="184.0" y="149.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="400">B · Run records</text>
+<circle cx="359.3" cy="142.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="361.3" cy="145.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="395.0" cy="148.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="416.0" cy="142.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="421.4" cy="145.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="424.9" cy="148.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="440.4" cy="142.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="460.0" cy="145.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="460.5" cy="148.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="482.1" cy="142.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="491.7" cy="145.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<line x1="424.9" y1="135.0" x2="424.9" y2="155.0" stroke="#191919" stroke-width="2.2"/>
+<text x="742.0" y="149.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">median 3.8M</text>
+<text x="820.0" y="149.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">· 11</text>
+<line x1="196.0" y1="175.0" x2="730.0" y2="175.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="184.0" y="179.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="400">A · Records and probes</text>
+<circle cx="415.7" cy="172.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="425.0" cy="175.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="483.8" cy="178.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="486.9" cy="172.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="489.9" cy="175.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="521.7" cy="178.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="537.0" cy="172.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="537.1" cy="175.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="547.6" cy="178.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="553.6" cy="172.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="564.9" cy="175.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<line x1="521.7" y1="165.0" x2="521.7" y2="185.0" stroke="#191919" stroke-width="2.2"/>
+<text x="742.0" y="179.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">median 18.0M</text>
+<text x="827.0" y="179.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">· 11</text>
+<line x1="196.0" y1="205.0" x2="730.0" y2="205.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="184.0" y="209.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="400">F · Earlier networks</text>
+<circle cx="357.8" cy="202.0" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="366.0" cy="205.0" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="371.6" cy="208.0" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="372.8" cy="202.0" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="383.9" cy="205.0" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="384.5" cy="208.0" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="390.6" cy="202.0" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="398.2" cy="205.0" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="476.7" cy="208.0" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+<line x1="383.9" y1="195.0" x2="383.9" y2="215.0" stroke="#191919" stroke-width="2.2"/>
+<text x="742.0" y="209.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">median 2.0M</text>
+<text x="820.0" y="209.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">· 9</text>
+<line x1="196.0" y1="235.0" x2="730.0" y2="235.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="184.0" y="239.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="400">Plain control</text>
+<circle cx="271.5" cy="232.0" r="3.2" fill="#ffffff" stroke="#6f6e69" stroke-width="1.6" opacity="0.9"/>
+<circle cx="273.7" cy="235.0" r="3.2" fill="#ffffff" stroke="#6f6e69" stroke-width="1.6" opacity="0.9"/>
+<circle cx="279.7" cy="238.0" r="3.2" fill="#ffffff" stroke="#6f6e69" stroke-width="1.6" opacity="0.9"/>
+<circle cx="280.4" cy="232.0" r="3.2" fill="#ffffff" stroke="#6f6e69" stroke-width="1.6" opacity="0.9"/>
+<circle cx="281.1" cy="235.0" r="3.2" fill="#ffffff" stroke="#6f6e69" stroke-width="1.6" opacity="0.9"/>
+<circle cx="281.8" cy="238.0" r="3.2" fill="#ffffff" stroke="#6f6e69" stroke-width="1.6" opacity="0.9"/>
+<circle cx="282.0" cy="232.0" r="3.2" fill="#ffffff" stroke="#6f6e69" stroke-width="1.6" opacity="0.9"/>
+<circle cx="301.0" cy="235.0" r="3.2" fill="#ffffff" stroke="#6f6e69" stroke-width="1.6" opacity="0.9"/>
+<circle cx="303.2" cy="238.0" r="3.2" fill="#ffffff" stroke="#6f6e69" stroke-width="1.6" opacity="0.9"/>
+<line x1="281.1" y1="225.0" x2="281.1" y2="245.0" stroke="#191919" stroke-width="2.2"/>
+<text x="742.0" y="239.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">median 389K</text>
+<text x="821.3" y="239.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">· 9</text>
+</svg>
